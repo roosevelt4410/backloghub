@@ -1,0 +1,9 @@
+.git
+.gitignore
+.settings
+.classpath
+.project
+.vscode
+data
+HELP.md
+README.md

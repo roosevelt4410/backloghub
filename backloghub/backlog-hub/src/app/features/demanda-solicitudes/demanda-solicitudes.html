@@ -1,0 +1,199 @@
+<div class="demand-shell">
+
+<header class="demand-hero">
+
+<div class="hero-glow"></div>
+
+<div class="hero-content">
+
+<div class="hero-eyebrow"><span class="hero-dot"></span> BACKLOG HUB <span class="hero-slash">/</span> GESTIÓN DE DEMANDA</div>
+
+<div class="hero-title-row">
+
+<div>
+
+<h1>Nueva solicitud <span>de demanda</span></h1>
+
+<p>Formaliza una necesidad de negocio y da inicio a su evaluación dentro del portafolio tecnológico.</p>
+
+</div>
+
+<div class="hero-badge"><span class="badge-dot"></span> Registro inicial</div>
+
+</div>
+
+<div class="hero-meta">
+
+<div class="hero-meta-item"><span class="meta-symbol">01</span><span>Información de la necesidad</span></div>
+
+<span class="hero-meta-separator"></span>
+
+<div class="hero-meta-item"><span class="meta-symbol">04</span><span>Secciones del formulario</span></div>
+
+<span class="hero-meta-separator"></span>
+
+<div class="hero-meta-item"><span class="meta-symbol">✓</span><span>Registro en el motor de demanda</span></div>
+
+</div>
+
+</div>
+
+</header>
+
+<div class="intro-strip">
+
+<div class="intro-icon">i</div>
+
+<div><strong>Antes de comenzar</strong><p>Completa los campos marcados con <span class="required">*</span>. Describe claramente el objetivo y agrega al menos un criterio de aceptación.</p></div>
+
+</div>
+
+@if (error) {
+
+<div class="feedback feedback-error" role="alert"><span class="feedback-icon">!</span><div><strong>Revisa la solicitud</strong><p>{{ error }}</p></div></div>
+
+}
+
+@if (exito) {
+
+<div class="feedback feedback-success" role="status"><span class="feedback-icon">✓</span><div><strong>{{ exito }}</strong>@if (solicitudCreada) {<p>Identificador: <b>{{ solicitudCreada.iniciativaId ?? solicitudCreada.id }}</b></p>}</div></div>
+
+}
+
+<!-- @if (cargandoDatos) {
+
+  <div class="feedback" role="status">Cargando equipos, responsables y catálogos...</div>
+
+} -->
+
+@if (advertenciasDatos.length) {
+
+  <div class="feedback feedback-error" role="alert">
+
+    <div><strong>Datos de parametrización pendientes</strong>
+
+      @for (aviso of advertenciasDatos; track aviso) { <p>{{ aviso }}</p> }
+
+    </div>
+
+  </div>
+
+}
+
+<form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+
+<section class="section-card">
+
+<div class="section-header"><div class="section-number">01</div><div class="section-title"><div class="section-kicker">IDENTIFICACIÓN</div><h2>Información general</h2><p>Datos básicos para clasificar y direccionar la solicitud.</p></div><div class="section-decor">01 / 04</div></div>
+
+<div class="section-body"><div class="form-grid">
+
+<div class="field"><label for="equipoDestino">Equipo destino <span class="required">*</span></label><select id="equipoDestino" formControlName="equipoDestino" (change)="seleccionarEquipo()" [class.invalid]="campoInvalido('equipoDestino')"><option value="">Selecciona un equipo</option>@for (equipo of equiposDestino; track equipo.id) {<option [value]="equipo.nombre">{{ equipo.nombre }}</option>}</select>@if (campoInvalido('equipoDestino')) {<small class="field-error">Selecciona un equipo destino.</small>}</div>
+
+<div class="field"><label for="frente">Frente <span class="required">*</span></label><select id="frente" formControlName="frente" [class.invalid]="campoInvalido('frente')"><option value="">Selecciona un frente</option>@for (frente of frentesDisponibles; track frente) {<option [value]="frente">{{ frente }}</option>}</select>@if (campoInvalido('frente')) {<small class="field-error">Selecciona el frente de la solicitud.</small>}</div>
+
+<div class="field"><label for="productOwner">Product Owner <span class="required">*</span></label><select id="productOwner" formControlName="productOwner" [class.invalid]="campoInvalido('productOwner')">
+
+  <option value="">{{ !formulario.controls.equipoDestino.value ? 'Primero selecciona un equipo' : 'Selecciona un Product Owner' }}</option>
+
+  @for (persona of productOwners; track persona.nombre) { <option [value]="persona.valor">{{ persona.nombre }}</option> }
+
+</select>@if (avisoProductOwner) {<small class="field-error">{{ avisoProductOwner }}</small>}@if (campoInvalido('productOwner')) {<small class="field-error">Ingresa el Product Owner.</small>}</div>
+
+<div class="field"><label for="clasificacion">Clasificación <span class="required">*</span></label><select id="clasificacion" formControlName="clasificacion" [class.invalid]="campoInvalido('clasificacion')"><option value="">Selecciona una clasificación</option>@for (item of clasificaciones; track item) {<option [value]="item">{{ item }}</option>}</select>@if (campoInvalido('clasificacion')) {<small class="field-error">Selecciona una clasificación.</small>}</div>
+
+<div class="field"><label for="areaSolicitante">Área solicitante <span class="required">*</span></label><select id="areaSolicitante" formControlName="areaSolicitante" [class.invalid]="campoInvalido('areaSolicitante')"><option value="">Selecciona un área</option>@for (area of areasSolicitantes; track area) {<option [value]="area">{{ area }}</option>}</select>@if (campoInvalido('areaSolicitante')) {<small class="field-error">Selecciona el área solicitante.</small>}</div>
+
+<div class="field"><label for="centroCostos">Centro de costos <span class="optional">Opcional</span></label><input id="centroCostos" formControlName="centroCostos" placeholder="Código del centro de costos" /></div>
+
+<div class="field"><label for="aplicativo">Aplicativo <span class="required">*</span></label><select id="aplicativo" formControlName="aplicativo" [class.invalid]="campoInvalido('aplicativo')">
+
+  <option value="">Selecciona un aplicativo</option>
+
+  @for (aplicativo of aplicativos; track aplicativo) { <option [value]="aplicativo">{{ aplicativo }}</option> }
+
+</select>@if (campoInvalido('aplicativo')) {<small class="field-error">Ingresa el aplicativo.</small>}</div>
+
+</div></div>
+
+</section>
+
+<section class="section-card">
+
+<div class="section-header"><div class="section-number">02</div><div class="section-title"><div class="section-kicker">CONTEXTO Y ALCANCE</div><h2>Descripción de la necesidad</h2><p>Explica qué se necesita, por qué y qué resultado se espera.</p></div><div class="section-decor">02 / 04</div></div>
+
+<div class="section-body"><div class="form-grid">
+
+<div class="field full-width"><label for="titulo">Título de la solicitud <span class="required">*</span></label><input id="titulo" formControlName="titulo" maxlength="200" placeholder="Ej. Automatización del proceso de conciliación" [class.invalid]="campoInvalido('titulo')" /><div class="field-bottom"><span>Un nombre claro y descriptivo para identificar la iniciativa.</span><span>{{ formulario.controls.titulo.value.length }}/200</span></div>@if (campoInvalido('titulo')) {<small class="field-error">Ingresa un título válido.</small>}</div>
+
+<div class="field full-width"><label for="objetivo">Objetivo <span class="required">*</span></label><textarea id="objetivo" rows="3" formControlName="objetivo" placeholder="¿Qué se espera lograr con esta solicitud?" [class.invalid]="campoInvalido('objetivo')"></textarea>@if (campoInvalido('objetivo')) {<small class="field-error">El objetivo es obligatorio.</small>}</div>
+
+<div class="field full-width"><label for="justificacion">Justificación <span class="required">*</span></label><textarea id="justificacion" rows="3" formControlName="justificacion" placeholder="¿Qué problema resuelve o qué oportunidad atiende?" [class.invalid]="campoInvalido('justificacion')"></textarea>@if (campoInvalido('justificacion')) {<small class="field-error">La justificación es obligatoria.</small>}</div>
+
+<div class="field full-width"><label for="descripcion">Descripción detallada <span class="required">*</span></label><textarea id="descripcion" rows="5" formControlName="descripcion" placeholder="Describe el alcance, las necesidades y los resultados esperados..." [class.invalid]="campoInvalido('descripcion')"></textarea>@if (campoInvalido('descripcion')) {<small class="field-error">La descripción es obligatoria.</small>}</div>
+
+<div class="field full-width"><label for="areasIntervienen">Áreas que intervienen <span class="optional">Opcional</span></label><input id="areasIntervienen" formControlName="areasIntervienenTexto" placeholder="Ej. Tecnología, Operaciones, Riesgos" /><small class="field-help">Separa las áreas con comas para registrarlas individualmente.</small></div>
+
+</div></div>
+
+</section>
+
+<section class="section-card">
+
+<div class="section-header"><div class="section-number">03</div><div class="section-title"><div class="section-kicker">VALIDACIÓN FUNCIONAL</div><h2>Criterios de aceptación</h2><p>Define las condiciones verificables que deberá cumplir la solución.</p></div><div class="section-decor">03 / 04</div></div>
+
+<div class="section-body">
+
+<div class="criteria-intro"><span class="criteria-intro-icon">✓</span><div><strong>Formato Dado que / Cuando / Entonces</strong><p>Describe el contexto, la acción y el resultado esperado de cada criterio.</p></div></div>
+
+<div class="criteria-list">
+
+@for (criterio of criteriosAceptacion.controls; track criterio; let i = $index) {
+
+<div class="criterion-card" [formGroup]="criterio">
+
+<div class="criterion-header"><div class="criterion-title"><span class="criterion-index">{{ (i + 1).toString().padStart(2, '0') }}</span><strong>Criterio de aceptación {{ i + 1 }}</strong></div>@if (criteriosAceptacion.length > 1) {<button type="button" class="remove-button" (click)="eliminarCriterio(i)">Eliminar criterio</button>}</div>
+
+<div class="form-grid">
+
+<div class="field"><label [for]="'dado-' + i">Dado que <span class="required">*</span></label><textarea [id]="'dado-' + i" rows="3" formControlName="dado" placeholder="Dado un contexto o condición inicial..." [class.invalid]="criterioInvalido(i, 'dado')"></textarea>@if (criterioInvalido(i, 'dado')) {<small class="field-error">Campo obligatorio.</small>}</div>
+
+<div class="field"><label [for]="'cuando-' + i">Cuando <span class="required">*</span></label><textarea [id]="'cuando-' + i" rows="3" formControlName="cuando" placeholder="Cuando el usuario realiza una acción..." [class.invalid]="criterioInvalido(i, 'cuando')"></textarea>@if (criterioInvalido(i, 'cuando')) {<small class="field-error">Campo obligatorio.</small>}</div>
+
+<div class="field full-width"><label [for]="'entonces-' + i">Entonces <span class="required">*</span></label><textarea [id]="'entonces-' + i" rows="3" formControlName="entonces" placeholder="Entonces el sistema debe responder de esta manera..." [class.invalid]="criterioInvalido(i, 'entonces')"></textarea>@if (criterioInvalido(i, 'entonces')) {<small class="field-error">Campo obligatorio.</small>}</div>
+
+</div>
+
+</div>
+
+}
+
+</div>
+
+<button type="button" class="add-button" (click)="agregarCriterio()"><span class="add-plus">+</span> Agregar otro criterio de aceptación</button>
+
+</div>
+
+</section>
+
+<section class="section-card">
+
+<div class="section-header"><div class="section-number">04</div><div class="section-title"><div class="section-kicker">DOCUMENTACIÓN</div><h2>Información técnica</h2><p>Adjunta referencias y consideraciones que faciliten la evaluación.</p></div><div class="section-decor">04 / 04</div></div>
+
+<div class="section-body"><div class="form-grid">
+
+<div class="field full-width"><label for="criteriosTecnicos">Criterios técnicos <span class="optional">Opcional</span></label><textarea id="criteriosTecnicos" rows="4" formControlName="criteriosTecnicos" placeholder="Integraciones, seguridad, restricciones técnicas, arquitectura..."></textarea></div>
+
+<div class="field full-width"><label for="urlPrototipo">URL del prototipo <span class="optional">Opcional</span></label><input id="urlPrototipo" type="url" formControlName="urlPrototipo" placeholder="https://ejemplo.com/prototipo" [class.invalid]="campoInvalido('urlPrototipo')" /><small class="field-help">Comparte un enlace a Figma, documentación o prototipo de referencia.</small>@if (campoInvalido('urlPrototipo')) {<small class="field-error">Ingresa una URL que comience con http:// o https://.</small>}</div>
+
+</div></div>
+
+</section>
+
+<div class="form-actions"><div class="actions-copy"><span class="actions-icon">✓</span><div><strong>¿Todo listo para registrar?</strong><p>Verifica la información antes de enviar la solicitud.</p></div></div><div class="actions-buttons"><button type="button" class="secondary-button" [disabled]="guardando || cargandoDatos" (click)="limpiar()">Limpiar formulario</button><button type="submit" class="primary-button" [disabled]="guardando || cargandoDatos">@if (guardando) {<span class="button-spinner"></span>} {{ guardando ? 'Registrando solicitud...' : 'Registrar solicitud' }} <span aria-hidden="true">→</span></button></div></div>
+
+</form>
+
+<div class="page-footnote">BACKLOG HUB <span>·</span> Gestión y observabilidad del portafolio tecnológico</div>
+
+</div>

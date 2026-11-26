@@ -1,0 +1,539 @@
+
+<div class="trabajo-page">
+
+  <!-- CABECERA -->
+  <section class="work-hero">
+    <div class="hero-decoration hero-decoration-one"></div>
+    <div class="hero-decoration hero-decoration-two"></div>
+
+    <div class="hero-main">
+      <div class="hero-kicker">
+        <span class="kicker-dot"></span>
+        BACKLOG HUB
+        <span class="kicker-divider">/</span>
+        GESTIÓN DE DEMANDA
+      </div>
+
+      <h1>
+        Mi trabajo<span class="hero-accent">.</span>
+      </h1>
+
+      <p>
+        Gestiona primero tus actividades pendientes y consulta
+        las iniciativas que tienes asignadas.
+      </p>
+
+      <div class="hero-bottom">
+        <span class="hero-indicator"></span>
+        Bandeja personal
+        <span class="hero-separator">•</span>
+        Información de tu sesión
+      </div>
+    </div>
+
+    <div class="hero-action">
+      <div class="hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.6">
+          <rect x="5" y="4" width="14" height="17" rx="2"/>
+          <path d="M9 4V2.5h6V4M9 10h6m-6 5 2 2 4-4"/>
+        </svg>
+      </div>
+
+      <button
+        type="button"
+        class="refresh-button transition-all duration-200 hover:-translate-y-0.5"
+        (click)="actualizarBandeja()"
+        [disabled]="cargando">
+
+        <span
+          class="refresh-icon"
+          [class.spinning]="cargando"
+          aria-hidden="true">↻</span>
+
+        {{ cargando ? 'Actualizando...' : 'Actualizar bandeja' }}
+      </button>
+    </div>
+  </section>
+
+  <!-- RESUMEN OPERATIVO: no es un tablero de indicadores -->
+  <div class="mx-1 my-5 flex flex-wrap items-center gap-3 rounded-2xl border border-emerald-100 bg-white px-5 py-4 shadow-sm" aria-label="Resumen de bandeja">
+    <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-[#116f3a]">
+      <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+      {{ actividades.length }} actividades asignadas
+    </span>
+    <span class="text-xs font-medium text-slate-500">{{ iniciativas.length }} iniciativas relacionadas</span>
+    @if (ultimaActualizacion) {
+      <span class="ml-auto text-xs text-slate-400">Actualizado {{ ultimaActualizacion | date:'dd/MM/yyyy HH:mm' }}</span>
+    }
+  </div>
+
+  <!-- PANEL PRINCIPAL -->
+  <section class="work-panel overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
+
+    <div class="panel-heading">
+      <div class="panel-title-wrap">
+        <span class="section-eyebrow">
+          CENTRO DE TRABAJO
+        </span>
+
+        <h2>
+          {{ vistaActiva === 'iniciativas'
+            ? 'Mis iniciativas asignadas'
+            : 'Mis actividades pendientes' }}
+        </h2>
+
+        <p>
+          {{ vistaActiva === 'iniciativas'
+            ? 'Consulta las iniciativas históricas del Backlog a tu cargo.'
+            : 'Gestiona las actividades que requieren tu atención.' }}
+        </p>
+      </div>
+
+      <span class="count-pill">
+        <span class="count-dot"></span>
+
+        {{ vistaActiva === 'iniciativas'
+          ? iniciativasFiltradas.length
+          : actividadesFiltradas.length }}
+
+        resultados
+      </span>
+    </div>
+
+    <!-- PESTAÑAS -->
+    <div class="work-tabs" role="tablist"
+         aria-label="Tipo de trabajo">
+
+      <button
+        type="button"
+        role="tab"
+        class="work-tab transition-colors duration-200"
+        [class.active]="vistaActiva === 'iniciativas'"
+        [attr.aria-selected]="vistaActiva === 'iniciativas'"
+        (click)="cambiarVista('iniciativas')">
+
+        Mis iniciativas
+        <span class="tab-count">{{ iniciativas.length }}</span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        class="work-tab transition-colors duration-200"
+        [class.active]="vistaActiva === 'actividades'"
+        [attr.aria-selected]="vistaActiva === 'actividades'"
+        (click)="cambiarVista('actividades')">
+
+        Actividades pendientes
+        <span class="tab-count">{{ actividades.length }}</span>
+      </button>
+
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters-area">
+
+      <div class="filters-header">
+        <span>BUSCAR Y FILTRAR</span>
+        <span>Personaliza tu vista</span>
+      </div>
+
+      <div class="filters-row">
+
+        <label class="filter-field search-field">
+          <span>
+            {{ vistaActiva === 'iniciativas'
+              ? 'Buscar iniciativa'
+              : 'Buscar actividad' }}
+          </span>
+
+          <div class="search-control">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"/>
+              <path d="m16 16 5 5"/>
+            </svg>
+
+            <input
+              type="search"
+              [(ngModel)]="busqueda"
+              placeholder="WO, nombre, estado, aplicativo..."
+              aria-label="Buscar en mi trabajo"/>
+          </div>
+        </label>
+
+        <label class="filter-field">
+          <span>Estado</span>
+
+          <select
+            [(ngModel)]="filtroEstado"
+            aria-label="Filtrar por estado">
+
+            <option value="">Todos los estados</option>
+
+            @for (estado of estados; track estado) {
+              <option [value]="estado">
+                {{ estado }}
+              </option>
+            }
+          </select>
+        </label>
+
+        <label class="filter-field">
+          <span>
+            {{ vistaActiva === 'iniciativas'
+              ? 'Frente'
+              : 'Equipo destino' }}
+          </span>
+
+          <select
+            [(ngModel)]="filtroEquipo"
+            aria-label="Filtrar por frente o equipo">
+
+            <option value="">Todos</option>
+
+            @for (equipo of equipos; track equipo) {
+              <option [value]="equipo">
+                {{ equipo }}
+              </option>
+            }
+          </select>
+        </label>
+
+        <label class="filter-field">
+          <span>Ordenar por</span>
+          <select [(ngModel)]="orden" aria-label="Ordenar resultados">
+            <option value="recientes">Más recientes</option>
+            <option value="antiguas">Más antiguos</option>
+            <option value="nombre">Nombre A–Z</option>
+          </select>
+        </label>
+
+        @if (filtrosActivos) {
+          <button
+            type="button"
+            class="clear-button"
+            (click)="limpiarFiltros()">
+            Limpiar filtros
+          </button>
+        }
+
+      </div>
+    </div>
+
+    <!-- VISTA DE INICIATIVAS -->
+    @if (vistaActiva === 'iniciativas') {
+
+      @if (errorIniciativas) {
+
+        <div class="feedback error" role="alert">
+          <div class="feedback-illustration">!</div>
+
+          <h3>No pudimos consultar tus iniciativas</h3>
+          <p>{{ errorIniciativas }}</p>
+
+          <button
+            type="button"
+            (click)="cargarIniciativas()">
+            Intentar nuevamente
+          </button>
+        </div>
+
+      } @else if (cargandoIniciativas && !iniciativas.length) {
+
+        <div class="feedback loading" role="status">
+          <div class="loading-spinner"></div>
+          <h3>Consultando tus iniciativas</h3>
+          <p>Estamos recuperando tus asignaciones del Backlog.</p>
+        </div>
+
+      } @else if (!iniciativas.length) {
+
+        <div class="feedback empty">
+          <div class="feedback-illustration">▤</div>
+          <h3>No tienes iniciativas relacionadas</h3>
+          <p>
+            No encontramos iniciativas asociadas a tu usuario
+            en el Backlog.
+          </p>
+
+          <button
+            type="button"
+            (click)="cargarIniciativas()">
+            Actualizar
+          </button>
+        </div>
+
+      } @else if (!iniciativasFiltradas.length) {
+
+        <div class="feedback empty">
+          <div class="feedback-illustration">⌕</div>
+          <h3>No encontramos coincidencias</h3>
+          <p>Prueba con otros filtros.</p>
+
+          <button
+            type="button"
+            (click)="limpiarFiltros()">
+            Limpiar filtros
+          </button>
+        </div>
+
+      } @else {
+
+        <div class="table-scroll">
+          <table class="activities-table">
+
+            <thead>
+              <tr>
+                <th>INICIATIVA</th>
+                <th>FRENTE</th>
+                <th>ESTADO</th>
+                <th>CLASIFICACIÓN</th>
+                <th>SPRINT</th>
+                <th>APLICATIVO</th>
+                <th class="actions-column">ACCIÓN</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (iniciativa of iniciativasFiltradas;
+                    track iniciativa.id) {
+
+                <tr>
+                  <td>
+                    <div class="primary-cell">
+                      <strong>
+                        {{ iniciativa.nombreWo || 'Sin nombre' }}
+                      </strong>
+
+                      <span>
+                        {{ iniciativa.wo || ('Iniciativa #' + iniciativa.id) }}
+                      </span>
+                    </div>
+                  </td>
+
+                  <td>
+                    <span class="team-label">
+                      {{ iniciativa.frente || 'Sin frente' }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <span class="status-pill">
+                      {{ iniciativa.estado || 'Sin estado' }}
+                    </span>
+                  </td>
+
+                  <td>
+                    {{ iniciativa.clasificacion || '—' }}
+                  </td>
+
+                  <td>
+                    {{ iniciativa.sprint || '—' }}
+                  </td>
+
+                  <td>
+                    {{ iniciativa.aplicativo || '—' }}
+                  </td>
+
+                  <td class="actions-column">
+                    <button
+                      type="button"
+                      class="detail-button transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                      (click)="abrirIniciativa(iniciativa)"
+                      [attr.aria-label]="'Abrir iniciativa ' + iniciativa.id">
+
+                      Ver iniciativa
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+
+          </table>
+        </div>
+      }
+
+    } @else {
+
+      <!-- VISTA DE ACTIVIDADES -->
+
+      @if (errorActividades) {
+
+        <div class="feedback error" role="alert">
+          <div class="feedback-illustration">!</div>
+
+          <h3>No pudimos consultar tus actividades</h3>
+          <p>{{ errorActividades }}</p>
+
+          <button
+            type="button"
+            (click)="cargarActividades()">
+            Intentar nuevamente
+          </button>
+        </div>
+
+      } @else if (cargandoActividades && !actividades.length) {
+
+        <div class="feedback loading" role="status">
+          <div class="loading-spinner"></div>
+          <h3>Consultando tus actividades</h3>
+          <p>Estamos cargando la información de demanda.</p>
+        </div>
+
+      } @else if (!actividades.length) {
+
+        <div class="feedback empty">
+          <div class="feedback-illustration">▤</div>
+          <span class="empty-eyebrow">TODO AL DÍA</span>
+
+          <h3>No tienes actividades pendientes</h3>
+
+          <p>
+            Cuando el motor de demanda te asigne una actividad,
+            aparecerá en esta sección.
+          </p>
+
+          <button
+            type="button"
+            (click)="cargarActividades()">
+            Actualizar bandeja
+          </button>
+        </div>
+
+      } @else if (!actividadesFiltradas.length) {
+
+        <div class="feedback empty">
+          <div class="feedback-illustration">⌕</div>
+          <h3>No encontramos coincidencias</h3>
+          <p>Prueba con otros filtros.</p>
+
+          <button
+            type="button"
+            (click)="limpiarFiltros()">
+            Limpiar filtros
+          </button>
+        </div>
+
+      } @else {
+
+        <div class="table-scroll">
+          <table class="activities-table">
+
+            <thead>
+              <tr>
+                <th>SOLICITUD</th>
+                <th>ACTIVIDAD</th>
+                <th>EQUIPO</th>
+                <th>ESTADO</th>
+                <th>RESPONSABLE</th>
+                <th>CREACIÓN</th>
+                <th class="actions-column">ACCIÓN</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (actividad of actividadesFiltradas;
+                    track actividad.actividadId) {
+
+                <tr>
+                  <td>
+                    <div class="primary-cell">
+                      <strong>
+                        {{ actividad.titulo || 'Solicitud sin título' }}
+                      </strong>
+
+                      <span>
+                        {{ actividad.wo ||
+                           ('Solicitud #' + actividad.iniciativaId) }}
+                      </span>
+                    </div>
+                  </td>
+
+                  <td>
+                    <div class="primary-cell">
+                      <strong>
+                        {{ actividad.nombreActividad ||
+                           'Actividad sin nombre' }}
+                      </strong>
+
+                      <span>
+                        Código {{ actividad.codigoActividad || '—' }}
+                      </span>
+                    </div>
+                  </td>
+
+                  <td>
+                    <span class="team-label">
+                      {{ actividad.equipoDestino || 'Sin equipo' }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <span class="status-pill">
+                      {{ actividad.estadoActividad || 'Sin estado' }}
+                    </span>
+
+                    <div class="secondary-status">
+                      Solicitud:
+                      {{ actividad.estadoSolicitud || '—' }}
+                    </div>
+                  </td>
+
+                  <td>
+                    <div class="responsible-cell">
+                      <span class="avatar">
+                        {{ iniciales(actividad.responsable) }}
+                      </span>
+
+                      <span>
+                        {{ actividad.responsable || 'Sin responsable' }}
+                      </span>
+                    </div>
+                  </td>
+
+                  <td class="date-cell">
+                    {{ actividad.fechaCreacion
+                      ? (actividad.fechaCreacion | date:'dd/MM/yyyy HH:mm')
+                      : '—' }}
+                  </td>
+
+                  <td class="actions-column">
+                    <button
+                      type="button"
+                      class="detail-button transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                      (click)="abrirSolicitud(actividad)"
+                      [attr.aria-label]="'Ver solicitud ' + actividad.iniciativaId">
+
+                      Gestionar actividad
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+
+          </table>
+        </div>
+      }
+    }
+
+    <footer class="panel-footer">
+      <span>
+        <span class="footer-dot"></span>
+        Información de tu usuario autenticado
+      </span>
+
+      @if (ultimaActualizacion) {
+        <span>
+          Última actualización:
+          {{ ultimaActualizacion | date:'dd/MM/yyyy HH:mm' }}
+        </span>
+      }
+    </footer>
+
+  </section>
+</div>

@@ -1,0 +1,3368 @@
+@if (item(); as iniciativa) {
+
+  <div class="min-h-screen bg-slate-50/70">
+
+    <!-- ===================================================== -->
+    <!-- CONTENEDOR PRINCIPAL                                  -->
+    <!-- ===================================================== -->
+
+    <div class="mx-auto w-full max-w-[1600px] px-5 py-7 lg:px-8">
+
+      <!-- =================================================== -->
+      <!-- NAVEGACIÓN SUPERIOR                                -->
+      <!-- =================================================== -->
+
+      <div class="mb-5 flex items-center justify-between gap-4">
+
+        <a
+          routerLink="/backlog"
+          class="
+            group
+            inline-flex
+            items-center
+            gap-2
+            text-sm
+            font-semibold
+            text-slate-500
+            transition
+            hover:text-emerald-700
+          "
+        >
+          <span
+            class="
+              flex
+              h-9
+              w-9
+              items-center
+              justify-center
+              rounded-xl
+              border
+              border-slate-200
+              bg-white
+              text-lg
+              shadow-sm
+              transition
+              group-hover:border-emerald-200
+              group-hover:bg-emerald-50
+            "
+          >
+            ‹
+          </span>
+
+          <span>Volver al backlog</span>
+        </a>
+
+
+        <div
+          class="
+            hidden
+            items-center
+            gap-2
+            rounded-full
+            border
+            border-slate-200
+            bg-white
+            px-4
+            py-2
+            text-[11px]
+            font-bold
+            uppercase
+            tracking-[0.14em]
+            text-slate-400
+            shadow-sm
+            sm:flex
+          "
+        >
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+
+          Detalle de iniciativa
+        </div>
+
+      </div>
+
+
+      <!-- =================================================== -->
+      <!-- HERO / CABECERA                                    -->
+      <!-- =================================================== -->
+
+      <section
+        class="
+          relative
+          overflow-hidden
+          rounded-[28px]
+          border
+          border-slate-200
+          bg-white
+          shadow-sm
+        "
+      >
+
+        <!-- línea institucional -->
+
+        <div
+          class="
+            absolute
+            left-0
+            right-0
+            top-0
+            h-[3px]
+            bg-gradient-to-r
+            from-emerald-700
+            via-emerald-600
+            to-red-500
+          "
+        ></div>
+
+
+        <!-- decoración suave -->
+
+        <div
+          class="
+            pointer-events-none
+            absolute
+            right-0
+            top-0
+            h-full
+            w-[45%]
+            bg-gradient-to-l
+            from-emerald-50/80
+            via-emerald-50/20
+            to-transparent
+          "
+        ></div>
+
+
+        <div class="relative p-6 md:p-8 lg:p-10">
+
+          <!-- CABECERA -->
+
+          <div
+            class="
+              flex
+              flex-col
+              gap-7
+              xl:flex-row
+              xl:items-start
+              xl:justify-between
+            "
+          >
+
+            <!-- IZQUIERDA -->
+
+            <div class="min-w-0 flex-1">
+
+              <!-- contexto -->
+
+              <div class="mb-5 flex flex-wrap items-center gap-3">
+
+                <span
+                  class="
+                    inline-flex
+                    items-center
+                    gap-2
+                    rounded-full
+                    border
+                    border-emerald-200
+                    bg-emerald-50
+                    px-3
+                    py-1.5
+                    text-[11px]
+                    font-extrabold
+                    uppercase
+                    tracking-[0.14em]
+                    text-emerald-700
+                  "
+                >
+                  <span
+                    class="
+                      h-2
+                      w-2
+                      rounded-full
+                      bg-emerald-500
+                    "
+                  ></span>
+
+                  Gestión operativa
+                </span>
+
+
+                <span
+                  class="
+                    text-[11px]
+                    font-bold
+                    uppercase
+                    tracking-[0.16em]
+                    text-slate-400
+                  "
+                >
+                  Banca Comercial
+                </span>
+
+              </div>
+
+
+              <!-- badges -->
+
+              <div class="mb-4 flex flex-wrap items-center gap-2">
+
+                <span
+                  class="
+                    rounded-lg
+                    bg-slate-900
+                    px-3
+                    py-1.5
+                    text-xs
+                    font-bold
+                    text-white
+                  "
+                >
+                  #{{ iniciativa.numero }}
+                </span>
+
+
+                <span
+                  class="
+                    rounded-lg
+                    px-3
+                    py-1.5
+                    text-xs
+                    font-bold
+                  "
+                  [class]="claseEstado(iniciativa.estado)"
+                >
+                  {{ limpiarEstado(iniciativa.estado) }}
+                </span>
+
+
+                @if (iniciativa.sprint) {
+
+                  <span
+                    class="
+                      rounded-lg
+                      border
+                      border-slate-200
+                      bg-slate-50
+                      px-3
+                      py-1.5
+                      text-xs
+                      font-bold
+                      text-slate-600
+                    "
+                  >
+                    {{ iniciativa.sprint }}
+                  </span>
+
+                }
+
+              </div>
+
+
+              <!-- épica -->
+
+              @if (iniciativa.epicaPadre) {
+
+                <p
+                  class="
+                    mb-2
+                    text-xs
+                    font-extrabold
+                    uppercase
+                    tracking-[0.16em]
+                    text-emerald-700
+                  "
+                >
+                  {{ iniciativa.epicaPadre }}
+                </p>
+
+              }
+
+
+              <!-- título -->
+
+              <h1
+                class="
+                  max-w-5xl
+                  text-2xl
+                  font-black
+                  leading-tight
+                  tracking-tight
+                  text-slate-950
+                  sm:text-3xl
+                  lg:text-[38px]
+                "
+              >
+                {{ iniciativa.tema }}
+              </h1>
+
+
+              <!-- WO -->
+
+              @if (iniciativa.wo) {
+
+                <div class="mt-5">
+
+                  <div
+                    class="
+                      inline-flex
+                      items-center
+                      gap-3
+                      rounded-xl
+                      border
+                      border-slate-200
+                      bg-slate-50
+                      px-4
+                      py-2.5
+                    "
+                  >
+
+                    <span
+                      class="
+                        text-[10px]
+                        font-extrabold
+                        uppercase
+                        tracking-wider
+                        text-slate-400
+                      "
+                    >
+                      WO
+                    </span>
+
+                    <span
+                      class="
+                        font-mono
+                        text-sm
+                        font-bold
+                        text-slate-700
+                      "
+                    >
+                      {{ iniciativa.wo }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- ACCIONES -->
+
+            <div
+              class="
+                flex
+                shrink-0
+                flex-wrap
+                items-center
+                gap-3
+              "
+            >
+
+              <button
+                type="button"
+                (click)="abrirEdicion()"
+                class="
+                  inline-flex
+                  h-12
+                  items-center
+                  justify-center
+                  gap-2
+                  rounded-xl
+                  border
+                  border-slate-200
+                  bg-white
+                  px-5
+                  text-sm
+                  font-bold
+                  text-slate-700
+                  shadow-sm
+                  transition
+                  hover:border-slate-300
+                  hover:bg-slate-50
+                "
+              >
+
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 20h9"></path>
+                  <path
+                    d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"
+                  ></path>
+                </svg>
+
+                Editar
+
+              </button>
+
+
+              <!-- ACCESO AL EXPEDIENTE DE GESTIÓN DE LA DEMANDA -->
+              <button
+                type="button"
+                (click)="abrirExpedienteDemanda()"
+                class="
+                  inline-flex
+                  h-12
+                  items-center
+                  justify-center
+                  gap-2
+                  rounded-xl
+                  border
+                  border-emerald-200
+                  bg-emerald-50
+                  px-5
+                  text-sm
+                  font-bold
+                  text-emerald-800
+                  shadow-sm
+                  transition
+                  hover:border-emerald-300
+                  hover:bg-emerald-100
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-emerald-600
+                  focus-visible:ring-offset-2
+                "
+              >
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                  <path d="M8 8h8M8 12h8M8 16h5"></path>
+                </svg>
+                Gestión de la Demanda
+              </button>
+
+
+              <button
+                type="button"
+                (click)="abrirSeguimiento()"
+                class="
+                  inline-flex
+                  h-12
+                  items-center
+                  justify-center
+                  gap-2
+                  rounded-xl
+                  bg-emerald-700
+                  px-5
+                  text-sm
+                  font-bold
+                  text-white
+                  shadow-sm
+                  transition
+                  hover:bg-emerald-800
+                "
+              >
+
+                <span class="text-lg leading-none">+</span>
+
+                Seguimiento
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- ================================================= -->
+          <!-- MÉTRICAS                                          -->
+          <!-- ================================================= -->
+
+          <div
+            class="
+              mt-8
+              grid
+              grid-cols-1
+              gap-3
+              sm:grid-cols-2
+              xl:grid-cols-4
+            "
+          >
+
+            <!-- CLASIFICACIÓN -->
+
+            <div
+              class="
+                rounded-2xl
+                border
+                border-slate-200
+                bg-white/80
+                p-5
+              "
+            >
+
+              <div class="mb-4 flex items-center gap-3">
+
+                <div
+                  class="
+                    flex
+                    h-9
+                    w-9
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-emerald-50
+                    text-emerald-700
+                  "
+                >
+                  ☰
+                </div>
+
+                <span
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Clasificación
+                </span>
+
+              </div>
+
+              <p class="text-sm font-bold text-slate-800">
+                {{ valorTexto(iniciativa.clasificacion) }}
+              </p>
+
+            </div>
+
+
+            <!-- TAMAÑO -->
+
+            <div
+              class="
+                rounded-2xl
+                border
+                border-slate-200
+                bg-white/80
+                p-5
+              "
+            >
+
+              <div class="mb-4 flex items-center gap-3">
+
+                <div
+                  class="
+                    flex
+                    h-9
+                    w-9
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-slate-100
+                    text-slate-600
+                  "
+                >
+                  ◫
+                </div>
+
+                <span
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Tamaño
+                </span>
+
+              </div>
+
+              <p class="text-sm font-bold text-slate-800">
+                {{ valorTexto(iniciativa.tamano) }}
+              </p>
+
+            </div>
+
+
+            <!-- TIEMPO -->
+
+            <div
+              class="
+                rounded-2xl
+                border
+                border-slate-200
+                bg-white/80
+                p-5
+              "
+            >
+
+              <div class="mb-4 flex items-center gap-3">
+
+                <div
+                  class="
+                    flex
+                    h-9
+                    w-9
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-slate-100
+                    text-slate-600
+                  "
+                >
+                  ◷
+                </div>
+
+                <span
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Tiempo estimado
+                </span>
+
+              </div>
+
+              <div class="flex items-end gap-1">
+
+                <p
+                  class="
+                    text-xl
+                    font-black
+                    text-slate-900
+                  "
+                >
+                  {{ iniciativa.tiempoEstimado ?? 0 }}
+                </p>
+
+                <span
+                  class="
+                    mb-0.5
+                    text-xs
+                    font-semibold
+                    text-slate-400
+                  "
+                >
+                  horas
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- PRIORIDAD -->
+
+            <div
+              class="
+                rounded-2xl
+                border
+                border-slate-200
+                bg-white/80
+                p-5
+              "
+            >
+
+              <div class="mb-4 flex items-center gap-3">
+
+                <div
+                  class="
+                    flex
+                    h-9
+                    w-9
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-red-50
+                    text-red-600
+                  "
+                >
+                  ↑
+                </div>
+
+                <span
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Prioridad negocio
+                </span>
+
+              </div>
+
+              @if (iniciativa.prioridadNegocio) {
+
+                <span
+                  class="
+                    inline-flex
+                    h-9
+                    min-w-9
+                    items-center
+                    justify-center
+                    rounded-lg
+                    bg-red-600
+                    px-3
+                    text-sm
+                    font-black
+                    text-white
+                  "
+                >
+                  {{ iniciativa.prioridadNegocio }}
+                </span>
+
+              } @else {
+
+                <span class="text-sm font-semibold text-slate-400">
+                  Sin definir
+                </span>
+
+              }
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================================== -->
+      <!-- CUERPO                                             -->
+      <!-- =================================================== -->
+
+      <div
+        class="
+          mt-6
+          grid
+          grid-cols-1
+          gap-6
+          xl:grid-cols-[minmax(0,1fr)_390px]
+        "
+      >
+
+        <!-- ================================================= -->
+        <!-- COLUMNA PRINCIPAL                                 -->
+        <!-- ================================================= -->
+
+        <div class="space-y-6">
+
+          <!-- RESUMEN -->
+
+          <section
+            class="
+              overflow-hidden
+              rounded-[22px]
+              border
+              border-slate-200
+              bg-white
+              shadow-sm
+            "
+          >
+
+            <div
+              class="
+                flex
+                items-center
+                gap-4
+                border-b
+                border-slate-100
+                px-6
+                py-5
+              "
+            >
+
+              <div
+                class="
+                  flex
+                  h-11
+                  w-11
+                  shrink-0
+                  items-center
+                  justify-center
+                  rounded-xl
+                  bg-emerald-50
+                  text-emerald-700
+                "
+              >
+                ▣
+              </div>
+
+
+              <div>
+
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-[0.14em]
+                    text-emerald-700
+                  "
+                >
+                  Contexto funcional
+                </p>
+
+                <h2
+                  class="
+                    mt-1
+                    text-base
+                    font-black
+                    text-slate-900
+                  "
+                >
+                  Resumen de necesidad
+                </h2>
+
+              </div>
+
+            </div>
+
+
+            <div class="px-6 py-6">
+
+              <p
+                class="
+                  whitespace-pre-line
+                  text-[15px]
+                  leading-7
+                  text-slate-600
+                "
+              >
+                {{
+                  iniciativa.resumenNecesidad ||
+                  'No se ha registrado un resumen de necesidad para esta iniciativa.'
+                }}
+              </p>
+
+            </div>
+
+          </section>
+
+
+          <!-- ================================================= -->
+          <!-- INFORMACIÓN                                       -->
+          <!-- ================================================= -->
+
+          <section
+            class="
+              rounded-[22px]
+              border
+              border-slate-200
+              bg-white
+              p-6
+              shadow-sm
+            "
+          >
+
+            <div class="mb-6">
+
+              <p
+                class="
+                  text-[10px]
+                  font-extrabold
+                  uppercase
+                  tracking-[0.14em]
+                  text-slate-400
+                "
+              >
+                Datos complementarios
+              </p>
+
+              <h2
+                class="
+                  mt-1
+                  text-lg
+                  font-black
+                  text-slate-900
+                "
+              >
+                Información de la iniciativa
+              </h2>
+
+            </div>
+
+
+            <div
+              class="
+                grid
+                grid-cols-1
+                gap-3
+                md:grid-cols-2
+                xl:grid-cols-3
+              "
+            >
+
+              <!-- APLICATIVO -->
+
+              <div
+                class="
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50/70
+                  p-4
+                "
+              >
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Aplicativo
+                </p>
+
+                <p class="mt-2 text-sm font-bold text-slate-700">
+                  {{ valorTexto(iniciativa.aplicativo) }}
+                </p>
+              </div>
+
+
+              <!-- PROCESO -->
+
+              <div
+                class="
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50/70
+                  p-4
+                "
+              >
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Proceso
+                </p>
+
+                <p class="mt-2 text-sm font-bold text-slate-700">
+                  {{ valorTexto(iniciativa.proceso) }}
+                </p>
+              </div>
+
+
+              <!-- FRENTE -->
+
+              <div
+                class="
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50/70
+                  p-4
+                "
+              >
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Frente
+                </p>
+
+                <p class="mt-2 text-sm font-bold text-slate-700">
+                  {{ valorTexto(iniciativa.frente) }}
+                </p>
+              </div>
+
+
+              <!-- TIPO -->
+
+              <div
+                class="
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50/70
+                  p-4
+                "
+              >
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Tipo
+                </p>
+
+                <p class="mt-2 text-sm font-bold text-slate-700">
+                  {{ valorTexto(iniciativa.tipo) }}
+                </p>
+              </div>
+
+
+              <!-- ORDEN TRABAJO -->
+
+              <div
+                class="
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50/70
+                  p-4
+                "
+              >
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Orden de trabajo
+                </p>
+
+                <p class="mt-2 text-sm font-bold text-slate-700">
+                  {{ valorTexto(iniciativa.ordenTrabajo) }}
+                </p>
+              </div>
+
+
+              <!-- NOMBRE WO -->
+
+              <div
+                class="
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50/70
+                  p-4
+                "
+              >
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Nombre WO
+                </p>
+
+                <p class="mt-2 text-sm font-bold text-slate-700">
+                  {{ valorTexto(iniciativa.nombreWo) }}
+                </p>
+              </div>
+
+
+              <!-- ÁREA IMPACTO -->
+
+              <div
+                class="
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50/70
+                  p-4
+                "
+              >
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Área impacto
+                </p>
+
+                <p class="mt-2 text-sm font-bold text-slate-700">
+                  {{ valorTexto(iniciativa.areaImpacto) }}
+                </p>
+              </div>
+
+
+              <!-- PRIORIDAD BACKLOG -->
+
+              <div
+                class="
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50/70
+                  p-4
+                "
+              >
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Prioridad backlog
+                </p>
+
+                <p class="mt-2 text-sm font-bold text-slate-700">
+                  {{ iniciativa.prioridadBacklog ?? 'No registrada' }}
+                </p>
+              </div>
+
+
+              <!-- PRIORIDAD TÉCNICA -->
+
+              <div
+                class="
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50/70
+                  p-4
+                "
+              >
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Prioridad técnica
+                </p>
+
+                <p class="mt-2 text-sm font-bold text-slate-700">
+                  {{ valorTexto(iniciativa.prioridadTecnica) }}
+                </p>
+              </div>
+
+            </div>
+
+
+            <!-- DESCRIPCIÓN WO -->
+
+            @if (iniciativa.descripcionWo) {
+
+              <div
+                class="
+                  mt-4
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50/70
+                  p-5
+                "
+              >
+
+                <p
+                  class="
+                    text-[10px]
+                    font-extrabold
+                    uppercase
+                    tracking-wider
+                    text-slate-400
+                  "
+                >
+                  Descripción WO
+                </p>
+
+                <p
+                  class="
+                    mt-3
+                    whitespace-pre-line
+                    text-sm
+                    leading-6
+                    text-slate-600
+                  "
+                >
+                  {{ iniciativa.descripcionWo }}
+                </p>
+
+              </div>
+
+            }
+
+          </section>
+
+
+          <!-- ================================================= -->
+          <!-- SEGUIMIENTO                                       -->
+          <!-- ================================================= -->
+
+       <!-- ========================================================= -->
+<!-- TRAZABILIDAD DE LA INICIATIVA                             -->
+<!-- ========================================================= -->
+
+<section
+  class="overflow-hidden rounded-[24px]
+         border border-slate-200/80
+         bg-white
+         shadow-[0_10px_35px_rgba(15,23,42,0.05)]">
+
+  <!-- ======================================================= -->
+  <!-- HEADER                                                  -->
+  <!-- ======================================================= -->
+
+  <div
+    class="flex flex-col gap-5
+           border-b border-slate-100
+           px-5 py-5
+           sm:px-6
+           lg:flex-row lg:items-center lg:justify-between">
+
+    <div class="min-w-0">
+
+      <div class="flex items-center gap-3">
+
+        <div
+          class="flex h-10 w-10 shrink-0
+                 items-center justify-center
+                 rounded-xl
+                 bg-[#eef8f2]
+                 text-[#147a43]">
+
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <path d="M4 6h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 18h10"/>
+
+            <circle
+              cx="18"
+              cy="18"
+              r="2.5">
+            </circle>
+
+          </svg>
+
+        </div>
+
+
+        <div class="min-w-0">
+
+          <div class="flex flex-wrap items-center gap-2">
+
+            <h2
+              class="text-[16px]
+                     font-bold
+                     tracking-[-0.02em]
+                     text-slate-900">
+
+              Trazabilidad de la iniciativa
+
+            </h2>
+
+
+            @if (etapaActual(); as actual) {
+
+              <span
+                class="inline-flex items-center gap-1.5
+                       rounded-full
+                       border border-emerald-200
+                       bg-emerald-50
+                       px-2.5 py-1
+                       text-[10px]
+                       font-bold
+                       uppercase
+                       tracking-[0.08em]
+                       text-emerald-700">
+
+                <span
+                  class="h-1.5 w-1.5
+                         rounded-full
+                         bg-emerald-500">
+                </span>
+
+                {{ limpiarEstado(actual.estado) }}
+
+              </span>
+
+            }
+
+          </div>
+
+
+          <p
+            class="mt-1
+                   text-[12px]
+                   leading-5
+                   text-slate-500">
+
+            Historial de etapas, responsables, tiempos y gestiones realizadas sobre la iniciativa.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- AGREGAR SEGUIMIENTO -->
+
+    <button
+      type="button"
+      (click)="abrirSeguimiento()"
+      class="inline-flex h-10
+             shrink-0
+             items-center justify-center gap-2
+             rounded-xl
+             bg-[#116f3a]
+             px-4
+             text-[12px]
+             font-semibold
+             text-white
+             shadow-sm
+             transition-all
+             hover:bg-[#0d5c30]
+             hover:shadow-md
+             active:scale-[0.98]">
+
+      <svg
+        class="h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path d="M12 5v14"/>
+        <path d="M5 12h14"/>
+
+      </svg>
+
+      Agregar seguimiento
+
+    </button>
+
+  </div>
+
+
+  <!-- ======================================================= -->
+  <!-- CONTENIDO                                               -->
+  <!-- ======================================================= -->
+
+  <div class="px-4 py-5 sm:px-6 sm:py-6">
+
+
+    <!-- ===================================================== -->
+    <!-- CARGANDO                                              -->
+    <!-- ===================================================== -->
+
+    @if (cargandoTrazabilidad()) {
+
+      <div
+        class="flex min-h-[220px]
+               items-center justify-center">
+
+        <div class="text-center">
+
+          <div
+            class="mx-auto h-8 w-8
+                   animate-spin
+                   rounded-full
+                   border-[3px]
+                   border-slate-200
+                   border-t-[#116f3a]">
+          </div>
+
+          <p
+            class="mt-4
+                   text-[12px]
+                   font-medium
+                   text-slate-500">
+
+            Cargando trazabilidad...
+
+          </p>
+
+        </div>
+
+      </div>
+
+    }
+
+
+    <!-- ===================================================== -->
+    <!-- ERROR                                                 -->
+    <!-- ===================================================== -->
+
+    @else if (errorTrazabilidad()) {
+
+      <div
+        class="rounded-2xl
+               border border-red-200
+               bg-red-50/70
+               px-5 py-6
+               text-center">
+
+        <div
+          class="mx-auto flex h-10 w-10
+                 items-center justify-center
+                 rounded-full
+                 bg-red-100
+                 text-red-600">
+
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <circle
+              cx="12"
+              cy="12"
+              r="9">
+            </circle>
+
+            <path d="M12 8v5"/>
+            <path d="M12 16.5h.01"/>
+
+          </svg>
+
+        </div>
+
+
+        <p
+          class="mt-3
+                 text-[13px]
+                 font-semibold
+                 text-red-800">
+
+          No fue posible cargar la trazabilidad
+
+        </p>
+
+
+        <p
+          class="mx-auto mt-1
+                 max-w-md
+                 text-[11px]
+                 leading-5
+                 text-red-600">
+
+          Intenta actualizar nuevamente la información de la iniciativa.
+
+        </p>
+
+
+        <button
+          type="button"
+          (click)="cargarTrazabilidad()"
+          class="mt-4
+                 rounded-xl
+                 border border-red-200
+                 bg-white
+                 px-4 py-2
+                 text-[11px]
+                 font-semibold
+                 text-red-700
+                 transition
+                 hover:bg-red-50">
+
+          Reintentar
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- ===================================================== -->
+    <!-- SIN ETAPAS                                            -->
+    <!-- ===================================================== -->
+
+    @else if (etapasOrdenadas().length === 0) {
+
+      <div
+        class="rounded-2xl
+               border border-dashed border-slate-200
+               bg-slate-50/50
+               px-6 py-12
+               text-center">
+
+        <div
+          class="mx-auto flex h-12 w-12
+                 items-center justify-center
+                 rounded-2xl
+                 bg-white
+                 text-slate-400
+                 shadow-sm">
+
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <path d="M4 6h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 18h10"/>
+
+          </svg>
+
+        </div>
+
+
+        <h3
+          class="mt-4
+                 text-[13px]
+                 font-semibold
+                 text-slate-800">
+
+          Aún no existe trazabilidad
+
+        </h3>
+
+
+        <p
+          class="mx-auto mt-1
+                 max-w-md
+                 text-[11px]
+                 leading-5
+                 text-slate-500">
+
+          Cuando se registre el primer seguimiento aparecerá aquí la historia de la iniciativa.
+
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- ===================================================== -->
+    <!-- TIMELINE                                              -->
+    <!-- ===================================================== -->
+
+    @else {
+
+      <div
+        class="relative
+               mx-auto
+               max-w-[1180px]">
+
+
+        <!-- LÍNEA PRINCIPAL -->
+
+        <div
+          class="absolute
+                 bottom-7 left-[19px] top-7
+                 w-px
+                 bg-slate-200
+                 sm:left-[23px]">
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- ETAPAS                                            -->
+        <!-- ================================================= -->
+
+        <div class="space-y-5">
+
+          @for (
+            etapa of etapasOrdenadas();
+            track etapa.id
+          ) {
+
+            <article
+              class="relative
+                     pl-12
+                     sm:pl-14">
+
+
+              <!-- =========================================== -->
+              <!-- NODO TIMELINE                               -->
+              <!-- =========================================== -->
+
+              <div
+                class="absolute
+                       left-0 top-5
+                       z-10
+                       flex h-10 w-10
+                       items-center justify-center
+                       rounded-xl
+                       border-4 border-white
+                       shadow-sm
+                       sm:h-12 sm:w-12"
+                [class.bg-[#116f3a]]="etapa.activa"
+                [class.text-white]="etapa.activa"
+                [class.bg-slate-100]="!etapa.activa"
+                [class.text-slate-500]="!etapa.activa">
+
+                @if (etapa.activa) {
+
+                  <span
+                    class="relative flex h-3 w-3">
+
+                    <span
+                      class="absolute inline-flex
+                             h-full w-full
+                             animate-ping
+                             rounded-full
+                             bg-white
+                             opacity-40">
+                    </span>
+
+                    <span
+                      class="relative inline-flex
+                             h-3 w-3
+                             rounded-full
+                             bg-white">
+                    </span>
+
+                  </span>
+
+                } @else {
+
+                  <svg
+                    class="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2">
+
+                    <path d="m5 12 4 4L19 6"/>
+
+                  </svg>
+
+                }
+
+              </div>
+
+
+              <!-- =========================================== -->
+              <!-- CARD ETAPA                                  -->
+              <!-- =========================================== -->
+
+              <div
+                class="overflow-hidden
+                       rounded-[20px]
+                       border
+                       bg-white
+                       transition-all"
+                [class.border-emerald-200]="etapa.activa"
+                [class.shadow-[0_10px_35px_rgba(17,111,58,0.08)]]="etapa.activa"
+                [class.border-slate-200]="!etapa.activa"
+                [class.shadow-[0_4px_18px_rgba(15,23,42,0.035)]]="!etapa.activa">
+
+
+                <!-- ========================================= -->
+                <!-- CABECERA ETAPA                            -->
+                <!-- ========================================= -->
+
+                <div
+                  class="px-4 py-4
+                         sm:px-5 sm:py-5"
+                  [class.bg-emerald-50/40]="etapa.activa">
+
+                  <div
+                    class="flex flex-col gap-4
+                           xl:flex-row
+                           xl:items-start
+                           xl:justify-between">
+
+
+                    <!-- NOMBRE -->
+
+                    <div class="min-w-0">
+
+                      <div
+                        class="flex flex-wrap
+                               items-center gap-2">
+
+                        <h3
+                          class="text-[15px]
+                                 font-bold
+                                 tracking-[-0.02em]
+                                 text-slate-900">
+
+                          {{ limpiarEstado(etapa.estado) }}
+
+                        </h3>
+
+
+                        @if (etapa.activa) {
+
+                          <span
+                            class="inline-flex items-center gap-1.5
+                                   rounded-full
+                                   bg-[#116f3a]
+                                   px-2.5 py-1
+                                   text-[9px]
+                                   font-bold
+                                   uppercase
+                                   tracking-[0.09em]
+                                   text-white">
+
+                            <span
+                              class="h-1.5 w-1.5
+                                     rounded-full
+                                     bg-white">
+                            </span>
+
+                            Etapa actual
+
+                          </span>
+
+                        }
+
+
+                        <span
+                          class="inline-flex items-center
+                                 rounded-full
+                                 border
+                                 px-2.5 py-1
+                                 text-[9px]
+                                 font-bold
+                                 uppercase
+                                 tracking-[0.07em]"
+                          [class]="claseCumplimiento(
+                            etapa.estadoCumplimiento
+                          )">
+
+                          {{
+                            textoCumplimiento(
+                              etapa.estadoCumplimiento
+                            )
+                          }}
+
+                        </span>
+
+                      </div>
+
+
+                      <!-- RESPONSABLE -->
+
+                      <div
+                        class="mt-3
+                               flex items-center gap-2.5">
+
+                        <div
+                          class="flex h-8 w-8
+                                 shrink-0
+                                 items-center justify-center
+                                 rounded-lg
+                                 bg-slate-900
+                                 text-[9px]
+                                 font-bold
+                                 text-white">
+
+                          {{
+                            iniciales(
+                              etapa.responsable
+                            )
+                          }}
+
+                        </div>
+
+
+                        <div class="min-w-0">
+
+                          <p
+                            class="text-[9px]
+                                   font-semibold
+                                   uppercase
+                                   tracking-[0.08em]
+                                   text-slate-400">
+
+                            Responsable
+
+                          </p>
+
+                          <p
+                            class="mt-0.5
+                                   truncate
+                                   text-[11px]
+                                   font-semibold
+                                   text-slate-700">
+
+                            {{
+                              etapa.responsable ||
+                              'Sin responsable'
+                            }}
+
+                          </p>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+                    <!-- ===================================== -->
+                    <!-- CONTROL DE TIEMPO                     -->
+                    <!-- ===================================== -->
+
+                    <div
+                      class="grid grid-cols-2 gap-2
+                             sm:grid-cols-4
+                             xl:min-w-[500px]">
+
+
+                      <!-- INICIO -->
+
+                      <div
+                        class="rounded-xl
+                               border border-slate-100
+                               bg-white
+                               px-3 py-2.5">
+
+                        <p
+                          class="text-[8px]
+                                 font-bold
+                                 uppercase
+                                 tracking-[0.08em]
+                                 text-slate-400">
+
+                          Inicio
+
+                        </p>
+
+                        <p
+                          class="mt-1
+                                 text-[10px]
+                                 font-semibold
+                                 text-slate-700">
+
+                          {{
+                            formatearFecha(
+                              etapa.fechaInicio
+                            )
+                          }}
+
+                        </p>
+
+                      </div>
+
+
+                      <!-- OBJETIVO -->
+
+                      <div
+                        class="rounded-xl
+                               border border-slate-100
+                               bg-white
+                               px-3 py-2.5">
+
+                        <p
+                          class="text-[8px]
+                                 font-bold
+                                 uppercase
+                                 tracking-[0.08em]
+                                 text-slate-400">
+
+                          Objetivo
+
+                        </p>
+
+                        <p
+                          class="mt-1
+                                 text-[10px]
+                                 font-semibold
+                                 text-slate-700">
+
+                          {{
+                            formatearFecha(
+                              etapa.fechaObjetivo
+                            )
+                          }}
+
+                        </p>
+
+                      </div>
+
+
+                      <!-- PLANIFICADO -->
+
+                      <div
+                        class="rounded-xl
+                               border border-slate-100
+                               bg-white
+                               px-3 py-2.5">
+
+                        <p
+                          class="text-[8px]
+                                 font-bold
+                                 uppercase
+                                 tracking-[0.08em]
+                                 text-slate-400">
+
+                          Planificado
+
+                        </p>
+
+                        <p
+                          class="mt-1
+                                 text-[10px]
+                                 font-bold
+                                 text-slate-800">
+
+                          {{
+                            etapa.diasPlanificados ?? 0
+                          }}
+
+                          {{
+                            etapa.diasPlanificados === 1
+                              ? 'día'
+                              : 'días'
+                          }}
+
+                        </p>
+
+                      </div>
+
+
+                      <!-- RESTANTES / CIERRE -->
+
+                      <div
+                        class="rounded-xl
+                               border px-3 py-2.5"
+                        [class.border-emerald-100]="
+                          etapa.activa &&
+                          (etapa.diasRestantes ?? 0) > 0
+                        "
+                        [class.bg-emerald-50]="
+                          etapa.activa &&
+                          (etapa.diasRestantes ?? 0) > 0
+                        "
+                        [class.border-red-100]="
+                          etapa.activa &&
+                          (etapa.diasRetraso ?? 0) > 0
+                        "
+                        [class.bg-red-50]="
+                          etapa.activa &&
+                          (etapa.diasRetraso ?? 0) > 0
+                        "
+                        [class.border-slate-100]="
+                          !etapa.activa
+                        "
+                        [class.bg-white]="
+                          !etapa.activa
+                        ">
+
+                        @if (etapa.activa) {
+
+                          @if (
+                            (etapa.diasRetraso ?? 0) > 0
+                          ) {
+
+                            <p
+                              class="text-[8px]
+                                     font-bold
+                                     uppercase
+                                     tracking-[0.08em]
+                                     text-red-500">
+
+                              Retraso
+
+                            </p>
+
+                            <p
+                              class="mt-1
+                                     text-[10px]
+                                     font-bold
+                                     text-red-700">
+
+                              {{
+                                etapa.diasRetraso
+                              }}
+                              días
+
+                            </p>
+
+                          } @else {
+
+                            <p
+                              class="text-[8px]
+                                     font-bold
+                                     uppercase
+                                     tracking-[0.08em]
+                                     text-emerald-600">
+
+                              Restantes
+
+                            </p>
+
+                            <p
+                              class="mt-1
+                                     text-[10px]
+                                     font-bold
+                                     text-emerald-700">
+
+                              {{
+                                etapa.diasRestantes ?? 0
+                              }}
+
+                              {{
+                                etapa.diasRestantes === 1
+                                  ? 'día'
+                                  : 'días'
+                              }}
+
+                            </p>
+
+                          }
+
+                        } @else {
+
+                          <p
+                            class="text-[8px]
+                                   font-bold
+                                   uppercase
+                                   tracking-[0.08em]
+                                   text-slate-400">
+
+                            Cierre
+
+                          </p>
+
+                          <p
+                            class="mt-1
+                                   text-[10px]
+                                   font-semibold
+                                   text-slate-700">
+
+                            {{
+                              formatearFecha(
+                                etapa.fechaCierre
+                              )
+                            }}
+
+                          </p>
+
+                        }
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <!-- ========================================= -->
+                <!-- SEGUIMIENTOS DE LA ETAPA                  -->
+                <!-- ========================================= -->
+
+                <div
+                  class="border-t border-slate-100
+                         bg-slate-50/40
+                         px-4 py-4
+                         sm:px-5">
+
+
+                  <!-- CABECERA -->
+
+                  <div
+                    class="mb-3
+                           flex items-center
+                           justify-between gap-3">
+
+                    <div
+                      class="flex items-center gap-2">
+
+                      <svg
+                        class="h-3.5 w-3.5
+                               text-slate-400"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8">
+
+                        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+
+                      </svg>
+
+                      <p
+                        class="text-[10px]
+                               font-bold
+                               uppercase
+                               tracking-[0.08em]
+                               text-slate-500">
+
+                        Gestiones de la etapa
+
+                      </p>
+
+                    </div>
+
+
+                    <span
+                      class="rounded-full
+                             bg-white
+                             px-2.5 py-1
+                             text-[9px]
+                             font-bold
+                             text-slate-500
+                             shadow-sm">
+
+                      {{
+                        totalSeguimientosEtapa(
+                          etapa.id
+                        )
+                      }}
+
+                      {{
+                        totalSeguimientosEtapa(
+                          etapa.id
+                        ) === 1
+                          ? 'registro'
+                          : 'registros'
+                      }}
+
+                    </span>
+
+                  </div>
+
+
+                  <!-- ======================================= -->
+                  <!-- LISTA DE SEGUIMIENTOS                   -->
+                  <!-- ======================================= -->
+
+                  @if (
+                    seguimientosPorEtapa(
+                      etapa.id
+                    ).length > 0
+                  ) {
+
+                    <div class="space-y-2.5">
+
+                      @for (
+                        seguimiento of
+                          seguimientosPorEtapa(
+                            etapa.id
+                          );
+                        track seguimiento.id
+                      ) {
+
+                        <div
+                          class="group
+                                 rounded-xl
+                                 border border-slate-200/80
+                                 bg-white
+                                 px-3.5 py-3
+                                 transition-all
+                                 hover:border-slate-300
+                                 hover:shadow-sm">
+
+
+                          <div
+                            class="flex gap-3">
+
+
+                            <!-- AVATAR -->
+
+                            <div
+                              class="flex h-8 w-8
+                                     shrink-0
+                                     items-center justify-center
+                                     rounded-lg
+                                     bg-[#eef8f2]
+                                     text-[9px]
+                                     font-bold
+                                     text-[#116f3a]">
+
+                              {{
+                                iniciales(
+                                  seguimiento.usuario
+                                )
+                              }}
+
+                            </div>
+
+
+                            <!-- CONTENIDO -->
+
+                            <div class="min-w-0 flex-1">
+
+
+                              <!-- USUARIO + FECHA -->
+
+                              <div
+                                class="flex flex-col gap-1
+                                       sm:flex-row
+                                       sm:items-center
+                                       sm:justify-between">
+
+                                <div
+                                  class="flex min-w-0
+                                         items-center gap-2">
+
+                                  <span
+                                    class="truncate
+                                           text-[11px]
+                                           font-bold
+                                           text-slate-800">
+
+                                    {{
+                                      seguimiento.usuario
+                                    }}
+
+                                  </span>
+
+
+                                  @if (
+                                    seguimiento.estadoAnterior !==
+                                    seguimiento.estadoNuevo
+                                  ) {
+
+                                    <span
+                                      class="hidden
+                                             rounded-full
+                                             bg-blue-50
+                                             px-2 py-0.5
+                                             text-[8px]
+                                             font-bold
+                                             uppercase
+                                             tracking-[0.06em]
+                                             text-blue-600
+                                             sm:inline-flex">
+
+                                      Cambio de etapa
+
+                                    </span>
+
+                                  }
+
+                                </div>
+
+
+                                <span
+                                  class="shrink-0
+                                         text-[9px]
+                                         font-medium
+                                         text-slate-400">
+
+                                  {{
+                                    formatearFechaHora(
+                                      seguimiento.createdAt
+                                    )
+                                  }}
+
+                                </span>
+
+                              </div>
+
+
+                              <!-- COMENTARIO -->
+
+                              <p
+                                class="mt-2
+                                       whitespace-pre-line
+                                       text-[11px]
+                                       leading-[1.7]
+                                       text-slate-600">
+
+                                {{
+                                  seguimiento.comentario
+                                }}
+
+                              </p>
+
+
+                              <!-- CAMBIO DE ESTADO -->
+
+                              @if (
+                                seguimiento.estadoAnterior !==
+                                seguimiento.estadoNuevo
+                              ) {
+
+                                <div
+                                  class="mt-3
+                                         flex flex-wrap
+                                         items-center gap-2
+                                         rounded-lg
+                                         bg-slate-50
+                                         px-3 py-2">
+
+                                  <span
+                                    class="text-[8px]
+                                           font-bold
+                                           uppercase
+                                           tracking-[0.07em]
+                                           text-slate-400">
+
+                                    Transición
+
+                                  </span>
+
+
+                                  <span
+                                    class="rounded-md
+                                           bg-white
+                                           px-2 py-1
+                                           text-[9px]
+                                           font-semibold
+                                           text-slate-600
+                                           shadow-sm">
+
+                                    {{
+                                      limpiarEstado(
+                                        seguimiento.estadoAnterior
+                                      )
+                                    }}
+
+                                  </span>
+
+
+                                  <svg
+                                    class="h-3 w-3
+                                           text-slate-300"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2">
+
+                                    <path d="M5 12h14"/>
+                                    <path d="m13 6 6 6-6 6"/>
+
+                                  </svg>
+
+
+                                  <span
+                                    class="rounded-md
+                                           bg-emerald-50
+                                           px-2 py-1
+                                           text-[9px]
+                                           font-bold
+                                           text-emerald-700">
+
+                                    {{
+                                      limpiarEstado(
+                                        seguimiento.estadoNuevo
+                                      )
+                                    }}
+
+                                  </span>
+
+                                </div>
+
+                              }
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+                      }
+
+                    </div>
+
+                  } @else {
+
+                    <!-- SIN SEGUIMIENTOS -->
+
+                    <div
+                      class="rounded-xl
+                             border border-dashed
+                             border-slate-200
+                             bg-white/70
+                             px-4 py-5
+                             text-center">
+
+                      <p
+                        class="text-[10px]
+                               font-medium
+                               text-slate-400">
+
+                        No hay gestiones registradas en esta etapa.
+
+                      </p>
+
+                    </div>
+
+                  }
+
+                </div>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- COLUMNA DERECHA                                   -->
+        <!-- ================================================= -->
+
+        <aside class="space-y-6">
+
+          <!-- RESPONSABLES -->
+
+          <section
+            class="
+              overflow-hidden
+              rounded-[22px]
+              border
+              border-slate-200
+              bg-white
+              shadow-sm
+            "
+          >
+
+            <div
+              class="
+                border-b
+                border-slate-100
+                px-5
+                py-5
+              "
+            >
+
+              <p
+                class="
+                  text-[10px]
+                  font-extrabold
+                  uppercase
+                  tracking-[0.14em]
+                  text-emerald-700
+                "
+              >
+                Equipo
+              </p>
+
+              <h2
+                class="
+                  mt-1
+                  text-base
+                  font-black
+                  text-slate-900
+                "
+              >
+                Responsables
+              </h2>
+
+            </div>
+
+
+            <div class="divide-y divide-slate-100 px-5">
+
+              <!-- EXPERTO FUNCIONAL -->
+
+              <div class="flex items-center gap-3 py-4">
+
+                <div
+                  class="
+                    flex
+                    h-10
+                    w-10
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-emerald-50
+                    text-xs
+                    font-black
+                    text-emerald-700
+                  "
+                >
+                  {{ iniciales(iniciativa.expertoFuncional) }}
+                </div>
+
+                <div class="min-w-0">
+
+                  <p
+                    class="
+                      text-[10px]
+                      font-bold
+                      uppercase
+                      text-slate-400
+                    "
+                  >
+                    Experto funcional
+                  </p>
+
+                  <p
+                    class="
+                      mt-1
+                      truncate
+                      text-sm
+                      font-semibold
+                      text-slate-700
+                    "
+                  >
+                    {{ valorTexto(iniciativa.expertoFuncional) }}
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- EXPERTO TÉCNICO -->
+
+              <div class="flex items-center gap-3 py-4">
+
+                <div
+                  class="
+                    flex
+                    h-10
+                    w-10
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-slate-100
+                    text-xs
+                    font-black
+                    text-slate-600
+                  "
+                >
+                  {{ iniciales(iniciativa.expertoTecnico) }}
+                </div>
+
+                <div class="min-w-0">
+
+                  <p
+                    class="
+                      text-[10px]
+                      font-bold
+                      uppercase
+                      text-slate-400
+                    "
+                  >
+                    Experto técnico
+                  </p>
+
+                  <p
+                    class="
+                      mt-1
+                      text-sm
+                      font-semibold
+                      text-slate-700
+                    "
+                  >
+                    {{ valorTexto(iniciativa.expertoTecnico) }}
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- ING SOLUCIONES -->
+
+              <div class="flex items-center gap-3 py-4">
+
+                <div
+                  class="
+                    flex
+                    h-10
+                    w-10
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-red-50
+                    text-xs
+                    font-black
+                    text-red-600
+                  "
+                >
+                  {{ iniciales(iniciativa.ingenieroSoluciones) }}
+                </div>
+
+                <div class="min-w-0">
+
+                  <p
+                    class="
+                      text-[10px]
+                      font-bold
+                      uppercase
+                      text-slate-400
+                    "
+                  >
+                    Ing. soluciones
+                  </p>
+
+                  <p
+                    class="
+                      mt-1
+                      text-sm
+                      font-semibold
+                      text-slate-700
+                    "
+                  >
+                    {{ valorTexto(iniciativa.ingenieroSoluciones) }}
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- ING REQUERIMIENTOS -->
+
+              <div class="flex items-center gap-3 py-4">
+
+                <div
+                  class="
+                    flex
+                    h-10
+                    w-10
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-blue-50
+                    text-xs
+                    font-black
+                    text-blue-700
+                  "
+                >
+                  {{ iniciales(iniciativa.ingenieroRequerimientos) }}
+                </div>
+
+                <div class="min-w-0">
+
+                  <p
+                    class="
+                      text-[10px]
+                      font-bold
+                      uppercase
+                      text-slate-400
+                    "
+                  >
+                    Ing. requerimientos
+                  </p>
+
+                  <p
+                    class="
+                      mt-1
+                      text-sm
+                      font-semibold
+                      text-slate-700
+                    "
+                  >
+                    {{ valorTexto(iniciativa.ingenieroRequerimientos) }}
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- ING RQM -->
+
+              <div class="flex items-center gap-3 py-4">
+
+                <div
+                  class="
+                    flex
+                    h-10
+                    w-10
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-slate-900
+                    text-xs
+                    font-black
+                    text-white
+                  "
+                >
+                  {{ iniciales(iniciativa.ingenieroRqm) }}
+                </div>
+
+                <div class="min-w-0">
+
+                  <p
+                    class="
+                      text-[10px]
+                      font-bold
+                      uppercase
+                      text-slate-400
+                    "
+                  >
+                    Ing. RQM
+                  </p>
+
+                  <p
+                    class="
+                      mt-1
+                      text-sm
+                      font-semibold
+                      text-slate-700
+                    "
+                  >
+                    {{ valorTexto(iniciativa.ingenieroRqm) }}
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- PROJECT LEAD -->
+
+              <div class="flex items-center gap-3 py-4">
+
+                <div
+                  class="
+                    flex
+                    h-10
+                    w-10
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-xl
+                    bg-amber-50
+                    text-xs
+                    font-black
+                    text-amber-700
+                  "
+                >
+                  {{ iniciales(iniciativa.projectLead) }}
+                </div>
+
+                <div class="min-w-0">
+
+                  <p
+                    class="
+                      text-[10px]
+                      font-bold
+                      uppercase
+                      text-slate-400
+                    "
+                  >
+                    Project Lead
+                  </p>
+
+                  <p
+                    class="
+                      mt-1
+                      text-sm
+                      font-semibold
+                      text-slate-700
+                    "
+                  >
+                    {{ valorTexto(iniciativa.projectLead) }}
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- ================================================= -->
+          <!-- INFORMACIÓN SOLICITUD                             -->
+          <!-- ================================================= -->
+
+          <section
+            class="
+              rounded-[22px]
+              border
+              border-slate-200
+              bg-white
+              p-5
+              shadow-sm
+            "
+          >
+
+            <p
+              class="
+                text-[10px]
+                font-extrabold
+                uppercase
+                tracking-[0.14em]
+                text-slate-400
+              "
+            >
+              Solicitud
+            </p>
+
+            <h2
+              class="
+                mt-1
+                text-base
+                font-black
+                text-slate-900
+              "
+            >
+              Información general
+            </h2>
+
+
+            <div class="mt-5 divide-y divide-slate-100">
+
+              <div class="py-3">
+
+                <p
+                  class="
+                    text-[10px]
+                    font-bold
+                    uppercase
+                    text-slate-400
+                  "
+                >
+                  Área solicitante
+                </p>
+
+                <p class="mt-1.5 text-sm font-semibold text-slate-700">
+                  {{ valorTexto(iniciativa.areaSolicitante) }}
+                </p>
+
+              </div>
+
+
+              <div class="py-3">
+
+                <p
+                  class="
+                    text-[10px]
+                    font-bold
+                    uppercase
+                    text-slate-400
+                  "
+                >
+                  Usuario solicitante
+                </p>
+
+                <p class="mt-1.5 text-sm font-semibold text-slate-700">
+                  {{ valorTexto(iniciativa.usuarioSolicitante) }}
+                </p>
+
+              </div>
+
+
+              <div class="py-3">
+
+                <p
+                  class="
+                    text-[10px]
+                    font-bold
+                    uppercase
+                    text-slate-400
+                  "
+                >
+                  Fecha solicitud
+                </p>
+
+                <p class="mt-1.5 text-sm font-semibold text-slate-700">
+                  {{ iniciativa.fechaSolicitud || 'No registrada' }}
+                </p>
+
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- ================================================= -->
+          <!-- PROVEEDORES                                      -->
+          <!-- ================================================= -->
+
+          <section
+            class="
+              rounded-[22px]
+              border
+              border-slate-200
+              bg-white
+              p-5
+              shadow-sm
+            "
+          >
+
+            <p
+              class="
+                text-[10px]
+                font-extrabold
+                uppercase
+                tracking-[0.14em]
+                text-slate-400
+              "
+            >
+              Ejecución
+            </p>
+
+            <h2
+              class="
+                mt-1
+                text-base
+                font-black
+                text-slate-900
+              "
+            >
+              Aliados y calidad
+            </h2>
+
+
+            <div class="mt-5 divide-y divide-slate-100">
+
+              <div class="py-3">
+
+                <p
+                  class="
+                    text-[10px]
+                    font-bold
+                    uppercase
+                    text-slate-400
+                  "
+                >
+                  Aliado
+                </p>
+
+                <p class="mt-1.5 text-sm font-semibold text-slate-700">
+                  {{ valorTexto(iniciativa.aliado) }}
+                </p>
+
+              </div>
+
+
+              <div class="py-3">
+
+                <p
+                  class="
+                    text-[10px]
+                    font-bold
+                    uppercase
+                    text-slate-400
+                  "
+                >
+                  Aliado desarrollo
+                </p>
+
+                <p class="mt-1.5 text-sm font-semibold text-slate-700">
+                  {{ valorTexto(iniciativa.aliadoDesarrollo) }}
+                </p>
+
+              </div>
+
+
+              <div class="py-3">
+
+                <p
+                  class="
+                    text-[10px]
+                    font-bold
+                    uppercase
+                    text-slate-400
+                  "
+                >
+                  Aliado calidad
+                </p>
+
+                <p class="mt-1.5 text-sm font-semibold text-slate-700">
+                  {{ valorTexto(iniciativa.aliadoCalidad) }}
+                </p>
+
+              </div>
+
+
+              <div class="py-3">
+
+                <p
+                  class="
+                    text-[10px]
+                    font-bold
+                    uppercase
+                    text-slate-400
+                  "
+                >
+                  Casa QA
+                </p>
+
+                <p class="mt-1.5 text-sm font-semibold text-slate-700">
+                  {{ valorTexto(iniciativa.casaQa) }}
+                </p>
+
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- COSTOS -->
+
+          @if (tieneCostos()) {
+
+            <section
+              class="
+                rounded-[22px]
+                border
+                border-slate-200
+                bg-white
+                p-5
+                shadow-sm
+              "
+            >
+
+              <p
+                class="
+                  text-[10px]
+                  font-extrabold
+                  uppercase
+                  tracking-[0.14em]
+                  text-slate-400
+                "
+              >
+                Presupuesto
+              </p>
+
+              <h2
+                class="
+                  mt-1
+                  text-base
+                  font-black
+                  text-slate-900
+                "
+              >
+                Costos
+              </h2>
+
+
+              <div class="mt-5 grid grid-cols-2 gap-3">
+
+                <div
+                  class="
+                    rounded-xl
+                    bg-slate-50
+                    p-4
+                  "
+                >
+
+                  <p
+                    class="
+                      text-[10px]
+                      font-bold
+                      uppercase
+                      text-slate-400
+                    "
+                  >
+                    Desarrollo
+                  </p>
+
+                  <p
+                    class="
+                      mt-2
+                      text-base
+                      font-black
+                      text-slate-800
+                    "
+                  >
+                    {{
+                      iniciativa.costoDesarrollo
+                        ? ('$' + iniciativa.costoDesarrollo)
+                        : '—'
+                    }}
+                  </p>
+
+                </div>
+
+
+                <div
+                  class="
+                    rounded-xl
+                    bg-slate-50
+                    p-4
+                  "
+                >
+
+                  <p
+                    class="
+                      text-[10px]
+                      font-bold
+                      uppercase
+                      text-slate-400
+                    "
+                  >
+                    Pruebas
+                  </p>
+
+                  <p
+                    class="
+                      mt-2
+                      text-base
+                      font-black
+                      text-slate-800
+                    "
+                  >
+                    {{
+                      iniciativa.costoPruebas
+                        ? ('$' + iniciativa.costoPruebas)
+                        : '—'
+                    }}
+                  </p>
+
+                </div>
+
+              </div>
+
+            </section>
+
+          }
+
+        </aside>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- MODAL SEGUIMIENTO                                     -->
+    <!-- ===================================================== -->
+
+    @if (mostrarSeguimiento()) {
+
+      <div
+        class="
+          fixed
+          inset-0
+          z-[99999]
+          flex
+          items-center
+          justify-center
+          bg-slate-950/60
+          p-4
+          backdrop-blur-sm
+        "
+        (click)="cerrarSeguimiento()"
+      >
+
+        <div
+          class="
+            w-full
+            max-w-2xl
+            overflow-hidden
+            rounded-[24px]
+            bg-white
+            shadow-2xl
+          "
+          (click)="$event.stopPropagation()"
+        >
+
+          <app-seguimiento-form
+            (cerrar)="cerrarSeguimiento()"
+            (guardar)="guardarSeguimiento($event)"
+          />
+
+        </div>
+
+      </div>
+
+    }
+
+
+    <!-- ===================================================== -->
+    <!-- MODAL EDICIÓN                                         -->
+    <!-- ===================================================== -->
+
+    @if (mostrarEdicion()) {
+
+      <div
+        class="
+          fixed
+          inset-0
+          z-[99999]
+          flex
+          items-center
+          justify-center
+          bg-slate-950/60
+          p-3
+          backdrop-blur-sm
+          sm:p-5
+        "
+        (click)="cerrarEdicion()"
+      >
+
+        <div
+          class="
+            flex
+            max-h-[calc(100vh-24px)]
+            w-full
+            max-w-[1050px]
+            flex-col
+            overflow-hidden
+            rounded-[24px]
+            bg-white
+            shadow-2xl
+            sm:max-h-[calc(100vh-40px)]
+          "
+          (click)="$event.stopPropagation()"
+        >
+
+          <app-iniciativa-form
+            class="
+              block
+              min-h-0
+              w-full
+              flex-1
+              overflow-hidden
+            "
+            [titulo]="'Editar iniciativa'"
+            [subtitulo]="'Actualiza la información de la iniciativa seleccionada.'"
+            [iniciativa]="iniciativa"
+            (cerrar)="cerrarEdicion()"
+            (guardar)="guardarEdicion($event)"
+          />
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+} @else {
+
+  <!-- ======================================================= -->
+  <!-- NO ENCONTRADA                                           -->
+  <!-- ======================================================= -->
+
+  <div
+    class="
+      flex
+      min-h-[70vh]
+      items-center
+      justify-center
+      px-5
+    "
+  >
+
+    <div
+      class="
+        w-full
+        max-w-lg
+        rounded-[24px]
+        border
+        border-slate-200
+        bg-white
+        p-10
+        text-center
+        shadow-sm
+      "
+    >
+
+      <div
+        class="
+          mx-auto
+          flex
+          h-14
+          w-14
+          items-center
+          justify-center
+          rounded-2xl
+          bg-red-50
+          text-xl
+          font-black
+          text-red-600
+        "
+      >
+        !
+      </div>
+
+      <h2
+        class="
+          mt-5
+          text-xl
+          font-black
+          text-slate-900
+        "
+      >
+        Iniciativa no encontrada
+      </h2>
+
+      <p
+        class="
+          mt-2
+          text-sm
+          leading-6
+          text-slate-500
+        "
+      >
+        No fue posible encontrar la iniciativa solicitada dentro
+        del backlog actual.
+      </p>
+
+      <a
+        routerLink="/backlog"
+        class="
+          mt-6
+          inline-flex
+          items-center
+          justify-center
+          rounded-xl
+          bg-emerald-700
+          px-5
+          py-3
+          text-sm
+          font-bold
+          text-white
+          transition
+          hover:bg-emerald-800
+        "
+      >
+        Volver al backlog
+      </a>
+
+    </div>
+
+  </div>
+
+}

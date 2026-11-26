@@ -1,0 +1,17 @@
+
+# Instaladores y comprimidos
+*.exe
+*.zip
+*.7z
+*.rar
+
+# Bases de datos locales
+*.mv.db
+*.trace.db
+
+# Archivos generados
+node_modules/
+.angular/
+target/
+dist/
+*.log

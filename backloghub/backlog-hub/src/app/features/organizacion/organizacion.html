@@ -1,0 +1,360 @@
+<div class="organizacion-page space-y-5">
+
+  <!-- CABECERA INSTITUCIONAL -->
+<section class="org-hero" aria-labelledby="org-title">
+  <div class="org-hero-glow" aria-hidden="true"></div>
+  <div class="org-hero-top">
+    <div class="org-breadcrumb"><span class="org-breadcrumb-mark"></span> BACKLOG HUB <span class="org-breadcrumb-divider">/</span> ADMINISTRACIÓN <span class="org-breadcrumb-divider">/</span> ORGANIZACIÓN</div>
+    <button type="button" (click)="cargar()" [disabled]="cargando" class="org-header-button"><span class="org-refresh-icon" aria-hidden="true">↻</span>{{ cargando ? 'Actualizando...' : 'Actualizar datos' }}</button>
+  </div>
+  <div class="org-hero-main">
+    <div class="org-hero-copy">
+      <div class="org-hero-kicker"><span class="org-kicker-line"></span> CENTRO DE ADMINISTRACIÓN</div>
+      <h1 id="org-title">Estructura <span>organizacional.</span></h1>
+      <p>Personas, equipos y direcciones conectados en un mismo lugar. Gestiona tu estructura con claridad y precisión.</p>
+      <div class="org-hero-actions">
+        <button type="button" (click)="abrirDireccion()" class="org-header-primary"><span aria-hidden="true">＋</span> Nueva dirección</button>
+        <button type="button" (click)="abrirEquipo()" [disabled]="!direcciones.length" class="org-header-button">＋ Nuevo equipo</button>
+        <button type="button" (click)="abrirIntegrante()" [disabled]="!equipos.length || !usuarios.length" class="org-header-button">＋ Asignar persona</button>
+      </div>
+    </div>
+    <div class="org-hero-art" aria-hidden="true">
+      <div class="org-art-orbit org-art-orbit-outer"></div><div class="org-art-orbit org-art-orbit-inner"></div>
+      <div class="org-art-link org-art-link-a"></div><div class="org-art-link org-art-link-b"></div><div class="org-art-link org-art-link-c"></div>
+      <div class="org-art-node org-art-node-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="2.5" width="8" height="6" rx="1.5"/><rect x="2" y="16" width="8" height="6" rx="1.5"/><rect x="14" y="16" width="8" height="6" rx="1.5"/><path d="M12 8.5v4.5M6 16v-3h12v3"/></svg></div>
+      <div class="org-art-node org-art-node-one"><span>01</span></div><div class="org-art-node org-art-node-two"><span>02</span></div><div class="org-art-node org-art-node-three"><span>03</span></div>
+      <div class="org-art-caption">PERSONAS <span>·</span> EQUIPOS <span>·</span> ESTRUCTURA</div>
+    </div>
+  </div>
+  <div class="org-hero-bottom"><span class="org-live-dot"></span> Vista general de la organización <span class="org-hero-bottom-right">Gestión centralizada <span aria-hidden="true">↗</span></span></div>
+</section>
+
+
+
+  <!-- ERROR -->
+
+  <div *ngIf="error" role="alert" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+
+    <span>{{ error }}</span>
+
+    <button type="button" (click)="cargar()" class="rounded-lg bg-rose-100 px-3 py-2 font-semibold hover:bg-rose-200">Reintentar</button>
+
+  </div>
+
+
+
+  <!-- INDICADORES PRINCIPALES -->
+  <section class="org-metrics" aria-label="Indicadores organizacionales">
+    <article class="org-stat org-stat-primary"><div class="org-stat-top"><span class="org-stat-label">Direcciones</span><span class="org-stat-icon" aria-hidden="true">◈</span></div><p class="org-stat-number">{{ direcciones.length }}</p><div class="org-stat-bottom"><span class="org-stat-spark"></span><span>Unidades organizacionales</span></div></article>
+    <article class="org-stat"><div class="org-stat-top"><span class="org-stat-label">Equipos de trabajo</span><span class="org-stat-icon" aria-hidden="true">▦</span></div><p class="org-stat-number">{{ equipos.length }}</p><div class="org-stat-bottom"><span class="org-stat-spark"></span><span>Equipos configurados</span></div></article>
+    <article class="org-stat"><div class="org-stat-top"><span class="org-stat-label">Asignaciones activas</span><span class="org-stat-icon" aria-hidden="true">◎</span></div><p class="org-stat-number">{{ integrantesActivos }}</p><div class="org-stat-bottom"><span class="org-stat-spark"></span><span>Roles en equipos</span></div></article>
+    <article class="org-stat"><div class="org-stat-top"><span class="org-stat-label">Personas asignadas</span><span class="org-stat-icon" aria-hidden="true">♙</span></div><p class="org-stat-number">{{ usuariosAsignados }}</p><div class="org-stat-bottom"><span class="org-stat-spark"></span><span>Usuarios únicos activos</span></div></article>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+
+  <section class="org-panel org-workspace overflow-hidden">
+
+    <div class="org-workspace-head">
+      <div class="org-workspace-heading"><div class="org-workspace-overline">EXPLORAR ORGANIZACIÓN</div><h2>Directorio corporativo</h2><p>Administra tu estructura y consulta las asignaciones de los equipos.</p></div>
+      <div class="org-workspace-controls">
+
+      <div class="org-tab-list" role="tablist" aria-label="Secciones de organización">
+
+        <button type="button" role="tab" [attr.aria-selected]="tab === 'estructura'" (click)="cambiarTab('estructura')"
+
+          class="org-tab" [class.org-tab-active]="tab === 'estructura'">Direcciones y equipos</button>
+
+        <button type="button" role="tab" [attr.aria-selected]="tab === 'personas'" (click)="cambiarTab('personas')"
+
+          class="org-tab" [class.org-tab-active]="tab === 'personas'">Personas y roles</button>
+
+      </div>
+
+      <div class="org-search-wrap">
+
+        <input type="search" [(ngModel)]="busqueda" aria-label="Buscar registros" placeholder="Buscar en organización..." class="org-input" />
+
+      </div>
+      </div>
+    </div>
+
+    <div *ngIf="cargando || cargandoIntegrantes" class="flex items-center justify-center gap-3 px-6 py-5 text-sm text-slate-500" role="status">
+
+      <span class="h-5 w-5 animate-spin rounded-full border-2 border-emerald-100 border-t-emerald-600"></span>
+
+      {{ cargando ? 'Cargando organización...' : 'Cargando asignaciones...' }}
+
+    </div>
+
+
+
+    <ng-container *ngIf="!cargando">
+
+      <!-- DIRECCIONES Y EQUIPOS -->
+
+      <div *ngIf="tab === 'estructura'" class="space-y-7 p-4 sm:p-6">
+
+        <section class="org-inner-panel">
+
+          <div class="org-section-header">
+
+            <div><h2 class="org-section-title">Direcciones</h2><p class="org-section-description">Unidades que agrupan los equipos de trabajo.</p></div>
+
+            <button type="button" (click)="abrirDireccion()" class="org-button-primary">+ Nueva dirección</button>
+
+          </div>
+
+          <div class="overflow-x-auto">
+
+            <table class="org-table min-w-[650px]">
+
+              <thead><tr><th>Dirección</th><th>Equipos</th><th>Estado</th><th class="text-right">Acciones</th></tr></thead>
+
+              <tbody>
+
+                <tr *ngFor="let d of direccionesVisibles">
+
+                  <td><div class="flex items-center gap-3"><span class="org-avatar">{{ d.nombre.charAt(0) }}</span><div><p class="font-bold text-[#111412]">{{ d.nombre }}</p><p class="mt-1 text-xs text-slate-400">{{ d.codigo }}</p></div></div></td>
+
+                  <td><span class="org-count">{{ cantidadEquipos(d.id) }} equipos</span></td>
+
+                  <td><span class="org-status" [class.org-status-inactive]="!d.activo">{{ d.activo ? 'Activa' : 'Inactiva' }}</span></td>
+
+                  <td class="text-right"><button type="button" (click)="abrirDireccion(d)" class="org-button-secondary">Editar</button></td>
+
+                </tr>
+
+                <tr *ngIf="!direccionesVisibles.length"><td colspan="4" class="org-empty">No hay direcciones que coincidan con la búsqueda.</td></tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+
+
+        <section class="org-inner-panel">
+
+          <div class="org-section-header">
+
+            <div><h2 class="org-section-title">Equipos</h2><p class="org-section-description">Equipos asociados a cada dirección y sus integrantes activos.</p></div>
+
+            <button type="button" (click)="abrirEquipo()" [disabled]="!direcciones.length" class="org-button-primary">+ Nuevo equipo</button>
+
+          </div>
+
+          <div class="overflow-x-auto">
+
+            <table class="org-table min-w-[820px]">
+
+              <thead><tr><th>Equipo</th><th>Dirección</th><th>Personas</th><th>Estado</th><th class="text-right">Acciones</th></tr></thead>
+
+              <tbody>
+
+                <tr *ngFor="let e of equiposVisibles">
+
+                  <td><p class="font-bold text-[#111412]">{{ e.nombre }}</p><p class="mt-1 text-xs text-slate-400">{{ e.codigo }}</p></td>
+
+                  <td>{{ nombreDireccion(e.direccionId) }}</td>
+
+                  <td><span class="org-count">{{ integrantesDe(e.id).length }} asignaciones activas</span></td>
+
+                  <td><span class="org-status" [class.org-status-inactive]="!e.activo">{{ e.activo ? 'Activo' : 'Inactivo' }}</span></td>
+
+                  <td class="text-right"><div class="flex justify-end gap-2"><button type="button" (click)="abrirIntegrante(undefined, e.id)" [disabled]="!usuarios.length" class="org-button-secondary">+ Persona</button><button type="button" (click)="abrirEquipo(e)" class="org-button-secondary">Editar</button></div></td>
+
+                </tr>
+
+                <tr *ngIf="!equiposVisibles.length"><td colspan="5" class="org-empty">No hay equipos que coincidan con la búsqueda.</td></tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- MAPA JERÁRQUICO -->
+
+        <section class="org-inner-panel org-hierarchy p-4 sm:p-5">
+
+          <div class="mb-5"><h2 class="org-section-title">Vista jerárquica</h2><p class="org-section-description mt-1">Direcciones → equipos → personas, roles y porcentajes de dedicación.</p></div>
+
+          <div class="space-y-4">
+
+            <article *ngFor="let d of direccionesVisibles" class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3.5 sm:px-5">
+
+                <div class="flex items-center gap-3"><span class="h-9 w-1 rounded-full bg-[#116f3a]"></span><div><p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Dirección</p><h3 class="font-bold text-[#116f3a]">{{ d.nombre }}</h3></div></div>
+
+                <button type="button" (click)="abrirEquipo(undefined, d.id)" class="org-button-secondary">+ Agregar equipo</button>
+
+              </div>
+
+              <div class="grid gap-3 p-4 lg:grid-cols-2">
+
+                <div *ngFor="let e of equiposDe(d.id)" class="rounded-xl border border-slate-200 bg-[#f8faf9] p-4">
+
+                  <div class="mb-3 flex items-start justify-between gap-2"><div><p class="text-[10px] font-bold uppercase tracking-widest text-[#116f3a]">Equipo</p><h4 class="mt-1 font-bold text-[#111412]">{{ e.nombre }}</h4></div><button type="button" (click)="abrirIntegrante(undefined, e.id)" [disabled]="!usuarios.length" class="text-xs font-bold text-[#116f3a] hover:underline disabled:opacity-40">+ Integrante</button></div>
+
+                  <div class="flex flex-wrap gap-2">
+
+                    <button *ngFor="let i of integrantesDe(e.id)" type="button" (click)="abrirIntegrante(i)" class="org-person-chip" [title]="'Editar asignación de ' + nombreUsuario(i.usuarioId)">
+
+                      <span class="font-bold">{{ nombreUsuario(i.usuarioId) }}</span><span class="text-slate-400">·</span><span>{{ i.rolFuncional }}</span><span class="font-bold text-[#116f3a]">{{ i.dedicacionPorcentaje }}%</span>
+
+                    </button>
+
+                    <span *ngIf="!integrantesDe(e.id).length" class="text-xs text-slate-400">Sin integrantes activos.</span>
+
+                  </div>
+
+                </div>
+
+                <p *ngIf="!equiposDe(d.id).length" class="py-4 text-sm text-slate-400">No hay equipos que coincidan con la búsqueda en esta dirección.</p>
+
+              </div>
+
+            </article>
+
+            <p *ngIf="!direccionesVisibles.length" class="org-empty">No hay información organizacional para mostrar.</p>
+
+          </div>
+
+        </section>
+
+      </div>
+
+
+
+      <!-- PERSONAS Y ROLES -->
+
+      <div *ngIf="tab === 'personas'" class="p-4 sm:p-6">
+
+        <section class="org-inner-panel">
+
+          <div class="org-section-header">
+
+            <div><h2 class="org-section-title">Personas y roles</h2><p class="org-section-description">Asignaciones de usuarios corporativos a equipos y roles funcionales.</p></div>
+
+            <div class="flex flex-wrap gap-2"><select [(ngModel)]="equipoFiltro" aria-label="Filtrar por equipo" class="org-select max-w-[220px]"><option [ngValue]="0">Todos los equipos</option><option *ngFor="let e of equipos" [ngValue]="e.id">{{ e.nombre }}</option></select><button type="button" (click)="abrirIntegrante()" [disabled]="!equipos.length || !usuarios.length" class="org-button-primary">+ Asignar persona</button></div>
+
+          </div>
+
+          <div class="overflow-x-auto">
+
+            <table class="org-table min-w-[900px]">
+
+              <thead><tr><th>Persona</th><th>Equipo</th><th>Rol funcional</th><th>Dedicación</th><th>Estado</th><th class="text-right">Acciones</th></tr></thead>
+
+              <tbody>
+
+                <tr *ngFor="let i of personasVisibles">
+
+                  <td><div class="flex items-center gap-3"><span class="org-avatar">{{ inicialesUsuario(i.usuarioId) }}</span><span class="font-semibold text-[#111412]">{{ nombreUsuario(i.usuarioId) }}</span></div></td>
+
+                  <td><p class="font-semibold text-[#111412]">{{ nombreEquipo(i.equipoId) }}</p><p class="mt-1 text-xs text-slate-400">{{ direccionDeEquipo(i.equipoId) }}</p></td>
+
+                  <td><span class="org-count">{{ i.rolFuncional }}</span></td>
+
+                  <td><div class="flex items-center gap-2"><span class="h-2 w-20 overflow-hidden rounded-full bg-slate-100"><span class="block h-full rounded-full bg-[#116f3a]" [style.width.%]="i.dedicacionPorcentaje"></span></span><span class="text-xs font-bold text-slate-600">{{ i.dedicacionPorcentaje }}%</span></div></td>
+
+                  <td><span class="org-status" [class.org-status-inactive]="!i.activo">{{ i.activo ? 'Activa' : 'Inactiva' }}</span></td>
+
+                  <td class="text-right"><button type="button" (click)="abrirIntegrante(i)" class="org-button-secondary">Editar</button></td>
+
+                </tr>
+
+                <tr *ngIf="!personasVisibles.length"><td colspan="6" class="org-empty">No hay asignaciones que coincidan con los filtros.</td></tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </ng-container>
+
+  </section>
+
+</div>
+
+
+
+<!-- FORMULARIO MODAL -->
+
+<div *ngIf="modal" class="org-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-3 sm:p-5" role="dialog" aria-modal="true" aria-label="Formulario de organización">
+
+  <form #organizacionForm="ngForm" (ngSubmit)="guardar()" class="org-modal-card my-auto w-full max-w-xl overflow-hidden rounded-[24px] bg-white">
+
+    <div class="org-modal-header px-5 py-6 text-white sm:px-7">
+
+      <div class="flex items-start justify-between gap-4"><div><p class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Administración organizacional</p><h2 class="mt-2 text-2xl font-extrabold">{{ editId != null ? 'Editar' : (modal === 'equipo' ? 'Nuevo' : 'Nueva') }} {{ modal === 'direccion' ? 'dirección' : modal === 'equipo' ? 'equipo' : 'asignación' }}</h2><p class="mt-2 text-sm text-emerald-50/80">Completa los campos y guarda los cambios.</p></div><button type="button" (click)="cerrar()" aria-label="Cerrar formulario" class="rounded-xl bg-white/10 px-3 py-2 text-xl hover:bg-white/20">×</button></div>
+
+    </div>
+
+    <div class="max-h-[65vh] space-y-5 overflow-y-auto px-5 py-6 sm:px-7">
+
+      <ng-container *ngIf="modal === 'direccion'">
+
+        <label class="org-label">Código de dirección *<input name="codigoDireccion" [(ngModel)]="direccionForm.codigo" required maxlength="50" placeholder="Ej. DIR_TECNOLOGIA" class="org-input mt-2" /></label>
+
+        <label class="org-label">Nombre de dirección *<input name="nombreDireccion" [(ngModel)]="direccionForm.nombre" required maxlength="150" placeholder="Ej. Dirección de Tecnología" class="org-input mt-2" /></label>
+
+        <label class="org-check"><input type="checkbox" name="activoDireccion" [(ngModel)]="direccionForm.activo" class="accent-[#116f3a]" /> Dirección activa</label>
+
+      </ng-container>
+
+      <ng-container *ngIf="modal === 'equipo'">
+
+        <label class="org-label">Dirección *<select name="direccionEquipo" [(ngModel)]="equipoForm.direccionId" required class="org-select mt-2"><option [ngValue]="0" disabled>Selecciona una dirección</option><option *ngFor="let d of direcciones" [ngValue]="d.id">{{ d.nombre }}</option></select></label>
+
+        <label class="org-label">Código del equipo *<input name="codigoEquipo" [(ngModel)]="equipoForm.codigo" required maxlength="50" placeholder="Ej. EQ_INTEROPERABILIDAD" class="org-input mt-2" /></label>
+
+        <label class="org-label">Nombre del equipo *<input name="nombreEquipo" [(ngModel)]="equipoForm.nombre" required maxlength="150" placeholder="Ej. Interoperabilidad" class="org-input mt-2" /></label>
+
+        <label class="org-check"><input type="checkbox" name="activoEquipo" [(ngModel)]="equipoForm.activo" class="accent-[#116f3a]" /> Equipo activo</label>
+
+      </ng-container>
+
+      <ng-container *ngIf="modal === 'integrante'">
+
+        <label class="org-label">Equipo *<select name="equipoIntegrante" [(ngModel)]="integranteForm.equipoId" required class="org-select mt-2"><option [ngValue]="0" disabled>Selecciona un equipo</option><option *ngFor="let e of equipos" [ngValue]="e.id">{{ nombreDireccion(e.direccionId) }} · {{ e.nombre }}</option></select></label>
+
+        <label class="org-label">Usuario corporativo *<select name="usuarioIntegrante" [(ngModel)]="integranteForm.usuarioId" required class="org-select mt-2"><option [ngValue]="0" disabled>Selecciona un usuario</option><option *ngFor="let u of usuarios" [ngValue]="u.id">{{ u.nombreCompleto }} ({{ u.usuarioRed }})</option></select></label>
+
+        <label class="org-label">Rol funcional *<select name="rolIntegrante" [(ngModel)]="integranteForm.rolFuncional" required class="org-select mt-2"><option value="" disabled>Selecciona un rol</option><option *ngFor="let rol of roles" [value]="rol">{{ rol }}</option></select></label>
+
+        <label class="org-label">Dedicación (%) *<input type="number" name="dedicacion" [(ngModel)]="integranteForm.dedicacionPorcentaje" required min="0" max="100" step="0.01" class="org-input mt-2" /></label>
+
+        <p class="rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-2 text-xs leading-5 text-emerald-900">La dedicación se registra por asignación. La validación de capacidad total entre equipos requiere una regla de negocio adicional.</p>
+
+        <label class="org-check"><input type="checkbox" name="activoIntegrante" [(ngModel)]="integranteForm.activo" class="accent-[#116f3a]" /> Asignación activa</label>
+
+      </ng-container>
+
+    </div>
+
+    <div class="flex flex-wrap justify-end gap-3 border-t border-slate-100 bg-slate-50 px-5 py-5 sm:px-7">
+
+      <button type="button" (click)="cerrar()" [disabled]="guardando" class="org-button-secondary">Cancelar</button>
+
+      <button type="submit" [disabled]="guardando || organizacionForm.invalid || (modal === 'equipo' && !equipoForm.direccionId) || (modal === 'integrante' && (!integranteForm.equipoId || !integranteForm.usuarioId))" class="org-button-primary">{{ guardando ? 'Guardando...' : editId != null ? 'Guardar cambios' : 'Crear registro' }}</button>
+
+    </div>
+
+  </form>
+
+</div>

@@ -1,0 +1,1166 @@
+<div class="detalle-page min-h-screen bg-slate-50/70 text-slate-800 antialiased pb-12">
+  <!-- ===================================================== -->
+  <!-- ENCABEZADO -->
+  <!-- ===================================================== -->
+  <section class="detalle-hero relative overflow-hidden bg-gradient-to-r from-[#0b5130] via-[#116f3a] to-[#17844b] text-white shadow-lg">
+    <div class="hero-decoration"></div>
+    <div class="hero-content mx-auto max-w-[1600px] px-4 py-8 sm:px-8 lg:px-10">
+      <div class="eyebrow">
+        BACKLOG HUB <span>/</span> GESTIÓN DE DEMANDA
+      </div>
+      <div class="hero-heading flex flex-wrap items-center justify-between gap-5">
+        <div>
+          <div class="hero-kicker">
+            EXPEDIENTE DE SOLICITUD
+          </div>
+          <h1>Detalle de solicitud</h1>
+          <p>
+            Consulta el estado, las actividades y la información
+            registrada en el motor de demanda.
+          </p>
+        </div>
+        <button type="button" class="hero-back inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white demo-launch" (click)="activarDemo()">▶ Recorrer simulación V5</button>
+        <button
+          type="button"
+          class="hero-back inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          (click)="volver()">
+          ← Mi trabajo
+        </button>
+      </div>
+    </div>
+  </section>
+  <!-- ===================================================== -->
+  <!-- MENSAJES GENERALES -->
+  <!-- ===================================================== -->
+  @if (error()) {
+    <div class="notice mx-auto my-3 max-w-[1600px] rounded-xl border p-4 notice-error border-rose-200 bg-rose-50 text-rose-900" role="alert">
+      <strong>No se pudo cargar el expediente</strong>
+      <p>{{ error() }}</p>
+      <button
+        type="button"
+        (click)="actualizar()"
+        [disabled]="cargando()">
+        Reintentar
+      </button>
+    </div>
+  }
+  @if (mensajeExito()) {
+    <div class="notice mx-auto my-3 max-w-[1600px] rounded-xl border p-4 notice-success border-emerald-200 bg-emerald-50 text-emerald-900" role="status">
+      <strong>Operación realizada</strong>
+      <p>{{ mensajeExito() }}</p>
+    </div>
+  }
+  @if (cargando() && !solicitud()) {
+    <div class="loading-panel flex items-center gap-3 rounded-xl bg-white p-5 text-slate-600" role="status">
+      <span class="spinner"></span>
+      Consultando información de la solicitud...
+    </div>
+  }
+  <!-- ===================================================== -->
+  <!-- EXPEDIENTE -->
+  <!-- ===================================================== -->
+ @if (solicitud(); as s) {
+    <!-- IDENTIFICACIÓN -->
+    <section class="identity-card mx-auto mt-6 flex max-w-[1600px] flex-wrap items-center justify-between gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="identity-main min-w-0 flex-1">
+        <div class="identity-eyebrow">
+          SOLICITUD <span>#{{ s.iniciativaId }}</span>
+        </div>
+        <h2>{{ s.titulo }}</h2>
+        <div class="identity-meta">
+          <span>
+            WO:
+            <strong>{{ s.wo || 'Sin asignar' }}</strong>
+          </span>
+          <span>
+            Solicitante:
+            <strong>
+              {{ s.usuarioSolicitante || 'No informado' }}
+            </strong>
+          </span>
+        </div>
+      </div>
+      <div class="identity-actions flex flex-wrap items-center gap-3">
+        <span
+          class="state-pill"
+          [ngClass]="estadoClase(s.estado)">
+          {{ s.estado }}
+        </span>
+        <button
+          type="button"
+          class="refresh-btn rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 font-semibold text-[#116f3a] transition hover:bg-emerald-100 disabled:opacity-50"
+          (click)="actualizar()"
+          [disabled]="
+            cargando() ||
+            ejecutandoAccion() ||
+            guardandoFormulario()
+          ">
+          {{ cargando() ? 'Actualizando...' : '↻ Actualizar' }}
+        </button>
+      </div>
+    </section>
+    <!-- =================================================== -->
+    <!-- INDICADORES -->
+    <!-- =================================================== -->
+    <section class="metrics mx-auto grid max-w-[1600px] grid-cols-1 gap-4 px-4 py-5 sm:grid-cols-2 sm:px-8 xl:grid-cols-4 lg:px-10">
+      <article class="metric-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="metric-label">
+          FASE ACTUAL
+        </div>
+        <div class="metric-value">
+          {{ s.faseActual ?? '—' }}
+          <small>/ 7</small>
+        </div>
+        <div class="metric-foot">
+          Motor de demanda
+        </div>
+      </article>
+      <article class="metric-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="metric-label">
+          ACTIVIDADES
+        </div>
+        <div class="metric-value">
+          {{ s.actividades.length }}
+        </div>
+        <div class="metric-foot">
+          Registradas en el expediente
+        </div>
+      </article>
+      <article class="metric-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="metric-label">
+          COMPLETADAS / APROBADAS
+        </div>
+        <div class="metric-value">
+          {{ actividadesCompletadas() }}
+        </div>
+        <div class="metric-foot">
+          Según estado de actividad
+        </div>
+      </article>
+      <article class="metric-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="metric-label">
+          ACTIVIDAD ACTUAL
+        </div>
+        <div class="metric-value metric-text">
+          {{ s.actividadActual || 'Sin asignar' }}
+        </div>
+        <div class="metric-foot">
+          Referencia del motor
+        </div>
+      </article>
+    </section>
+    <!-- =================================================== -->
+    <!-- CONFIGURACIÓN -->
+    <!-- =================================================== -->
+    @if (errorConfiguracion()) {
+      <div class="notice mx-auto my-3 max-w-[1600px] rounded-xl border p-4 notice-error border-rose-200 bg-rose-50 text-rose-900" role="alert">
+        <strong>Configuración del motor</strong>
+        <p>{{ errorConfiguracion() }}</p>
+      </div>
+    }
+    @if (errorComplementos()) {
+      <div class="notice mx-auto my-3 max-w-[1600px] rounded-xl border p-4 notice-error border-rose-200 bg-rose-50 text-rose-900" role="alert">
+        <strong>Información complementaria</strong>
+        <p>{{ errorComplementos() }}</p>
+      </div>
+    }
+    <!-- =================================================== -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <!-- =================================================== -->
+    <!-- Ruta ejecutiva: fases informativas, avance controlado por backend -->
+    <section class="wo-stage-shell mx-auto max-w-[1600px] rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Ruta de siete fases">
+      <div class="wo-stage-header">
+        <div>
+          <span class="panel-eyebrow">CICLO DE VIDA</span>
+          <h3>Ruta de gestión de la demanda</h3>
+          <p>Seguimiento por fases según el motor de demanda.</p>
+        </div>
+        <span class="panel-counter">Fase {{ s.faseActual ?? '—' }} de 7</span>
+      </div>
+      <div class="wo-stage-track grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-7">
+        @for (nombre of nombresFases; track $index) {
+          <button type="button" class="wo-stage rounded-xl border border-slate-200 bg-slate-50 px-3 py-4 text-left transition hover:border-emerald-300 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
+               [class.wo-stage-active]="s.faseActual === $index + 1"
+               [class.wo-stage-done]="s.faseActual !== null && s.faseActual > $index + 1"
+               [class.wo-stage-selected]="faseVisible() === $index + 1"
+               [attr.aria-pressed]="faseVisible() === $index + 1"
+               (click)="seleccionarFase($index + 1)">
+            <span class="wo-stage-number">{{ $index + 1 }}</span>
+            <span class="wo-stage-name">{{ nombre }}</span>
+          </button>
+        }
+      </div>
+    </section>
+    <nav class="expediente-tabs mx-auto mt-5 flex max-w-[1600px] flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm" aria-label="Secciones del expediente">
+      @for (pestana of pestanasExpediente; track pestana.id) {
+        <button type="button" class="expediente-tab rounded-xl px-4 py-3 text-sm font-semibold transition hover:bg-emerald-50 hover:text-[#116f3a]"
+                [class.active]="pestanaActiva() === pestana.id"
+                [attr.aria-current]="pestanaActiva() === pestana.id ? 'page' : null"
+                (click)="seleccionarPestana(pestana.id)">
+          {{ pestana.nombre }}
+        </button>
+      }
+    </nav>
+    @if (pestanaActiva() === 'actividades') {
+      <div class="wo-activity-layout mx-auto mt-5 grid max-w-[1600px] grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div class="main-column min-w-0 space-y-5"><section class="panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <header class="panel-header flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 p-5">
+            <div>
+              <span class="panel-eyebrow">
+                SEGUIMIENTO
+              </span>
+              <h3>Ruta de gestión</h3>
+              <p>
+                Actividades agrupadas por las siete fases
+                del proceso.
+              </p>
+            </div>
+            <span class="panel-counter">
+              7 fases
+            </span>
+          </header>
+          <div class="phase-list">
+            @for (fase of [faseVisible()]; track fase) {
+              <div
+                class="phase-row"
+                [class.phase-current]="s.faseActual === fase">
+                <div class="phase-number">
+                  {{ fase < 10 ? '0' + fase : fase }}
+                </div>
+                <div class="phase-body">
+                  <div class="phase-title">
+                    Fase {{ fase }}
+                    @if (s.faseActual === fase) {
+                      <span class="current-label">
+                        Fase actual
+                      </span>
+                    }
+                  </div>
+                  @if (actividadesDeFase(fase).length) {
+                    <div class="activity-list">
+                      @for (
+                        actividad of actividadesDeFase(fase);
+                        track actividad.id ?? actividad.codigo
+                      ) {
+                        <div
+                          class="activity-row flex flex-wrap items-start justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-emerald-200 hover:shadow-sm"
+                          [class.activity-selected]="
+                            esActividadSeleccionada(actividad)
+                          ">
+                          <div class="activity-info">
+                            <strong>
+                              {{ actividad.codigo }}
+                              ·
+                              {{ actividad.nombre }}
+                            </strong>
+                            <small>
+                              Responsable:
+                              {{
+                                actividad.responsable ||
+                                'No asignado'
+                              }}
+                            </small>
+                            <button type="button" class="wo-select-activity"
+                              [class.wo-select-activity-active]="actividadContextual()?.id === actividad.id"
+                              (click)="seleccionarActividadContextual(actividad)">
+                              Ver detalles en el panel
+                            </button>
+                            <div class="activity-actions flex flex-wrap gap-2 pt-3">
+                              <!-- FORMULARIO -->
+                              @if (actividad.id !== null) {
+                                <button
+                                  type="button"
+                                  class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-formulario border border-emerald-200 bg-emerald-50 text-[#116f3a] hover:bg-emerald-100"
+                                  [disabled]="
+                                    cargandoFormulario() ||
+                                    guardandoFormulario()
+                                  "
+                                  (click)="abrirFormulario(actividad)">
+                                  {{
+                                    actividad.estado === 'PENDIENTE'
+                                      ? 'Abrir formulario'
+                                      : 'Ver formulario'
+                                  }}
+                                </button>
+                              }
+                              <!-- COMPLETAR -->
+                              @if (puedeCompletar(actividad)) {
+                                <button
+                                  type="button"
+                                  class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-complete bg-[#116f3a] text-white hover:bg-[#0c542d]"
+                                  [disabled]="ejecutandoAccion()"
+                                  (click)="
+                                    abrirAccion(
+                                      actividad,
+                                      'completar'
+                                    )
+                                  ">
+                                  Completar
+                                </button>
+                              }
+                              <!-- APROBAR -->
+                              @if (puedeAprobar(actividad)) {
+                                <button
+                                  type="button"
+                                  class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-approve bg-[#116f3a] text-white hover:bg-[#0c542d]"
+                                  [disabled]="ejecutandoAccion()"
+                                  (click)="
+                                    abrirAccion(
+                                      actividad,
+                                      'aprobar'
+                                    )
+                                  ">
+                                  Aprobar
+                                </button>
+                              }
+                              <!-- DEVOLVER -->
+                              @if (puedeDevolver(actividad)) {
+                                <button
+                                  type="button"
+                                  class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-return border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                                  [disabled]="ejecutandoAccion()"
+                                  (click)="
+                                    abrirAccion(
+                                      actividad,
+                                      'devolver'
+                                    )
+                                  ">
+                                  Devolver
+                                </button>
+                              }
+                            </div>
+                          </div>
+                          <span
+                            class="state-pill small"
+                            [ngClass]="
+                              estadoClase(actividad.estado)
+                            ">
+                            {{ actividad.estado }}
+                          </span>
+                        </div>
+                      }
+                    </div>
+                  } @else {
+                    <p class="phase-empty">
+                      No hay actividades de esta fase
+                      en la respuesta.
+                    </p>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </section></div>
+        <aside class="side-column min-w-0 space-y-5">
+          <section class="panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm wo-context-panel">
+            <header class="panel-header flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 p-5">
+              <div><span class="panel-eyebrow">PANEL DE ACTIVIDAD</span>
+                <h3>Actividad seleccionada</h3>
+                <p>Fase {{ faseVisible() }} · {{ nombresFases[faseVisible() - 1] }}</p>
+              </div>
+            </header>
+            @if (actividadContextual(); as actual) {
+              <div class="wo-context-body">
+                <span class="wo-context-code">{{ actual.codigo }}</span>
+                <h4>{{ actual.nombre }}</h4>
+                <span class="state-pill small" [ngClass]="estadoClase(actual.estado)">
+                  {{ actual.estado }}
+                </span>
+                <div class="wo-context-detail">
+                  <span>Responsable</span>
+                  <strong>{{ actual.responsable || 'No asignado' }}</strong>
+                </div>
+                <div class="wo-context-detail">
+                  <span>Estado de la actividad</span>
+                  <strong>{{ actual.estado }}</strong>
+                </div>
+                @if (configuracionActividad(actual.codigo); as config) {
+                  <div class="v4-context-metadata" aria-label="Configuración de la actividad">
+                    <div><span>Rol funcional</span><strong>{{ config.responsableFuncional || 'No configurado' }}</strong></div>
+                    <div><span>Tipo de registro</span><strong>{{ descripcionTipoRegistro(actual.codigo) }}</strong></div>
+                    <div><span>ANS</span><strong>{{ config.ansDiasHabiles != null ? config.ansDiasHabiles + ' días hábiles' : 'No configurado' }}</strong></div>
+                    <div><span>Horas sugeridas</span><strong>{{ config.horasSugeridas != null ? config.horasSugeridas + ' h' : 'No configuradas' }}</strong></div>
+                  </div>
+                } @else {
+                  <p class="v4-config-empty">No hay metadatos disponibles para esta actividad.</p>
+                }
+                <p class="wo-context-note">
+                  El formulario y las acciones disponibles dependen del estado
+                  y de las autorizaciones del motor de demanda.
+                </p>
+                <div class="wo-context-actions">
+                  @if (actual.id !== null) {
+                    <button type="button" class="wo-context-primary rounded-xl bg-[#116f3a] px-4 py-2.5 font-semibold text-white transition hover:bg-[#0b542c] disabled:opacity-50"
+                      [disabled]="cargandoFormulario() || guardandoFormulario()"
+                      (click)="abrirFormulario(actual)">
+                      {{ actual.estado === 'PENDIENTE' ? 'Abrir formulario' : 'Consultar formulario' }}
+                    </button>
+                  }
+                  @if (puedeCompletar(actual)) {
+                    <button type="button" class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-complete bg-[#116f3a] text-white hover:bg-[#0c542d]"
+                      [disabled]="ejecutandoAccion()"
+                      (click)="abrirAccion(actual, 'completar')">Completar</button>
+                  }
+                  @if (puedeAprobar(actual)) {
+                    <button type="button" class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-approve bg-[#116f3a] text-white hover:bg-[#0c542d]"
+                      [disabled]="ejecutandoAccion()"
+                      (click)="abrirAccion(actual, 'aprobar')">Aprobar</button>
+                  }
+                  @if (puedeDevolver(actual)) {
+                    <button type="button" class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-return border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                      [disabled]="ejecutandoAccion()"
+                      (click)="abrirAccion(actual, 'devolver')">Devolver</button>
+                  }
+                </div>
+              </div>
+            } @else {
+              <div class="wo-placeholder">
+                <strong>Sin actividades registradas</strong>
+                <p>El motor todavía no ha devuelto actividades para esta fase.</p>
+              </div>
+            }
+          </section>
+        </aside>
+      </div>
+    }
+    @if (pestanaActiva() === 'ficha') {
+      <div class="wo-activity-layout mx-auto mt-5 grid max-w-[1600px] grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div class="main-column min-w-0 space-y-5">
+          <section class="panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <header class="panel-header flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 p-5">
+            <div>
+              <span class="panel-eyebrow">
+                INFORMACIÓN
+              </span>
+              <h3>Datos generales</h3>
+            </div>
+          </header>
+          <div class="detail-list">
+            <div>
+              <span>Product Owner</span>
+              <strong>
+                {{
+                  s.productOwner ||
+                  'No informado'
+                }}
+              </strong>
+            </div>
+            <div>
+              <span>Equipo destino</span>
+              <strong>{{ s.equipoDestino || 'No informado por el backend' }}</strong>
+            </div>
+            <div>
+              <span>Centro de costos</span>
+              <strong>
+                {{
+                  s.centroCostos ||
+                  'No informado'
+                }}
+              </strong>
+            </div>
+            <div>
+              <span>
+                Equipo / áreas involucradas
+              </span>
+              <strong>
+                {{
+                  s.areasIntervienen.length
+                    ? s.areasIntervienen.join(', ')
+                    : 'No informadas'
+                }}
+              </strong>
+            </div>
+            <div>
+              <span>Estado</span>
+              <strong>{{ s.estado }}</strong>
+            </div>
+          </div>
+        </section>
+          <section class="panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <header class="panel-header flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 p-5">
+            <div>
+              <span class="panel-eyebrow">
+                CALIDAD FUNCIONAL
+              </span>
+              <h3>Criterios de aceptación</h3>
+            </div>
+            <span class="panel-counter">
+              {{ s.criteriosAceptacion.length }}
+            </span>
+          </header>
+          <div class="criteria-content">
+            @for (
+              criterio of s.criteriosAceptacion;
+              track $index
+            ) {
+              <div class="criterion">
+                <div class="criterion-label">
+                  CRITERIO {{ $index + 1 }}
+                </div>
+                <p>
+                  <b>Dado que</b>
+                  {{ criterio.dado }}
+                </p>
+                <p>
+                  <b>Cuando</b>
+                  {{ criterio.cuando }}
+                </p>
+                <p>
+                  <b>Entonces</b>
+                  {{ criterio.entonces }}
+                </p>
+              </div>
+            } @empty {
+              <p class="empty-message">
+                No hay criterios de aceptación
+                en la respuesta.
+              </p>
+            }
+          </div>
+        </section>
+          <section class="panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <header class="panel-header flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 p-5">
+            <div>
+              <span class="panel-eyebrow">
+                REFERENCIAS
+              </span>
+              <h3>Información técnica</h3>
+            </div>
+          </header>
+          <div class="technical-content">
+            <div class="technical-label">
+              Criterios técnicos
+            </div>
+            <p>
+              {{
+                s.criteriosTecnicos ||
+                'No informados'
+              }}
+            </p>
+            <div class="technical-label">
+              Prototipo
+            </div>
+            @if (
+              s.urlPrototipo?.startsWith('https\://') ||
+              s.urlPrototipo?.startsWith('http\://')
+            ) {
+              <a
+                [href]="s.urlPrototipo"
+                target="_blank"
+                rel="noopener noreferrer">
+                Abrir prototipo ↗
+              </a>
+            } @else {
+              <p>No disponible</p>
+            }
+          </div>
+        </section>
+        </div>
+        <aside class="side-column min-w-0 space-y-5"><section class="panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <header class="panel-header flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 p-5">
+            <div>
+              <span class="panel-eyebrow">
+                RESPONSABLES
+              </span>
+              <h3>Asignaciones</h3>
+            </div>
+            <span class="panel-counter">
+              {{ totalAsignaciones }}
+            </span>
+          </header>
+          <!-- ASIGNACIÓN MANUAL DE INGENIERO DE SOLUCIONES -->
+          <div class="criteria-content" >
+            <div class="criterion">
+              <div class="criterion-label">INGENIERO DE SOLUCIONES</div>
+              <p><b>Frente (asignación actual):</b> {{ frenteIniciativa() || 'No identificado' }}</p>
+              <p><b>Ingeniero actual:</b> {{ ingenieroActual || 'Sin asignar' }}</p>
+              @if (cargandoIngenieros()) {
+                <p class="empty-message" role="status">Consultando ingenieros habilitados...</p>
+              }
+              @if (errorIngenieros()) {
+                <div class="notice mx-auto my-3 max-w-[1600px] rounded-xl border p-4 notice-error border-rose-200 bg-rose-50 text-rose-900" role="alert">{{ errorIngenieros() }}</div>
+              }
+              @if (mensajeIngenieros()) {
+                <div class="notice mx-auto my-3 max-w-[1600px] rounded-xl border p-4 notice-success border-emerald-200 bg-emerald-50 text-emerald-900" role="status">{{ mensajeIngenieros() }}</div>
+              }
+              <label for="ingeniero-soluciones-select" class="mt-3 mb-2 block text-sm font-semibold">
+                Seleccionar ingeniero
+              </label>
+              <select class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 shadow-sm outline-none transition focus:border-[#116f3a] focus:ring-2 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-slate-100"
+                id="ingeniero-soluciones-select"
+                name="ingenieroSoluciones"
+                
+                [(ngModel)]="ingenieroSeleccionado"
+                [disabled]="cargandoIngenieros() || guardandoIngeniero() || !frenteIniciativa()">
+                <option value="">Selecciona un ingeniero</option>
+                @for (ingeniero of ingenierosDisponibles(); track ingeniero.username) {
+                  <option [value]="ingeniero.username">{{ ingeniero.username }}</option>
+                }
+              </select>
+              @if (!cargandoIngenieros() && frenteIniciativa() && !ingenierosDisponibles().length) {
+                <p class="empty-message">No se encontraron ingenieros disponibles para este frente.</p>
+              }
+              <button
+                type="button"
+                class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-complete bg-[#116f3a] text-white hover:bg-[#0c542d]"
+                
+                (click)="asignarIngeniero()"
+                [disabled]="guardandoIngeniero() || cargandoIngenieros() || !frenteIniciativa() || !ingenieroSeleccionado.trim()">
+                {{ guardandoIngeniero() ? 'Guardando asignación...' : 'Asignar ingeniero' }}
+              </button>
+            </div>
+          </div>
+          <div class="criteria-content">
+            @for (
+              asignacion of asignaciones();
+              track asignacion.id ?? $index
+            ) {
+              <div class="criterion">
+                <div class="criterion-label">
+                  {{
+                    asignacion.responsableFuncional ||
+                    'ASIGNACIÓN'
+                  }}
+                </div>
+                <p>
+                  <b>Usuario:</b>
+                  {{
+                    asignacion.usuario ||
+                    'No informado'
+                  }}
+                </p>
+                <p>
+                  <b>Estado:</b>
+                  {{
+                    asignacion.activo === true
+                      ? 'Activa'
+                      : asignacion.activo === false
+                        ? 'Inactiva'
+                        : 'No informado'
+                  }}
+                </p>
+                <p>
+                  <b>Fecha:</b>
+                  {{
+                    asignacion.fechaAsignacion ||
+                    'No informada'
+                  }}
+                </p>
+              </div>
+            } @empty {
+              <p class="empty-message">
+                No hay asignaciones registradas.
+              </p>
+            }
+          </div>
+        </section></aside>
+      </div>
+    }
+    @if (pestanaActiva() === 'aprobaciones') {
+      <section class="panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm wo-tab-panel">
+        <header class="panel-header flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 p-5">
+          <div><span class="panel-eyebrow">CONTROL DE DECISIONES</span><h3>Aprobaciones</h3>
+          <p>Acciones disponibles según permisos y estado real de la actividad.</p></div>
+        </header>
+        <div class="wo-approval-list">
+          @for (actividad of s.actividades; track actividad.id ?? actividad.codigo) {
+            @if (puedeAprobar(actividad) || puedeDevolver(actividad)) {
+              <article class="wo-approval-card">
+                <div>
+                  <strong>{{ actividad.codigo }} · {{ actividad.nombre }}</strong>
+                  <p>Responsable: {{ actividad.responsable || 'No asignado' }}</p>
+                  <span class="state-pill small" [ngClass]="estadoClase(actividad.estado)">{{ actividad.estado }}</span>
+                </div>
+                <div class="activity-actions flex flex-wrap gap-2 pt-3">
+                  @if (puedeAprobar(actividad)) {
+                    <button type="button" class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-approve bg-[#116f3a] text-white hover:bg-[#0c542d]"
+                      [disabled]="ejecutandoAccion()"
+                      (click)="abrirAccion(actividad, 'aprobar')">Aprobar</button>
+                  }
+                  @if (puedeDevolver(actividad)) {
+                    <button type="button" class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-return border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                      [disabled]="ejecutandoAccion()"
+                      (click)="abrirAccion(actividad, 'devolver')">Devolver</button>
+                  }
+                </div>
+              </article>
+            }
+          }
+          <p class="wo-helper-text">Si no aparecen actividades, no hay aprobaciones habilitadas para este expediente con los permisos actuales.</p>
+        </div>
+      </section>
+    }
+    @if (pestanaActiva() === 'documentos') {
+      <section class="panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm wo-tab-panel">
+        <header class="panel-header flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 p-5"><div><span class="panel-eyebrow">EVIDENCIAS</span><h3>Documentos</h3></div></header>
+        <div class="wo-placeholder"><strong>Gestión documental</strong>
+          <p>La consulta y carga de archivos requiere un servicio documental conectado. No se habilita una carga ficticia.</p>
+          @if (s.urlPrototipo) {
+            <a [href]="s.urlPrototipo" target="_blank" rel="noopener noreferrer">Abrir referencia de prototipo</a>
+          }
+        </div>
+      </section>
+    }
+    @if (pestanaActiva() === 'historial') {
+      <div class="wo-tab-panel mx-auto mt-5 max-w-[1600px]"><section class="panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <header class="panel-header flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 p-5">
+            <div>
+              <span class="panel-eyebrow">
+                AUDITORÍA
+              </span>
+              <h3>Historial de gestión</h3>
+              <p>
+                Trazabilidad de las actividades y decisiones.
+              </p>
+            </div>
+            <span class="panel-counter">
+              {{ totalEventos }} eventos
+            </span>
+          </header>
+          <div class="criteria-content">
+            @if (cargandoComplementos()) {
+              <p class="empty-message">
+                Consultando historial...
+              </p>
+            }
+            @for (
+              evento of historial();
+              track evento.id ?? $index
+            ) {
+              <div class="criterion">
+                <div class="criterion-label">
+                  {{ evento.accion || 'EVENTO' }}
+                </div>
+                <p>
+                  <b>Actividad:</b>
+                  {{
+                    evento.actividadCodigo ||
+                    'No informada'
+                  }}
+                </p>
+                <p>
+                  <b>Usuario:</b>
+                  {{
+                    evento.usuario ||
+                    'No informado'
+                  }}
+                </p>
+                <p>
+                  <b>Estado:</b>
+                  {{
+                    evento.estadoAnterior ||
+                    '—'
+                  }}
+                  →
+                  {{
+                    evento.estadoNuevo ||
+                    '—'
+                  }}
+                </p>
+                <p>
+                  <b>Observación:</b>
+                  {{
+                    evento.observacion ||
+                    'Sin observación'
+                  }}
+                </p>
+                <p>
+                  <b>Fecha:</b>
+                  {{
+                    evento.fecha ||
+                    'No informada'
+                  }}
+                </p>
+              </div>
+            } @empty {
+              @if (!cargandoComplementos()) {
+                <p class="empty-message">
+                  No hay eventos registrados.
+                </p>
+              }
+            }
+          </div>
+        </section></div>
+    }
+<!-- NOTA DE SEGURIDAD -->
+    <!-- =================================================== -->
+    <div class="readonly-note">
+      Las acciones disponibles dependen de la configuración
+      de la actividad. El backend valida el responsable,
+      los permisos y las reglas del flujo antes de ejecutar
+      cualquier operación.
+    </div>
+  }
+  <!-- ===================================================== -->
+  <!-- MODAL: COMPLETAR / APROBAR / DEVOLVER -->
+  <!-- ===================================================== -->
+  @if (accionSeleccionada(); as accion) {
+    <div class="action-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-[3px] sm:p-6">
+      <section
+        class="action-dialog flex max-h-[94vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="action-title">
+        <div class="action-dialog-header flex items-start justify-between gap-4 border-b border-slate-100 p-5 sm:p-6">
+          <div>
+            <div class="panel-eyebrow">
+              MOTOR DE DEMANDA
+            </div>
+            <h3 id="action-title">
+              @switch (accion.tipo) {
+                @case ('completar') {
+                  Completar actividad
+                }
+                @case ('aprobar') {
+                  Aprobar actividad
+                }
+                @case ('devolver') {
+                  Devolver actividad
+                }
+              }
+            </h3>
+          </div>
+          <button
+            type="button"
+            class="action-close"
+            [disabled]="ejecutandoAccion()"
+            (click)="cancelarAccion()"
+            aria-label="Cerrar">
+            ×
+          </button>
+        </div>
+        <div class="action-dialog-body min-h-0 overflow-y-auto p-5 sm:p-6">
+          <div class="action-activity">
+            <strong>
+              {{ accion.codigo }}
+              ·
+              {{ accion.nombre }}
+            </strong>
+          </div>
+          <label for="observaciones-accion">
+            Observaciones \\*
+          </label>
+          <textarea class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 shadow-sm outline-none transition focus:border-[#116f3a] focus:ring-2 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-slate-100"
+            id="observaciones-accion"
+            name="observaciones"
+            [(ngModel)]="observaciones"
+            [disabled]="ejecutandoAccion()"
+            rows="4"
+            placeholder="Registra las observaciones de la actividad...">
+          </textarea>
+          @if (errorAccion()) {
+            <div
+              class="action-error"
+              role="alert">
+              {{ errorAccion() }}
+            </div>
+          }
+          <p class="action-warning">
+            Esta operación modifica el estado de la actividad
+            y puede activar nuevas actividades del flujo.
+          </p>
+        </div>
+        <div class="action-dialog-footer flex flex-wrap justify-end gap-3 border-t border-slate-100 bg-slate-50 p-4 sm:p-5">
+          <button
+            type="button"
+            class="action-cancel rounded-xl border border-slate-200 bg-white px-5 py-2.5 font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50"
+            [disabled]="ejecutandoAccion()"
+            (click)="cancelarAccion()">
+            Cancelar
+          </button>
+          <button
+            type="button"
+            class="action-confirm rounded-xl bg-[#116f3a] px-5 py-2.5 font-semibold text-white transition hover:bg-[#0b542c] disabled:opacity-50"
+            [disabled]="ejecutandoAccion()"
+            (click)="confirmarAccion()">
+            @if (ejecutandoAccion()) {
+              Procesando...
+            } @else {
+              Confirmar
+              @switch (accion.tipo) {
+                @case ('completar') {
+                  finalización
+                }
+                @case ('aprobar') {
+                  aprobación
+                }
+                @case ('devolver') {
+                  devolución
+                }
+              }
+            }
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+  <!-- ===================================================== -->
+  <!-- MODAL: FORMULARIO DINÁMICO -->
+  <!-- ===================================================== -->
+ @if (actividadFormulario(); as actividad) {
+  <div class="action-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-[3px] sm:p-6 demanda-drawer-overlay">
+    <section
+      class="action-dialog flex max-h-[94vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl formulario-dialog max-w-4xl demanda-drawer ml-auto h-full max-h-screen rounded-none sm:rounded-l-2xl"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="formulario-title"
+      aria-describedby="formulario-description"
+      tabindex="-1">
+        <!-- ENCABEZADO -->
+        <div class="action-dialog-header flex items-start justify-between gap-4 border-b border-slate-100 p-5 sm:p-6">
+          <div>
+            <div class="panel-eyebrow">
+              GESTIÓN DE DEMANDA
+            </div>
+           <div class="drawer-heading">
+  <span class="drawer-activity-code">
+    ACTIVIDAD {{ actividad.codigo }}
+  </span>
+  <h3 id="formulario-title">
+    {{ actividad.nombre }}
+  </h3>
+  <p id="formulario-description" class="drawer-description">
+    Consulta y diligencia la información correspondiente
+    a esta actividad del motor de demanda.
+  </p>
+</div>
+          </div>
+          <button
+            type="button"
+            class="action-close"
+            [disabled]="
+              cargandoFormulario() ||
+              guardandoFormulario()
+            "
+            (click)="cerrarFormulario()"
+            aria-label="Cerrar formulario">
+            ×
+          </button>
+        </div>
+        <!-- CUERPO -->
+        <div class="action-dialog-body min-h-0 overflow-y-auto p-5 sm:p-6">
+          <div class="action-activity">
+            <strong>
+              {{ actividad.nombre }}
+            </strong>
+            <div class="mt-2">
+              <span
+                class="state-pill small"
+                [ngClass]="estadoClase(actividad.estado)">
+                {{ actividad.estado }}
+              </span>
+            </div>
+          </div>
+          <section class="v4-drawer-context" aria-label="Contexto de actividad">
+            <div class="v4-drawer-context-top">
+              <span class="v4-context-label">RESPONSABLE ASIGNADO</span>
+              <strong>{{ actividad.responsable || 'No asignado' }}</strong>
+            </div>
+            @if (configuracionActividad(actividad.codigo); as config) {
+              <div class="v4-drawer-facts">
+                <div><span>Rol funcional</span><strong>{{ config.responsableFuncional || 'No configurado' }}</strong></div>
+                <div><span>Tipo</span><strong>{{ descripcionTipoRegistro(actividad.codigo) }}</strong></div>
+                <div><span>ANS</span><strong>{{ config.ansDiasHabiles != null ? config.ansDiasHabiles + ' días hábiles' : 'No configurado' }}</strong></div>
+                <div><span>Horas sugeridas</span><strong>{{ config.horasSugeridas != null ? config.horasSugeridas + ' h' : 'No configuradas' }}</strong></div>
+              </div>
+            } @else {
+              <p class="v4-config-empty">La configuración del motor aún no está disponible.</p>
+            }
+          </section>
+          <p class="v4-draft-help">Guardar borrador registra la información del formulario. Para completar, aprobar o devolver la actividad, utiliza las acciones del expediente. Estas operaciones son independientes.</p>
+          <!-- MODO CONSULTA -->
+          @if (formularioSoloLectura()) {
+            <div
+              class="form-info"
+              role="status">
+              Esta actividad no está pendiente.
+              Su formulario está disponible
+              en modo consulta.
+            </div>
+          }
+          <!-- CARGANDO -->
+          @if (cargandoFormulario()) {
+            <div
+              class="loading-panel flex items-center gap-3 rounded-xl bg-white p-5 text-slate-600"
+              role="status">
+              <span class="spinner"></span>
+              Cargando formulario...
+            </div>
+          }
+          <!-- ERROR -->
+          @if (errorFormulario()) {
+            <div
+              class="form-error"
+              role="alert">
+              {{ errorFormulario() }}
+            </div>
+            @if (
+              !cargandoFormulario() &&
+              !guardandoFormulario()
+            ) {
+              <button
+                type="button"
+                class="action-btn inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 action-formulario border border-emerald-200 bg-emerald-50 text-[#116f3a] hover:bg-emerald-100"
+                (click)="abrirFormulario(actividad)">
+                Reintentar consulta
+              </button>
+            }
+          }
+          <!-- MENSAJE DE GUARDADO -->
+          @if (mensajeFormulario()) {
+            <div
+              class="form-success"
+              role="status">
+              {{ mensajeFormulario() }}
+            </div>
+          }
+          <!-- CAMPOS DINÁMICOS -->
+          @if (
+            !cargandoFormulario() &&
+            !errorFormulario()
+          ) {
+            @if (
+              camposFormulario(actividad.codigo).length
+            ) {
+              <div class="formulario-grid grid grid-cols-1 gap-5 md:grid-cols-2">
+                @for (
+                  campo of camposFormulario(actividad.codigo);
+                  track campo.clave
+                ) {
+                  <div class="form-field flex min-w-0 flex-col gap-2">
+                    <label
+                      [for]="'campo-' + campo.clave">
+                      {{ campo.etiqueta }}
+                      @if (campo.requerido) {
+                        <span class="required-mark">
+                          \\*
+                        </span>
+                      }
+                    </label>
+                    @switch (campo.tipo) {
+                      <!-- TEXTAREA -->
+                      @case ('textarea') {
+                        <textarea class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 shadow-sm outline-none transition focus:border-[#116f3a] focus:ring-2 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-slate-100"
+                          [id]="'campo-' + campo.clave"
+                          rows="4"
+                          [value]="valorCampo(campo.clave)"
+                          [placeholder]="
+                            campo.placeholder ?? ''
+                          "
+                          [disabled]="
+                            guardandoFormulario() ||
+                            formularioSoloLectura()
+                          "
+                          (input)="
+                            actualizarCampo(
+                              campo.clave,
+                              $any($event.target).value
+                            )
+                          ">
+                        </textarea>
+                      }
+                      <!-- SELECCIÓN -->
+                      @case ('seleccion') {
+                        <select class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 shadow-sm outline-none transition focus:border-[#116f3a] focus:ring-2 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-slate-100"
+                          [id]="'campo-' + campo.clave"
+                          [value]="valorCampo(campo.clave)"
+                          [disabled]="
+                            guardandoFormulario() ||
+                            formularioSoloLectura()
+                          "
+                          (change)="
+                            actualizarCampo(
+                              campo.clave,
+                              $any($event.target).value
+                            )
+                          ">
+                          <option value="">
+                            Selecciona una opción
+                          </option>
+                          @for (
+                            opcion of campo.opciones ?? [];
+                            track opcion
+                          ) {
+                            <option [value]="opcion">
+                              {{ opcion }}
+                            </option>
+                          }
+                        </select>
+                      }
+                      <!-- TEXTO / NÚMERO / FECHA / URL -->
+                      @default {
+                        <input class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 shadow-sm outline-none transition focus:border-[#116f3a] focus:ring-2 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-slate-100"
+                          [id]="'campo-' + campo.clave"
+                          [type]="
+                            campo.tipo === 'numero'
+                              ? 'number'
+                              : campo.tipo === 'fecha'
+                                ? 'date'
+                                : campo.tipo === 'url'
+                                  ? 'url'
+                                  : 'text'
+                          "
+                          [value]="valorCampo(campo.clave)"
+                          [placeholder]="
+                            campo.placeholder ?? ''
+                          "
+                          [disabled]="
+                            guardandoFormulario() ||
+                            formularioSoloLectura()
+                          "
+                          (input)="
+                            actualizarCampo(
+                              campo.clave,
+                              $any($event.target).value
+                            )
+                          "
+                        />
+                      }
+                    }
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="form-info">
+                Esta actividad todavía no tiene
+                campos funcionales configurados.
+              </div>
+            }
+          }
+        </div>
+        <!-- PIE DEL FORMULARIO -->
+        <div class="action-dialog-footer flex flex-wrap justify-end gap-3 border-t border-slate-100 bg-slate-50 p-4 sm:p-5">
+          <button
+            type="button"
+            class="action-cancel rounded-xl border border-slate-200 bg-white px-5 py-2.5 font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50"
+            [disabled]="
+              cargandoFormulario() ||
+              guardandoFormulario()
+            "
+            (click)="cerrarFormulario()">
+            Cerrar
+          </button>
+          @if (!formularioSoloLectura()) {
+            <button
+              type="button"
+              class="action-confirm rounded-xl bg-[#116f3a] px-5 py-2.5 font-semibold text-white transition hover:bg-[#0b542c] disabled:opacity-50"
+              [disabled]="
+                !puedeGuardarFormulario() ||
+                !!errorFormulario()
+              "
+              (click)="guardarFormulario()">
+              {{
+                guardandoFormulario()
+                  ? 'Guardando...'
+                  : 'Guardar borrador'
+              }}
+            </button>
+          }
+        </div>
+      </section>
+    </div>
+  }
+</div>
+@if (modoDemo()) {
+  <app-demanda-simulador (salir)="cerrarDemo()" />
+}

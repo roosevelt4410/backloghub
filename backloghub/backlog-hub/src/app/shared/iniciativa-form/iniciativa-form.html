@@ -1,0 +1,1973 @@
+
+<!-- ========================================================= -->
+<!-- FORMULARIO DE INICIATIVA                                  -->
+<!-- ========================================================= -->
+
+<div class="w-full">
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="enviar()"
+    class="w-full"
+  >
+
+    <!-- ===================================================== -->
+    <!-- ENCABEZADO                                            -->
+    <!-- ===================================================== -->
+
+    <div
+      class="
+        flex items-start justify-between gap-6
+        border-b border-slate-200
+        px-6 py-5
+        sm:px-8
+      "
+    >
+
+      <div class="min-w-0">
+
+        <div
+          class="
+            mb-2
+            flex items-center gap-2
+            text-[10px] font-bold uppercase tracking-[0.18em]
+            text-emerald-700
+          "
+        >
+          <span
+            class="
+              h-2 w-2
+              rounded-full
+              bg-emerald-500
+            "
+          ></span>
+
+          Gestión del backlog
+        </div>
+
+        <h2
+          class="
+            text-xl font-bold
+            tracking-tight
+            text-slate-950
+            sm:text-2xl
+          "
+        >
+          {{ titulo }}
+        </h2>
+
+        <p
+          class="
+            mt-1
+            max-w-2xl
+            text-sm leading-6
+            text-slate-500
+          "
+        >
+          {{ subtitulo }}
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        (click)="cancelar()"
+        class="
+          flex h-10 w-10
+          shrink-0
+          items-center justify-center
+          rounded-xl
+          border border-slate-200
+          bg-white
+          text-xl
+          text-slate-500
+          shadow-sm
+          transition
+          hover:border-slate-300
+          hover:bg-slate-50
+          hover:text-slate-900
+        "
+        aria-label="Cerrar formulario"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- CONTENIDO CON SCROLL                                  -->
+    <!-- ===================================================== -->
+
+    <div
+      class="
+        max-h-[calc(88vh-155px)]
+        overflow-y-auto
+        px-6 py-6
+        sm:px-8
+      "
+    >
+
+      <div class="space-y-8">
+
+
+        <!-- ================================================= -->
+        <!-- 01. IDENTIFICACIÓN                                -->
+        <!-- ================================================= -->
+
+        <section>
+
+          <div class="mb-4">
+
+            <div
+              class="
+                text-[10px]
+                font-bold uppercase tracking-[0.18em]
+                text-emerald-700
+              "
+            >
+              01 · Identificación
+            </div>
+
+            <h3
+              class="
+                mt-1
+                text-base font-bold
+                text-slate-950
+              "
+            >
+              Información principal
+            </h3>
+
+            <p
+              class="
+                mt-1
+                text-xs
+                text-slate-500
+              "
+            >
+              Datos principales para identificar y clasificar la iniciativa.
+            </p>
+
+          </div>
+
+
+          <div
+            class="
+              grid
+              grid-cols-1
+              gap-4
+              md:grid-cols-2
+              xl:grid-cols-3
+            "
+          >
+
+            <!-- ÉPICA -->
+
+            <div class="md:col-span-2 xl:col-span-1">
+
+              <label
+                for="epicaId"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Épica
+                <span class="text-red-500">*</span>
+              </label>
+
+              <select
+                id="epicaId"
+                formControlName="epicaId"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-800
+                  outline-none
+                  transition
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              >
+
+                <option [ngValue]="null">
+                  {{
+                    cargandoEpicas
+                      ? 'Cargando épicas...'
+                      : 'Seleccione una épica'
+                  }}
+                </option>
+
+                @for (epica of epicas; track epica.id) {
+
+                  <option [ngValue]="+epica.id">
+                    {{ epica.nombre }}
+                  </option>
+
+                }
+
+              </select>
+
+              @if (
+                form.controls.epicaId.touched &&
+                form.controls.epicaId.invalid
+              ) {
+
+                <p
+                  class="
+                    mt-1.5
+                    text-xs font-medium
+                    text-red-600
+                  "
+                >
+                  Debes seleccionar una épica.
+                </p>
+
+              }
+
+              @if (errorEpicas) {
+
+                <p
+                  class="
+                    mt-1.5
+                    text-xs
+                    text-red-600
+                  "
+                >
+                  {{ errorEpicas }}
+                </p>
+
+              }
+
+            </div>
+
+
+            <!-- TEMA -->
+
+            <div class="md:col-span-2">
+
+              <label
+                for="tema"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Nombre / tema de la iniciativa
+                <span class="text-red-500">*</span>
+              </label>
+
+              <input
+                id="tema"
+                type="text"
+                formControlName="tema"
+                placeholder="Ej. Implementación nuevo convenio de recaudo"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  transition
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+              @if (
+                form.controls.tema.touched &&
+                form.controls.tema.invalid
+              ) {
+
+                <p
+                  class="
+                    mt-1.5
+                    text-xs font-medium
+                    text-red-600
+                  "
+                >
+                  El nombre de la iniciativa es obligatorio.
+                </p>
+
+              }
+
+            </div>
+
+
+            <!-- WO -->
+
+            <!-- <div>
+
+              <label
+                for="wo"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                WO
+              </label>
+
+              <input
+  id="wo"
+  type="text"
+  formControlName="wo"
+  readonly
+  placeholder="Se generará al guardar"
+  class="h-11 w-full rounded-xl border border-slate-200
+         bg-slate-50 px-3 text-sm font-mono
+         text-slate-700 cursor-not-allowed"
+/>
+
+            </div> -->
+
+
+            <!-- NOMBRE WO -->
+
+          <!--   <div>
+
+              <label
+                for="nombreWo"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Nombre WO
+              </label>
+
+              <input
+                id="nombreWo"
+                type="text"
+                formControlName="nombreWo"
+                placeholder="Nombre asociado a la WO"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div> -->
+
+
+
+            <div>
+
+              <label
+                for="aplicativo"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Aplicativo
+              </label>
+
+              <input
+                id="aplicativo"
+                type="text"
+                formControlName="aplicativo"
+                placeholder="Aplicativo relacionado"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- PROCESO -->
+
+            <div>
+
+              <label
+                for="proceso"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Proceso
+              </label>
+
+              <input
+                id="proceso"
+                type="text"
+                formControlName="proceso"
+                placeholder="Proceso relacionado"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- FRENTE -->
+
+    <!-- ===================================================== -->
+<!-- FRENTE                                                -->
+<!-- ===================================================== -->
+
+<div>
+
+  <label
+    for="frente"
+    class="mb-1.5 block text-xs font-semibold text-slate-700"
+  >
+    Frente
+  </label>
+
+  <select
+    id="frente"
+    formControlName="frente"
+    class="h-11 w-full rounded-xl border border-slate-200
+           bg-white px-3 text-sm text-slate-800
+           outline-none transition
+           focus:border-emerald-500
+           focus:ring-4 focus:ring-emerald-500/10"
+  >
+
+    <option value="">
+      Seleccione un frente
+    </option>
+
+    @for (frente of frentes; track frente) {
+
+      <option [value]="frente">
+        {{ frente }}
+      </option>
+
+    }
+
+  </select>
+
+</div>
+
+
+
+            <!-- CLASIFICACIÓN -->
+
+
+
+
+
+
+            <!-- TIPO -->
+
+            <div>
+
+              <label
+                for="tipo"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Tipo
+              </label>
+
+              <input
+                id="tipo"
+                type="text"
+                formControlName="tipo"
+                placeholder="Tipo de iniciativa"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+            <!-- ===================================================== -->
+<!-- CLASIFICACIÓN                                         -->
+<!-- ===================================================== -->
+
+<div>
+
+  <label
+    for="clasificacion"
+    class="mb-1.5 block text-xs font-semibold text-slate-700"
+  >
+    Clasificación
+  </label>
+
+  <select
+    id="clasificacion"
+    formControlName="clasificacion"
+    class="
+      h-11 w-full
+      rounded-xl
+      border border-slate-200
+      bg-white px-3
+      text-sm text-slate-800
+      outline-none transition
+      focus:border-emerald-500
+      focus:ring-4 focus:ring-emerald-500/10
+    "
+  >
+
+    <option value="">
+      Seleccione una clasificación
+    </option>
+
+    @for (
+      clasificacion of clasificaciones;
+      track clasificacion
+    ) {
+
+      <option [value]="clasificacion">
+        {{ clasificacion }}
+      </option>
+
+    }
+
+  </select>
+
+</div>
+
+
+            <!-- DESCRIPCIÓN WO -->
+
+            <div class="md:col-span-2 xl:col-span-3">
+
+              <label
+                for="descripcionWo"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Descripción WO
+              </label>
+
+              <textarea
+                id="descripcionWo"
+                formControlName="descripcionWo"
+                rows="3"
+                placeholder="Descripción funcional de la orden de trabajo..."
+                class="
+                  w-full resize-none
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3 py-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              ></textarea>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <div class="h-px bg-slate-100"></div>
+
+
+        <!-- ================================================= -->
+        <!-- 02. PLANIFICACIÓN                                 -->
+        <!-- ================================================= -->
+
+        <section>
+
+          <div class="mb-4">
+
+            <div
+              class="
+                text-[10px]
+                font-bold uppercase tracking-[0.18em]
+                text-emerald-700
+              "
+            >
+              02 · Planificación
+            </div>
+
+            <h3
+              class="
+                mt-1
+                text-base font-bold
+                text-slate-950
+              "
+            >
+              Estado y priorización
+            </h3>
+
+          </div>
+
+
+          <div
+            class="
+              grid
+              grid-cols-1
+              gap-4
+              sm:grid-cols-2
+              xl:grid-cols-4
+            "
+          >
+
+            <!-- ESTADO -->
+
+            <div>
+
+              <label
+                for="estado"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Estado
+                <span class="text-red-500">*</span>
+              </label>
+
+              <select
+                id="estado"
+                formControlName="estado"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-800
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              >
+
+                @for (estado of estados; track estado) {
+
+                  <option [value]="estado">
+                    {{ estado }}
+                  </option>
+
+                }
+
+              </select>
+
+            </div>
+
+
+            <!-- TAMAÑO -->
+
+            <div>
+
+              <label
+                for="tamano"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Tamaño
+              </label>
+
+              <select
+                id="tamano"
+                formControlName="tamano"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-800
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              >
+
+                <option value="">
+                  Seleccione
+                </option>
+
+                @for (tamano of tamanos; track tamano) {
+
+                  <option [value]="tamano">
+                    {{ tamano }}
+                  </option>
+
+                }
+
+              </select>
+
+            </div>
+
+
+            <!-- SPRINT -->
+
+            <div>
+
+              <label
+                for="sprint"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Sprint
+              </label>
+
+              <select
+                id="sprint"
+                formControlName="sprint"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-800
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              >
+
+                <option value="">
+                  Seleccione
+                </option>
+
+                @for (sprint of sprints; track sprint) {
+
+                  <option [value]="sprint">
+                    {{ sprint }}
+                  </option>
+
+                }
+
+              </select>
+
+            </div>
+
+
+            <!-- TIEMPO ESTIMADO -->
+
+            <div>
+
+              <label
+                for="tiempoEstimado"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Tiempo estimado
+              </label>
+
+              <div class="relative">
+
+                <input
+                  id="tiempoEstimado"
+                  type="number"
+                  min="0"
+                  formControlName="tiempoEstimado"
+                  placeholder="0"
+                  class="
+                    h-11 w-full
+                    rounded-xl
+                    border border-slate-200
+                    bg-white
+                    px-3 pr-14
+                    text-sm
+                    text-slate-900
+                    outline-none
+                    focus:border-emerald-500
+                    focus:ring-4
+                    focus:ring-emerald-500/10
+                  "
+                />
+
+                <span
+                  class="
+                    pointer-events-none
+                    absolute right-3 top-1/2
+                    -translate-y-1/2
+                    text-xs font-medium
+                    text-slate-400
+                  "
+                >
+                  horas
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- PRIORIDAD BACKLOG -->
+
+            <div>
+
+              <label
+                for="prioridadBacklog"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Prioridad backlog
+              </label>
+
+              <select
+                id="prioridadBacklog"
+                formControlName="prioridadBacklog"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-800
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              >
+
+                <option [ngValue]="null">
+                  Sin prioridad
+                </option>
+
+                @for (prioridad of prioridades; track prioridad) {
+
+                  <option [ngValue]="prioridad">
+                    Prioridad {{ prioridad }}
+                  </option>
+
+                }
+
+              </select>
+
+            </div>
+
+
+            <!-- PRIORIDAD NEGOCIO -->
+
+            <div>
+
+              <label
+                for="prioridadNegocio"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Prioridad negocio
+              </label>
+
+              <select
+                id="prioridadNegocio"
+                formControlName="prioridadNegocio"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-800
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              >
+
+                <option [ngValue]="null">
+                  Sin prioridad
+                </option>
+
+                @for (prioridad of prioridades; track prioridad) {
+
+                  <option [ngValue]="prioridad">
+                    Prioridad {{ prioridad }}
+                  </option>
+
+                }
+
+              </select>
+
+            </div>
+
+
+            <!-- PRIORIDAD TÉCNICA -->
+
+            <div class="sm:col-span-2">
+
+              <label
+                for="prioridadTecnica"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Prioridad técnica
+              </label>
+
+              <input
+                id="prioridadTecnica"
+                type="text"
+                formControlName="prioridadTecnica"
+                placeholder="Criterio técnico de priorización"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <div class="h-px bg-slate-100"></div>
+
+
+        <!-- ================================================= -->
+        <!-- 03. SOLICITUD                                     -->
+        <!-- ================================================= -->
+
+        <section>
+
+          <div class="mb-4">
+
+            <div
+              class="
+                text-[10px]
+                font-bold uppercase tracking-[0.18em]
+                text-emerald-700
+              "
+            >
+              03 · Solicitud
+            </div>
+
+            <h3
+              class="
+                mt-1
+                text-base font-bold
+                text-slate-950
+              "
+            >
+              Origen de la necesidad
+            </h3>
+
+          </div>
+
+
+          <div
+            class="
+              grid
+              grid-cols-1
+              gap-4
+              md:grid-cols-2
+            "
+          >
+
+            <!-- ÁREA SOLICITANTE -->
+
+            <div>
+
+              <label
+                for="areaSolicitante"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Área solicitante
+              </label>
+
+              <select
+                id="areaSolicitante"
+                formControlName="areaSolicitante"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-800
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              >
+
+                <option value="">
+                  Seleccione un área
+                </option>
+
+                @for (area of areasSolicitantes; track area) {
+
+                  <option [value]="area">
+                    {{ area }}
+                  </option>
+
+                }
+
+              </select>
+
+            </div>
+
+
+            <!-- ÁREA IMPACTO -->
+
+            <div>
+
+              <label
+                for="areaImpacto"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Área de impacto
+              </label>
+
+              <input
+                id="areaImpacto"
+                type="text"
+                formControlName="areaImpacto"
+                placeholder="Área impactada"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- USUARIO SOLICITANTE -->
+
+            <div>
+
+              <label
+                for="usuarioSolicitante"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Usuario solicitante
+              </label>
+
+              <input
+                id="usuarioSolicitante"
+                type="text"
+                formControlName="usuarioSolicitante"
+                placeholder="Nombre del solicitante"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- FECHA -->
+
+            <div>
+
+              <label
+                for="fechaSolicitud"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Fecha de solicitud
+              </label>
+
+              <input
+                id="fechaSolicitud"
+                type="date"
+                formControlName="fechaSolicitud"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-800
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- RESUMEN -->
+
+            <div class="md:col-span-2">
+
+              <label
+                for="resumenNecesidad"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Resumen de la necesidad
+              </label>
+
+              <textarea
+                id="resumenNecesidad"
+                formControlName="resumenNecesidad"
+                rows="4"
+                placeholder="Describe brevemente la necesidad, objetivo o resultado esperado..."
+                class="
+                  w-full resize-none
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3 py-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              ></textarea>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <div class="h-px bg-slate-100"></div>
+
+
+        <!-- ================================================= -->
+        <!-- 04. RESPONSABLES                                  -->
+        <!-- ================================================= -->
+
+        <section>
+
+          <div class="mb-4">
+
+            <div
+              class="
+                text-[10px]
+                font-bold uppercase tracking-[0.18em]
+                text-emerald-700
+              "
+            >
+              04 · Responsables
+            </div>
+
+            <h3
+              class="
+                mt-1
+                text-base font-bold
+                text-slate-950
+              "
+            >
+              Equipo asignado
+            </h3>
+
+          </div>
+
+
+          <div
+            class="
+              grid
+              grid-cols-1
+              gap-4
+              md:grid-cols-2
+              xl:grid-cols-3
+            "
+          >
+
+            <!-- INGENIERO SOLUCIONES -->
+
+            <div>
+
+              <label
+                for="ingenieroSoluciones"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Ingeniero de Soluciones
+              </label>
+
+              <select
+                id="ingenieroSoluciones"
+                formControlName="ingenieroSoluciones"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-800
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              >
+
+                <option value="">
+                  Sin asignar
+                </option>
+
+                @for (
+                  ingeniero of ingenierosSoluciones;
+                  track ingeniero
+                ) {
+
+                  <option [value]="ingeniero">
+                    {{ ingeniero }}
+                  </option>
+
+                }
+
+              </select>
+
+            </div>
+
+
+            <!-- PROJECT LEAD -->
+
+            <div>
+
+              <label
+                for="projectLead"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Project Lead
+              </label>
+
+              <input
+                id="projectLead"
+                type="text"
+                formControlName="projectLead"
+                placeholder="Project Lead"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- INGENIERO REQUERIMIENTOS -->
+
+            <div>
+
+              <label
+                for="ingenieroRequerimientos"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Ing. Requerimientos
+              </label>
+
+              <input
+                id="ingenieroRequerimientos"
+                type="text"
+                formControlName="ingenieroRequerimientos"
+                placeholder="Ingeniero de requerimientos"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- RQM -->
+
+            <div>
+
+              <label
+                for="ingenieroRqm"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Ingeniero RQM
+              </label>
+
+              <input
+                id="ingenieroRqm"
+                type="text"
+                formControlName="ingenieroRqm"
+                placeholder="Ingeniero RQM"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- EXPERTO FUNCIONAL -->
+
+            <div>
+
+              <label
+                for="expertoFuncional"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Experto funcional
+              </label>
+
+              <input
+                id="expertoFuncional"
+                type="text"
+                formControlName="expertoFuncional"
+                placeholder="Experto funcional"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- EXPERTO TÉCNICO -->
+
+            <div>
+
+              <label
+                for="expertoTecnico"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Experto técnico
+              </label>
+
+              <input
+                id="expertoTecnico"
+                type="text"
+                formControlName="expertoTecnico"
+                placeholder="Experto técnico"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  text-slate-900
+                  placeholder:text-slate-400
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <div class="h-px bg-slate-100"></div>
+
+
+        <!-- ================================================= -->
+        <!-- 05. PROVEEDORES Y COSTOS                          -->
+        <!-- ================================================= -->
+
+        <section>
+
+          <div class="mb-4">
+
+            <div
+              class="
+                text-[10px]
+                font-bold uppercase tracking-[0.18em]
+                text-emerald-700
+              "
+            >
+              05 · Ejecución
+            </div>
+
+            <h3
+              class="
+                mt-1
+                text-base font-bold
+                text-slate-950
+              "
+            >
+              Proveedores y costos
+            </h3>
+
+          </div>
+
+
+          <div
+            class="
+              grid
+              grid-cols-1
+              gap-4
+              md:grid-cols-2
+              xl:grid-cols-4
+            "
+          >
+
+            <!-- ALIADO -->
+
+            <div>
+
+              <label
+                for="aliado"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Aliado
+              </label>
+
+              <input
+                id="aliado"
+                type="text"
+                formControlName="aliado"
+                placeholder="Aliado"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- ALIADO DESARROLLO -->
+
+            <div>
+
+              <label
+                for="aliadoDesarrollo"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Aliado desarrollo
+              </label>
+
+              <input
+                id="aliadoDesarrollo"
+                type="text"
+                formControlName="aliadoDesarrollo"
+                placeholder="Proveedor de desarrollo"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- ALIADO CALIDAD -->
+
+            <div>
+
+              <label
+                for="aliadoCalidad"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Aliado calidad
+              </label>
+
+              <input
+                id="aliadoCalidad"
+                type="text"
+                formControlName="aliadoCalidad"
+                placeholder="Proveedor de calidad"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- CASA QA -->
+
+            <div>
+
+              <label
+                for="casaQa"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Casa QA
+              </label>
+
+              <input
+                id="casaQa"
+                type="text"
+                formControlName="casaQa"
+                placeholder="Casa QA"
+                class="
+                  h-11 w-full
+                  rounded-xl
+                  border border-slate-200
+                  bg-white
+                  px-3
+                  text-sm
+                  outline-none
+                  focus:border-emerald-500
+                  focus:ring-4
+                  focus:ring-emerald-500/10
+                "
+              />
+
+            </div>
+
+
+            <!-- COSTO DESARROLLO -->
+
+            <div class="md:col-span-1 xl:col-span-2">
+
+              <label
+                for="costoDesarrollo"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Costo desarrollo
+              </label>
+
+              <div class="relative">
+
+                <span
+                  class="
+                    absolute left-3 top-1/2
+                    -translate-y-1/2
+                    text-sm font-semibold
+                    text-slate-400
+                  "
+                >
+                  $
+                </span>
+
+                <input
+                  id="costoDesarrollo"
+                  type="number"
+                  min="0"
+                  formControlName="costoDesarrollo"
+                  placeholder="0"
+                  class="
+                    h-11 w-full
+                    rounded-xl
+                    border border-slate-200
+                    bg-white
+                    pl-8 pr-3
+                    text-sm
+                    outline-none
+                    focus:border-emerald-500
+                    focus:ring-4
+                    focus:ring-emerald-500/10
+                  "
+                />
+
+              </div>
+
+            </div>
+
+
+            <!-- COSTO PRUEBAS -->
+
+            <div class="md:col-span-1 xl:col-span-2">
+
+              <label
+                for="costoPruebas"
+                class="
+                  mb-1.5 block
+                  text-xs font-semibold
+                  text-slate-700
+                "
+              >
+                Costo pruebas
+              </label>
+
+              <div class="relative">
+
+                <span
+                  class="
+                    absolute left-3 top-1/2
+                    -translate-y-1/2
+                    text-sm font-semibold
+                    text-slate-400
+                  "
+                >
+                  $
+                </span>
+
+                <input
+                  id="costoPruebas"
+                  type="number"
+                  min="0"
+                  formControlName="costoPruebas"
+                  placeholder="0"
+                  class="
+                    h-11 w-full
+                    rounded-xl
+                    border border-slate-200
+                    bg-white
+                    pl-8 pr-3
+                    text-sm
+                    outline-none
+                    focus:border-emerald-500
+                    focus:ring-4
+                    focus:ring-emerald-500/10
+                  "
+                />
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- FOOTER                                                -->
+    <!-- ===================================================== -->
+
+    <div
+      class="
+        flex flex-col gap-3
+        border-t border-slate-200
+        bg-slate-50/80
+        px-6 py-4
+        sm:flex-row
+        sm:items-center
+        sm:justify-between
+        sm:px-8
+      "
+    >
+
+      <div
+        class="
+          flex items-center gap-2
+          text-xs
+          text-slate-500
+        "
+      >
+
+        <span
+          class="
+            h-2 w-2
+            rounded-full
+            bg-emerald-500
+          "
+        ></span>
+
+        Los campos marcados con * son obligatorios.
+
+      </div>
+
+
+      <div
+        class="
+          flex items-center
+          justify-end gap-3
+        "
+      >
+
+        <button
+          type="button"
+          (click)="cancelar()"
+          class="
+            h-10
+            rounded-xl
+            border border-slate-200
+            bg-white
+            px-5
+            text-sm font-semibold
+            text-slate-700
+            shadow-sm
+            transition
+            hover:bg-slate-50
+          "
+        >
+          Cancelar
+        </button>
+
+
+        <button
+          type="submit"
+          [disabled]="form.invalid || cargandoEpicas"
+          class="
+            h-10
+            rounded-xl
+            bg-emerald-700
+            px-6
+            text-sm font-semibold
+            text-white
+            shadow-sm
+            transition
+            hover:bg-emerald-800
+            disabled:cursor-not-allowed
+            disabled:bg-emerald-700/40
+            disabled:shadow-none
+          "
+        >
+          {{
+            iniciativa
+              ? 'Guardar cambios'
+              : 'Crear iniciativa'
+          }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </form>
+
+</div>

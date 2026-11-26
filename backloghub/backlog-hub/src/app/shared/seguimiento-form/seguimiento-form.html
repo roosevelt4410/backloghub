@@ -1,0 +1,476 @@
+<!-- ========================================================= -->
+<!-- OVERLAY -->
+<!-- ========================================================= -->
+
+<div
+  class="
+    fixed
+    inset-0
+    z-50
+    flex
+    items-center
+    justify-center
+    bg-black/55
+    p-4
+    backdrop-blur-[2px]
+  "
+>
+
+  <!-- ======================================================= -->
+  <!-- MODAL -->
+  <!-- ======================================================= -->
+
+  <div
+    class="
+      w-full
+      max-w-2xl
+      overflow-hidden
+      rounded-3xl
+      bg-white
+      shadow-2xl
+    "
+  >
+
+    <!-- ===================================================== -->
+    <!-- BRAND LINE -->
+    <!-- ===================================================== -->
+
+    <div class="flex h-1.5">
+
+      <div
+        class="w-2/3 bg-brand-green"
+      ></div>
+
+      <div
+        class="w-1/3 bg-brand-red"
+      ></div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- HEADER -->
+    <!-- ===================================================== -->
+
+    <div
+      class="
+        flex
+        items-start
+        justify-between
+        border-b
+        border-slate-200
+        px-7
+        py-6
+      "
+    >
+
+      <div class="min-w-0">
+
+        <div
+          class="
+            mb-2
+            flex
+            items-center
+            gap-3
+          "
+        >
+
+          <div
+            class="
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+              rounded-xl
+              bg-brand-green-soft
+              text-brand-green
+            "
+          >
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              class="h-5 w-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 20h9"
+              />
+
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"
+              />
+            </svg>
+
+          </div>
+
+
+          <div>
+
+            <p
+              class="
+                text-xs
+                font-semibold
+                uppercase
+                tracking-[0.16em]
+                text-slate-400
+              "
+            >
+              Iniciativa #{{ numeroIniciativa }}
+            </p>
+
+            <h2
+              class="
+                text-xl
+                font-bold
+                text-slate-900
+              "
+            >
+              Agregar seguimiento
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <p
+          class="
+            max-w-xl
+            text-sm
+            leading-6
+            text-slate-500
+          "
+        >
+          Registra una actualización sobre el avance,
+          novedad o situación actual de la iniciativa.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        (click)="cerrar.emit()"
+        class="
+          ml-4
+          flex
+          h-10
+          w-10
+          shrink-0
+          items-center
+          justify-center
+          rounded-xl
+          text-slate-400
+          transition
+          hover:bg-slate-100
+          hover:text-slate-700
+        "
+      >
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="h-5 w-5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M18 6 6 18M6 6l12 12"
+          />
+        </svg>
+
+      </button>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- FORM -->
+    <!-- ===================================================== -->
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="enviar()"
+    >
+
+      <div
+        class="
+          space-y-6
+          px-7
+          py-7
+        "
+      >
+
+        <!-- ================================================= -->
+        <!-- ESTADO -->
+        <!-- ================================================= -->
+
+        <div>
+
+          <label
+            class="
+              mb-2
+              block
+              text-sm
+              font-semibold
+              text-slate-700
+            "
+          >
+            Estado de la iniciativa
+          </label>
+
+
+          <select
+            formControlName="estado"
+            class="
+              w-full
+              rounded-xl
+              border
+              border-slate-200
+              bg-white
+              px-4
+              py-3
+              text-sm
+              text-slate-700
+              outline-none
+              transition
+              focus:border-brand-green
+              focus:ring-4
+              focus:ring-brand-green/10
+            "
+          >
+
+            @for (
+              estado of estados;
+              track estado
+            ) {
+
+              <option [value]="estado">
+                {{ estado }}
+              </option>
+
+            }
+
+          </select>
+
+
+          <p
+            class="
+              mt-2
+              text-xs
+              text-slate-400
+            "
+          >
+            Puedes conservar el estado actual o
+            actualizarlo junto con el seguimiento.
+          </p>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- OBSERVACIÓN -->
+        <!-- ================================================= -->
+
+        <div>
+
+          <div
+            class="
+              mb-2
+              flex
+              items-center
+              justify-between
+              gap-4
+            "
+          >
+
+            <label
+              class="
+                text-sm
+                font-semibold
+                text-slate-700
+              "
+            >
+              Seguimiento
+            </label>
+
+
+            <span
+              class="
+                text-xs
+                text-slate-400
+              "
+            >
+              Requerido
+            </span>
+
+          </div>
+
+
+          <textarea
+            formControlName="observacion"
+            rows="6"
+            placeholder="Describe el avance, novedad, decisión, bloqueo o actividad realizada..."
+            class="
+              w-full
+              resize-none
+              rounded-xl
+              border
+              border-slate-200
+              bg-white
+              px-4
+              py-3
+              text-sm
+              leading-6
+              text-slate-700
+              outline-none
+              transition
+              placeholder:text-slate-400
+              focus:border-brand-green
+              focus:ring-4
+              focus:ring-brand-green/10
+            "
+          ></textarea>
+
+
+          @if (
+            form.controls.observacion.touched &&
+            form.controls.observacion.invalid
+          ) {
+
+            <p
+              class="
+                mt-2
+                text-xs
+                font-medium
+                text-brand-red
+              "
+            >
+              Ingresa una descripción del seguimiento.
+            </p>
+
+          }
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- INFO -->
+        <!-- ================================================= -->
+
+        <div
+          class="
+            flex
+            gap-3
+            rounded-2xl
+            border
+            border-slate-200
+            bg-slate-50
+            p-4
+          "
+        >
+
+          <div
+            class="
+              mt-0.5
+              h-2
+              w-2
+              shrink-0
+              rounded-full
+              bg-brand-green
+            "
+          ></div>
+
+
+          <p
+            class="
+              text-xs
+              leading-5
+              text-slate-500
+            "
+          >
+            Este seguimiento quedará asociado a la
+            iniciativa y se mostrará dentro de su
+            trazabilidad.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================================== -->
+      <!-- FOOTER -->
+      <!-- =================================================== -->
+
+      <div
+        class="
+          flex
+          items-center
+          justify-end
+          gap-3
+          border-t
+          border-slate-200
+          bg-slate-50
+          px-7
+          py-5
+        "
+      >
+
+        <button
+          type="button"
+          (click)="cerrar.emit()"
+          class="
+            rounded-xl
+            border
+            border-slate-200
+            bg-white
+            px-5
+            py-2.5
+            text-sm
+            font-semibold
+            text-slate-600
+            transition
+            hover:bg-slate-100
+          "
+        >
+          Cancelar
+        </button>
+
+
+        <button
+          type="submit"
+          class="
+            rounded-xl
+            bg-brand-green
+            px-5
+            py-2.5
+            text-sm
+            font-semibold
+            text-white
+            shadow-sm
+            transition
+            hover:bg-brand-green-dark
+          "
+        >
+          Guardar seguimiento
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

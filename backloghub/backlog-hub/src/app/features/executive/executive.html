@@ -1,0 +1,665 @@
+
+<section class="executive-page">
+
+  <!-- ===================================================== -->
+  <!-- HERO -->
+  <!-- ===================================================== -->
+
+  <section class="executive-hero">
+
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+
+    <div class="hero-grid"></div>
+
+
+    <div class="hero-content">
+
+      <!-- IZQUIERDA -->
+
+      <div class="hero-copy">
+
+        <div class="hero-eyebrow">
+
+          <span class="hero-eyebrow-dot"></span>
+
+          INTELIGENCIA EJECUTIVA
+
+          <span class="hero-eyebrow-line"></span>
+
+          BANCA COMERCIAL
+
+        </div>
+
+
+        <h1>
+          Control ejecutivo
+          <span>del portafolio</span>
+        </h1>
+
+
+        <p>
+          Una lectura consolidada de demanda, ejecución,
+          capacidad y señales operativas para orientar
+          decisiones sobre el portafolio tecnológico.
+        </p>
+
+
+        <div class="hero-meta">
+
+          <div class="hero-meta-item">
+
+            <span class="meta-status"></span>
+
+            Información consolidada
+
+          </div>
+
+          <div class="hero-meta-divider"></div>
+
+          <div class="hero-meta-item">
+            Corte · Septiembre 2026
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- DERECHA -->
+
+      <div class="hero-summary">
+
+        <div class="hero-summary-label">
+          Estado general
+        </div>
+
+        <div class="hero-summary-value">
+
+          <span class="summary-dot"></span>
+
+          Portafolio activo
+
+        </div>
+
+        <div class="hero-summary-line"></div>
+
+        <div class="hero-summary-bottom">
+
+          <span>
+            {{ totalIniciativas }} iniciativas
+          </span>
+
+          <strong>
+            Banca Comercial
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- KPI STRIP -->
+  <!-- ===================================================== -->
+
+  <section class="kpi-strip">
+
+    <!-- TOTAL -->
+
+    <article class="kpi-card">
+
+      <div class="kpi-top">
+
+        <span class="kpi-label">
+          Portafolio total
+        </span>
+
+        <div class="kpi-icon kpi-icon-green">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+
+            <rect x="3" y="3" width="7" height="7" rx="2"/>
+            <rect x="14" y="3" width="7" height="7" rx="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="2"/>
+            <rect x="14" y="14" width="7" height="7" rx="2"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="kpi-value">
+        {{ totalIniciativas }}
+      </div>
+
+      <div class="kpi-footer">
+        iniciativas gestionadas
+      </div>
+
+    </article>
+
+
+    <!-- PRIORIDAD -->
+
+    <article class="kpi-card">
+
+      <div class="kpi-top">
+
+        <span class="kpi-label">
+          Prioridad 1
+        </span>
+
+        <div class="kpi-icon kpi-icon-dark">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+
+            <path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4Z"/>
+            <path d="M12 8v5"/>
+            <path d="M12 17h.01"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="kpi-value">
+        {{ prioridadUno }}
+      </div>
+
+      <div class="kpi-footer">
+
+        <strong>
+          60%
+        </strong>
+
+        del portafolio
+
+      </div>
+
+    </article>
+
+
+    <!-- BLOQUEADAS -->
+
+    <article class="kpi-card kpi-card-alert">
+
+      <div class="kpi-top">
+
+        <span class="kpi-label">
+          Bloqueadas
+        </span>
+
+        <div class="kpi-icon kpi-icon-red">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+            <path d="M10.3 4.2 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="kpi-value">
+        {{ bloqueadas }}
+      </div>
+
+      <div class="kpi-footer kpi-footer-red">
+        requieren atención
+      </div>
+
+    </article>
+
+
+    <!-- SIN INICIAR -->
+
+    <article class="kpi-card">
+
+      <div class="kpi-top">
+
+        <span class="kpi-label">
+          Sin iniciar
+        </span>
+
+        <div class="kpi-icon kpi-icon-amber">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="kpi-value">
+        {{ sinIniciar }}
+      </div>
+
+      <div class="kpi-footer">
+        demanda pendiente
+      </div>
+
+    </article>
+
+
+    <!-- ENTREGA -->
+
+    <article class="kpi-card">
+
+      <div class="kpi-top">
+
+        <span class="kpi-label">
+          En entrega
+        </span>
+
+        <div class="kpi-icon kpi-icon-green">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+
+            <path d="m5 12 4 4L19 6"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="kpi-value">
+        {{ entregadas }}
+      </div>
+
+      <div class="kpi-footer">
+        mayor etapa del flujo
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- EXECUTIVE QUESTION -->
+  <!-- ===================================================== -->
+
+  <section class="executive-question">
+
+    <div class="question-icon">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8">
+
+        <path d="M3 3v18h18"/>
+        <path d="m7 16 4-5 3 3 5-7"/>
+
+      </svg>
+
+    </div>
+
+
+    <div>
+
+      <span>
+        LECTURA EJECUTIVA
+      </span>
+
+      <p>
+        ¿Dónde se concentra actualmente la demanda
+        y qué elementos requieren atención?
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- FILA PRINCIPAL -->
+  <!-- ===================================================== -->
+
+  <section class="analytics-grid analytics-grid-main">
+
+    <!-- ESTADO -->
+
+    <article class="analytics-card">
+
+      <header class="analytics-header">
+
+        <div>
+
+          <span class="analytics-eyebrow">
+            SALUD DEL PORTAFOLIO
+          </span>
+
+          <h2>
+            Distribución por estado
+          </h2>
+
+          <p>
+            Ubicación de las iniciativas dentro
+            del flujo actual.
+          </p>
+
+        </div>
+
+
+        <div class="analytics-badge">
+          {{ totalIniciativas }} total
+        </div>
+
+      </header>
+
+
+      <div
+        #statusChart
+        class="chart chart-status">
+      </div>
+
+    </article>
+
+
+    <!-- ÉPICAS -->
+
+    <article class="analytics-card">
+
+      <header class="analytics-header">
+
+        <div>
+
+          <span class="analytics-eyebrow">
+            CONCENTRACIÓN
+          </span>
+
+          <h2>
+            Portafolio por épica
+          </h2>
+
+          <p>
+            Identifica dónde se concentra
+            el volumen de iniciativas.
+          </p>
+
+        </div>
+
+        <div class="analytics-badge analytics-badge-green">
+          Top épicas
+        </div>
+
+      </header>
+
+
+      <div
+        #epicChart
+        class="chart chart-treemap">
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- SEGUNDA FILA -->
+  <!-- ===================================================== -->
+
+  <section class="analytics-grid analytics-grid-secondary">
+
+    <!-- ÁREA -->
+
+    <article class="analytics-card">
+
+      <header class="analytics-header">
+
+        <div>
+
+          <span class="analytics-eyebrow">
+            ORIGEN DE LA DEMANDA
+          </span>
+
+          <h2>
+            Áreas solicitantes
+          </h2>
+
+          <p>
+            Volumen de iniciativas originadas
+            por cada frente del negocio.
+          </p>
+
+        </div>
+
+      </header>
+
+
+      <div
+        #areaChart
+        class="chart chart-area">
+      </div>
+
+    </article>
+
+
+    <!-- INGENIEROS -->
+
+    <article class="analytics-card">
+
+      <header class="analytics-header">
+
+        <div>
+
+          <span class="analytics-eyebrow">
+            COBERTURA TÉCNICA
+          </span>
+
+          <h2>
+            Ingeniería de Soluciones
+          </h2>
+
+          <p>
+            Distribución actual de iniciativas
+            asignadas al equipo.
+          </p>
+
+        </div>
+
+      </header>
+
+
+      <div class="engineer-layout">
+
+        <div class="engineer-chart-wrap">
+
+          <div
+            #engineerChart
+            class="chart chart-engineer">
+          </div>
+
+
+          <div class="donut-center">
+
+            <strong>
+              {{ totalIniciativas }}
+            </strong>
+
+            <span>
+              iniciativas
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="engineer-list">
+
+          <div
+            *ngFor="let ingeniero of ingenieros; let i = index"
+            class="engineer-row">
+
+            <div class="engineer-person">
+
+              <span
+                class="engineer-color"
+                [class.engineer-color-1]="i === 0"
+                [class.engineer-color-2]="i === 1"
+                [class.engineer-color-3]="i === 2"
+                [class.engineer-color-4]="i === 3">
+              </span>
+
+              <span>
+                {{ ingeniero.nombre }}
+              </span>
+
+            </div>
+
+            <strong>
+              {{ ingeniero.valor }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- SEÑALES EJECUTIVAS -->
+  <!-- ===================================================== -->
+
+  <section class="signals-card">
+
+    <header class="signals-header">
+
+      <div>
+
+        <span class="analytics-eyebrow">
+          SEÑALES EJECUTIVAS
+        </span>
+
+        <h2>
+          Elementos que merecen atención
+        </h2>
+
+        <p>
+          Lecturas automáticas construidas a partir
+          del estado actual del portafolio.
+        </p>
+
+      </div>
+
+
+      <div class="signal-live">
+
+        <span></span>
+
+        Lectura activa
+
+      </div>
+
+    </header>
+
+
+    <div class="signals-grid">
+
+      <article
+        *ngFor="let senal of senales"
+        class="signal-item"
+        [class.signal-critical]="senal.tipo === 'critical'"
+        [class.signal-warning]="senal.tipo === 'warning'"
+        [class.signal-info]="senal.tipo === 'info'"
+        [class.signal-success]="senal.tipo === 'success'">
+
+        <div class="signal-marker">
+
+          <span></span>
+
+        </div>
+
+
+        <div class="signal-copy">
+
+          <h3>
+            {{ senal.titulo }}
+          </h3>
+
+          <p>
+            {{ senal.descripcion }}
+          </p>
+
+        </div>
+
+
+        <div class="signal-arrow">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2">
+
+            <path d="m9 18 6-6-6-6"/>
+
+          </svg>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- FOOTER -->
+  <!-- ===================================================== -->
+
+  <footer class="executive-footer">
+
+    <div>
+
+      <span class="footer-dot"></span>
+
+      Backlog Hub · Inteligencia Ejecutiva
+
+    </div>
+
+    <span>
+      Portafolio Banca Comercial
+    </span>
+
+  </footer>
+
+</section>

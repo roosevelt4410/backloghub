@@ -1,0 +1,1783 @@
+
+<section class="space-y-7">
+
+  <!-- ===================================================== -->
+  <!-- HERO / CABECERA -->
+  <!-- ===================================================== -->
+
+  <article
+    class="relative overflow-hidden rounded-[28px]
+           border border-slate-200/80
+           bg-white shadow-[0_20px_55px_rgba(15,23,42,0.07)]">
+
+    <!-- Firma superior -->
+    <div class="absolute inset-x-0 top-0 flex h-[3px]">
+      <div class="w-[72%] bg-brand-green"></div>
+      <div class="flex-1 bg-brand-red"></div>
+    </div>
+
+    <!-- Decoración -->
+    <div
+      class="pointer-events-none absolute -right-24 -top-28
+             h-72 w-72 rounded-full
+             bg-emerald-100/70 blur-3xl">
+    </div>
+
+    <div
+      class="pointer-events-none absolute right-32 top-20
+             h-40 w-40 rounded-full
+             bg-brand-green/5 blur-3xl">
+    </div>
+
+    <div
+      class="relative flex flex-col justify-between gap-8
+             px-7 py-8 lg:px-9
+             xl:flex-row xl:items-center">
+
+      <!-- TEXTO -->
+      <div class="max-w-3xl">
+
+        <div class="flex flex-wrap items-center gap-3">
+
+          <span
+            class="inline-flex items-center gap-2 rounded-full
+                   border border-emerald-200
+                   bg-emerald-50 px-3 py-1.5
+                   text-[10px] font-black uppercase
+                   tracking-[0.15em] text-emerald-700">
+
+            <span
+              class="h-2 w-2 rounded-full bg-emerald-500
+                     shadow-[0_0_0_4px_rgba(16,185,129,0.10)]">
+            </span>
+
+            Gestión operativa
+
+          </span>
+
+          <span
+            class="text-[10px] font-bold uppercase
+                   tracking-[0.17em] text-slate-400">
+            Gestión Tecnológica Corporativa
+          </span>
+
+        </div>
+
+
+        <h1
+          class="mt-5 text-3xl font-black tracking-[-0.035em]
+                 text-slate-950
+                 sm:text-4xl lg:text-[42px] lg:leading-[1.05]">
+
+          Backlog de
+          <span class="text-brand-green">
+            iniciativas
+          </span>
+
+        </h1>
+
+
+        <p
+          class="mt-4 max-w-2xl text-sm leading-6
+                 text-slate-500 sm:text-[15px]">
+
+          Consulta, organiza y gestiona el portafolio de iniciativas
+          de Banca Comercial desde una vista centralizada.
+
+        </p>
+
+
+        <!-- MINI MÉTRICAS -->
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+
+          <div
+            class="inline-flex items-center gap-3 rounded-xl
+                   border border-slate-200 bg-white/80
+                   px-3.5 py-2.5 shadow-sm backdrop-blur">
+
+            <div
+              class="flex h-8 w-8 items-center justify-center
+                     rounded-lg bg-brand-green-soft
+                     text-brand-green">
+
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8">
+
+                <rect x="3" y="3" width="7" height="7" rx="2"/>
+                <rect x="14" y="3" width="7" height="7" rx="2"/>
+                <rect x="3" y="14" width="7" height="7" rx="2"/>
+                <rect x="14" y="14" width="7" height="7" rx="2"/>
+
+              </svg>
+
+            </div>
+
+            <div>
+              <p
+                class="text-[9px] font-black uppercase
+                       tracking-wider text-slate-400">
+                Total
+              </p>
+
+              <p class="text-sm font-black text-slate-900">
+                {{ items().length }} iniciativas
+              </p>
+            </div>
+
+          </div>
+
+
+          <div
+            class="inline-flex items-center gap-3 rounded-xl
+                   border border-slate-200 bg-white/80
+                   px-3.5 py-2.5 shadow-sm backdrop-blur">
+
+            <div
+              class="flex h-8 w-8 items-center justify-center
+                     rounded-lg bg-slate-100 text-slate-600">
+
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8">
+
+                <path d="M4 6h16"/>
+                <path d="M7 12h10"/>
+                <path d="M10 18h4"/>
+
+              </svg>
+
+            </div>
+
+            <div>
+              <p
+                class="text-[9px] font-black uppercase
+                       tracking-wider text-slate-400">
+                Resultados
+              </p>
+
+              <p class="text-sm font-black text-slate-900">
+                {{ resultados().length }} visibles
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ACCIÓN PRINCIPAL -->
+     
+<a
+  routerLink="/demanda/solicitudes/nueva"
+  class="group inline-flex h-12 items-center justify-center
+         gap-2.5 rounded-xl bg-brand-green
+         px-6 text-sm font-bold text-white
+         shadow-[0_12px_30px_rgba(0,128,72,0.22)]
+         transition-all duration-200
+         hover:-translate-y-0.5
+         hover:bg-brand-green-dark
+         hover:shadow-[0_16px_35px_rgba(0,128,72,0.28)]">
+
+  <span
+    class="flex h-6 w-6 items-center justify-center
+           rounded-lg bg-white/15
+           transition group-hover:bg-white/20">
+
+    <svg
+      class="h-4 w-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2">
+
+      <path d="M12 5v14"/>
+      <path d="M5 12h14"/>
+
+    </svg>
+
+  </span>
+
+  Nueva solicitud
+
+</a>
+
+
+    </div>
+
+  </article>
+
+
+
+  <!-- ===================================================== -->
+  <!-- RESUMEN DEL BACKLOG -->
+  <!-- ===================================================== -->
+
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+    <!-- TOTAL -->
+    <article
+      class="relative overflow-hidden rounded-2xl
+             border border-slate-200 bg-white
+             p-5 shadow-sm transition-all duration-200
+             hover:-translate-y-0.5
+             hover:shadow-lg">
+
+      <div
+        class="absolute inset-x-0 top-0 h-[3px]
+               bg-brand-green">
+      </div>
+
+      <div class="flex items-start justify-between gap-4">
+
+        <div>
+          <p
+            class="text-[10px] font-black uppercase
+                   tracking-[0.13em] text-slate-400">
+            Total iniciativas
+          </p>
+
+          <p
+            class="mt-3 text-3xl font-black
+                   tracking-tight text-slate-950">
+            {{ items().length }}
+          </p>
+        </div>
+
+        <div
+          class="flex h-11 w-11 items-center justify-center
+                 rounded-xl bg-brand-green-soft
+                 text-brand-green">
+
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <rect x="3" y="3" width="7" height="7" rx="2"/>
+            <rect x="14" y="3" width="7" height="7" rx="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="2"/>
+            <rect x="14" y="14" width="7" height="7" rx="2"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="mt-5 flex items-center justify-between">
+
+        <span class="text-xs font-medium text-slate-400">
+          Portafolio registrado
+        </span>
+
+        <span
+          class="rounded-md bg-brand-green-soft
+                 px-2 py-1 text-[9px] font-black
+                 uppercase text-brand-green">
+          Total
+        </span>
+
+      </div>
+
+    </article>
+
+
+    <!-- RESULTADOS -->
+    <article
+      class="relative overflow-hidden rounded-2xl
+             border border-slate-200 bg-white
+             p-5 shadow-sm transition-all duration-200
+             hover:-translate-y-0.5
+             hover:shadow-lg">
+
+      <div
+        class="absolute inset-x-0 top-0 h-[3px]
+               bg-emerald-400">
+      </div>
+
+      <div class="flex items-start justify-between gap-4">
+
+        <div>
+          <p
+            class="text-[10px] font-black uppercase
+                   tracking-[0.13em] text-slate-400">
+            Resultados
+          </p>
+
+          <p
+            class="mt-3 text-3xl font-black
+                   tracking-tight text-slate-950">
+            {{ resultados().length }}
+          </p>
+        </div>
+
+        <div
+          class="flex h-11 w-11 items-center justify-center
+                 rounded-xl bg-emerald-50
+                 text-emerald-600">
+
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4-4"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="mt-5">
+        <p class="text-xs font-medium text-slate-400">
+          Registros visibles
+        </p>
+      </div>
+
+    </article>
+
+
+    <!-- ESTADOS -->
+    <article
+      class="relative overflow-hidden rounded-2xl
+             border border-slate-200 bg-white
+             p-5 shadow-sm transition-all duration-200
+             hover:-translate-y-0.5
+             hover:shadow-lg">
+
+      <div
+        class="absolute inset-x-0 top-0 h-[3px]
+               bg-slate-900">
+      </div>
+
+      <div class="flex items-start justify-between gap-4">
+
+        <div>
+          <p
+            class="text-[10px] font-black uppercase
+                   tracking-[0.13em] text-slate-400">
+            Estados
+          </p>
+
+          <p
+            class="mt-3 text-3xl font-black
+                   tracking-tight text-slate-950">
+            {{ estados().length }}
+          </p>
+        </div>
+
+        <div
+          class="flex h-11 w-11 items-center justify-center
+                 rounded-xl bg-slate-100
+                 text-slate-700">
+
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <path d="M5 7h14"/>
+            <path d="M5 12h14"/>
+            <path d="M5 17h9"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="mt-5">
+        <p class="text-xs font-medium text-slate-400">
+          Estados disponibles
+        </p>
+      </div>
+
+    </article>
+
+
+    <!-- SPRINTS -->
+    <article
+      class="relative overflow-hidden rounded-2xl
+             border border-slate-200 bg-white
+             p-5 shadow-sm transition-all duration-200
+             hover:-translate-y-0.5
+             hover:shadow-lg">
+
+      <div
+        class="absolute inset-x-0 top-0 h-[3px]
+               bg-brand-red">
+      </div>
+
+      <div class="flex items-start justify-between gap-4">
+
+        <div>
+          <p
+            class="text-[10px] font-black uppercase
+                   tracking-[0.13em] text-slate-400">
+            Sprints
+          </p>
+
+          <p
+            class="mt-3 text-3xl font-black
+                   tracking-tight text-slate-950">
+            {{ sprints().length }}
+          </p>
+        </div>
+
+        <div
+          class="flex h-11 w-11 items-center justify-center
+                 rounded-xl bg-brand-red-soft
+                 text-brand-red">
+
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <rect x="3" y="4" width="18" height="17" rx="3"/>
+            <path d="M8 2v4"/>
+            <path d="M16 2v4"/>
+            <path d="M3 10h18"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="mt-5">
+        <p class="text-xs font-medium text-slate-400">
+          Ciclos registrados
+        </p>
+      </div>
+
+    </article>
+
+  </div>
+
+
+
+  <!-- ===================================================== -->
+  <!-- FILTROS -->
+  <!-- ===================================================== -->
+
+  <article
+    class="overflow-hidden rounded-2xl
+           border border-slate-200 bg-white
+           shadow-sm">
+
+    <!-- HEADER FILTROS -->
+
+    <div
+      class="flex flex-col justify-between gap-4
+             border-b border-slate-100
+             px-6 py-5
+             lg:flex-row lg:items-center">
+
+      <div class="flex items-center gap-3">
+
+        <div
+          class="flex h-10 w-10 items-center justify-center
+                 rounded-xl bg-slate-950 text-white">
+
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <path d="M4 5h16"/>
+            <path d="M7 12h10"/>
+            <path d="M10 19h4"/>
+
+          </svg>
+
+        </div>
+
+        <div>
+
+          <div class="flex items-center gap-2">
+
+            <span
+              class="h-2 w-2 rounded-full
+                     bg-brand-green">
+            </span>
+
+            <p
+              class="text-[10px] font-black uppercase
+                     tracking-[0.15em] text-brand-green">
+              Explorador
+            </p>
+
+          </div>
+
+          <h2
+            class="mt-1 text-base font-black
+                   text-slate-950">
+            Buscar y filtrar iniciativas
+          </h2>
+
+        </div>
+
+      </div>
+
+
+      <div class="flex items-center gap-2">
+
+        <span
+          class="rounded-lg bg-slate-100
+                 px-3 py-2 text-[11px]
+                 font-bold text-slate-500">
+
+          {{ resultados().length }}
+          resultados
+
+        </span>
+
+        <button
+          type="button"
+          (click)="limpiarFiltros()"
+          class="inline-flex h-9 items-center justify-center
+                 gap-2 rounded-lg
+                 border border-slate-200 bg-white
+                 px-3 text-[11px] font-bold
+                 text-slate-500 transition
+                 hover:border-brand-red/30
+                 hover:bg-brand-red-soft
+                 hover:text-brand-red">
+
+          <svg
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2">
+
+            <path d="M3 6h18"/>
+            <path d="M8 6V4h8v2"/>
+            <path d="m19 6-1 14H6L5 6"/>
+
+          </svg>
+
+          Limpiar
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- CONTROLES -->
+
+    <div class="p-5">
+
+      <div
+        class="grid gap-3
+               md:grid-cols-2
+               xl:grid-cols-3 2xl:grid-cols-6">
+
+
+        <!-- BUSCADOR -->
+
+        <div class="relative">
+
+          <svg
+            class="pointer-events-none absolute left-4 top-1/2
+                   h-[18px] w-[18px]
+                   -translate-y-1/2 text-slate-400"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+
+          </svg>
+
+          <input
+            type="text"
+            [value]="busqueda()"
+            (input)="actualizarBusqueda($event)"
+            placeholder="Buscar WO, iniciativa, responsable..."
+            class="h-12 w-full rounded-xl
+                   border border-slate-200
+                   bg-slate-50/70
+                   pl-11 pr-4
+                   text-sm font-medium text-slate-700
+                   outline-none transition-all
+                   placeholder:text-slate-400
+                   hover:border-slate-300
+                   focus:border-brand-green
+                   focus:bg-white
+                   focus:ring-4 focus:ring-brand-green/5">
+
+        </div>
+
+
+        <!-- ESTADO -->
+
+        <select
+          [value]="estadoSeleccionado()"
+          (change)="actualizarEstado($event)"
+          class="h-12 min-w-0 rounded-xl
+                 border border-slate-200
+                 bg-slate-50/70 px-3
+                 text-sm font-medium text-slate-600
+                 outline-none transition
+                 hover:border-slate-300
+                 focus:border-brand-green
+                 focus:bg-white">
+
+          <option value="">
+            Todos los estados
+          </option>
+
+          @for (estado of estados(); track estado) {
+
+            <option [value]="estado">
+              {{ limpiarEstado(estado) }}
+            </option>
+
+          }
+
+        </select>
+
+
+        <!-- SPRINT -->
+
+        <select
+          [value]="sprintSeleccionado()"
+          (change)="actualizarSprint($event)"
+          class="h-12 min-w-0 rounded-xl
+                 border border-slate-200
+                 bg-slate-50/70 px-3
+                 text-sm font-medium text-slate-600
+                 outline-none transition
+                 hover:border-slate-300
+                 focus:border-brand-green
+                 focus:bg-white">
+
+          <option value="">
+            Todos los sprint
+          </option>
+
+          @for (sprint of sprints(); track sprint) {
+
+            <option [value]="sprint">
+              {{ sprint }}
+            </option>
+
+          }
+
+        </select>
+
+
+        <!-- TEMA -->
+
+        <select
+          [value]="temaSeleccionado()"
+          (change)="actualizarTema($event)"
+          class="h-12 min-w-0 rounded-xl
+                 border border-slate-200
+                 bg-slate-50/70 px-3
+                 text-sm font-medium text-slate-600
+                 outline-none transition
+                 hover:border-slate-300
+                 focus:border-brand-green
+                 focus:bg-white">
+
+          <option value="">
+            Todos los temas
+          </option>
+
+          @for (tema of temas(); track tema) {
+
+            <option [value]="tema">
+              {{ tema }}
+            </option>
+
+          }
+
+        </select>
+
+        <!-- FRENTE -->
+<select
+  [value]="frenteSeleccionado()"
+  (change)="actualizarFrente($event)"
+  class="h-12 w-full min-w-0 rounded-xl
+         border border-slate-200
+         bg-slate-50/70 px-3
+         text-sm font-medium text-slate-600
+         outline-none transition
+         hover:border-slate-300
+         focus:border-brand-green
+         focus:bg-white">
+
+  <option value="">Todos los frentes</option>
+
+  @for (frente of frentes(); track frente) {
+    <option [value]="frente">
+      {{ frente }}
+    </option>
+  }
+
+</select>
+
+
+        <!-- INGENIERO -->
+
+        <select
+          [value]="ingenieroSeleccionado()"
+          (change)="actualizarIngeniero($event)"
+          class="h-12 min-w-0 rounded-xl
+                 border border-slate-200
+                 bg-slate-50/70 px-3
+                 text-sm font-medium text-slate-600
+                 outline-none transition
+                 hover:border-slate-300
+                 focus:border-brand-green
+                 focus:bg-white">
+
+          <option value="">
+            Todos los Ing. Soluciones
+          </option>
+
+          <option value="__SIN_ASIGNAR__">
+            Sin asignar
+          </option>
+
+          @for (
+            ingeniero of ingenierosSoluciones();
+            track ingeniero
+          ) {
+
+            <option [value]="ingeniero">
+              {{ ingeniero }}
+            </option>
+
+          }
+
+        </select>
+
+      </div>
+
+
+      <!-- FILTROS ACTIVOS -->
+
+      @if (
+        busqueda() ||
+        estadoSeleccionado() ||
+        sprintSeleccionado() ||
+        temaSeleccionado() ||
+        ingenieroSeleccionado()
+        || frenteSeleccionado()
+      ) {
+
+        <div
+          class="mt-4 flex flex-wrap items-center
+                 gap-2 border-t border-slate-100 pt-4">
+
+          <span
+            class="mr-1 text-[9px] font-black uppercase
+                   tracking-[0.14em] text-slate-400">
+            Filtros activos
+          </span>
+
+
+          @if (busqueda()) {
+
+            <span
+              class="rounded-lg bg-slate-100
+                     px-2.5 py-1.5 text-[11px]
+                     font-semibold text-slate-600">
+
+              "{{ busqueda() }}"
+
+            </span>
+
+          }
+@if (frenteSeleccionado()) {
+  <span
+    class="rounded-lg bg-emerald-50
+           px-2.5 py-1.5 text-[11px]
+           font-bold text-emerald-700">
+    Frente: {{ frenteSeleccionado() }}
+  </span>
+}
+
+          @if (estadoSeleccionado()) {
+
+            <span
+              class="rounded-lg bg-brand-green-soft
+                     px-2.5 py-1.5 text-[11px]
+                     font-bold text-brand-green">
+
+              {{ limpiarEstado(estadoSeleccionado()) }}
+
+            </span>
+
+          }
+
+
+          @if (sprintSeleccionado()) {
+
+            <span
+              class="rounded-lg bg-brand-red-soft
+                     px-2.5 py-1.5 text-[11px]
+                     font-bold text-brand-red">
+
+              {{ sprintSeleccionado() }}
+
+            </span>
+
+          }
+
+
+          @if (temaSeleccionado()) {
+
+            <span
+              class="rounded-lg bg-slate-950
+                     px-2.5 py-1.5 text-[11px]
+                     font-bold text-white">
+
+              {{ temaSeleccionado() }}
+
+            </span>
+
+          }
+
+
+          @if (ingenieroSeleccionado()) {
+
+            <span
+              class="inline-flex items-center gap-1.5
+                     rounded-lg bg-blue-50
+                     px-2.5 py-1.5 text-[11px]
+                     font-bold text-blue-700">
+
+              <svg
+                class="h-3 w-3"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
+
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+
+              </svg>
+
+              @if (
+                ingenieroSeleccionado() ===
+                '__SIN_ASIGNAR__'
+              ) {
+
+                Sin Ing. Soluciones
+
+              } @else {
+
+                {{ ingenieroSeleccionado() }}
+
+              }
+
+            </span>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+  </article>
+
+
+
+  <!-- ===================================================== -->
+  <!-- TABLA -->
+  <!-- ===================================================== -->
+
+  <article
+    class="overflow-hidden rounded-[24px]
+           border border-slate-200
+           bg-white
+           shadow-[0_10px_35px_rgba(15,23,42,0.05)]">
+
+
+    <!-- TABLE HEADER -->
+
+    <div
+      class="flex flex-col justify-between gap-4
+             border-b border-slate-100
+             px-6 py-5
+             sm:flex-row sm:items-center">
+
+      <div class="flex items-center gap-3">
+
+        <div
+          class="flex h-10 w-10 items-center justify-center
+                 rounded-xl bg-brand-green-soft
+                 text-brand-green">
+
+          <svg
+            class="h-[18px] w-[18px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <path d="M4 5h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 19h16"/>
+            <path d="M8 3v18"/>
+
+          </svg>
+
+        </div>
+
+        <div>
+
+          <p
+            class="text-[9px] font-black uppercase
+                   tracking-[0.15em] text-brand-green">
+            Portafolio
+          </p>
+
+          <h2
+            class="mt-0.5 text-base font-black
+                   text-slate-950">
+            Iniciativas registradas
+          </h2>
+
+        </div>
+
+      </div>
+
+
+      <div class="flex items-center gap-3">
+
+        <div class="text-right">
+
+          <p class="text-xs font-bold text-slate-700">
+            {{ resultados().length }} resultados
+          </p>
+
+          <p class="mt-0.5 text-[10px] text-slate-400">
+            de {{ items().length }} iniciativas
+          </p>
+
+        </div>
+
+        <div
+          class="flex h-9 w-9 items-center justify-center
+                 rounded-xl border border-slate-200
+                 bg-slate-50 text-slate-400">
+
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <path d="M8 6h13"/>
+            <path d="M8 12h13"/>
+            <path d="M8 18h13"/>
+            <path d="M3 6h.01"/>
+            <path d="M3 12h.01"/>
+            <path d="M3 18h.01"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="overflow-x-auto">
+
+      <table class="w-full min-w-[1280px] text-left">
+
+        <thead
+          class="border-b border-slate-100
+                 bg-slate-50/80">
+
+          <tr>
+
+            <th
+              class="w-[70px] px-5 py-4
+                     text-[9px] font-black uppercase
+                     tracking-[0.13em] text-slate-400">
+              #
+            </th>
+
+            <th
+              class="px-4 py-4
+                     text-[9px] font-black uppercase
+                     tracking-[0.13em] text-slate-400">
+              WO
+            </th>
+
+            <th
+              class="px-4 py-4
+                     text-[9px] font-black uppercase
+                     tracking-[0.13em] text-slate-400">
+              Iniciativa
+            </th>
+
+            <th
+              class="px-4 py-4
+                     text-[9px] font-black uppercase
+                     tracking-[0.13em] text-slate-400">
+              Estado
+            </th>
+
+            <th
+              class="px-4 py-4
+                     text-[9px] font-black uppercase
+                     tracking-[0.13em] text-slate-400">
+              Tamaño
+            </th>
+
+            <th
+              class="px-4 py-4
+                     text-[9px] font-black uppercase
+                     tracking-[0.13em] text-slate-400">
+              Prioridad
+            </th>
+
+            <th
+              class="px-4 py-4
+                     text-[9px] font-black uppercase
+                     tracking-[0.13em] text-slate-400">
+              Sprint
+            </th>
+
+            <th
+              class="px-4 py-4
+                     text-[9px] font-black uppercase
+                     tracking-[0.13em] text-slate-400">
+              Ing. Soluciones
+            </th>
+
+            <th
+              class="px-5 py-4 text-right
+                     text-[9px] font-black uppercase
+                     tracking-[0.13em] text-slate-400">
+              Acción
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody class="divide-y divide-slate-100">
+
+          @for (
+            item of resultados();
+            track item.id ?? item.numero
+          ) {
+
+            <tr
+              class="group transition-all duration-200
+                     hover:bg-emerald-50/30">
+
+
+              <!-- NUMERO -->
+
+              <td class="px-5 py-4">
+
+                <div
+                  class="flex h-9 min-w-9 items-center
+                         justify-center rounded-xl
+                         bg-slate-950 px-2
+                         text-[10px] font-black text-white
+                         shadow-sm transition
+                         group-hover:bg-brand-green">
+
+                  {{ item.numero ?? (item.id != null ? "SOL-" + item.id : "—") }}
+
+                </div>
+
+              </td>
+
+
+              <!-- WO -->
+
+              <td class="px-4 py-4">
+
+                @if (
+                  item.wo &&
+                  item.wo !== 'WO'
+                ) {
+
+                  <div class="max-w-[170px]">
+
+                    <p
+                      class="truncate font-mono
+                             text-[11px] font-bold
+                             text-slate-700"
+                      [title]="item.wo">
+
+                      {{ item.wo }}
+
+                    </p>
+
+                    <p
+                      class="mt-1 text-[9px]
+                             font-bold uppercase
+                             tracking-wider text-slate-300">
+                      Work Order
+                    </p>
+
+                  </div>
+
+                } @else {
+
+                  <span
+                    class="inline-flex rounded-lg
+                           border border-slate-200
+                           bg-slate-50
+                           px-2.5 py-1.5
+                           text-[10px] font-bold
+                           text-slate-400">
+
+                    Sin WO
+
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- INICIATIVA -->
+
+              <td class="max-w-[430px] px-4 py-4">
+
+                <div class="flex items-start gap-3">
+
+                  <div
+                    class="mt-0.5 flex h-10 w-10 shrink-0
+                           items-center justify-center
+                           rounded-xl border border-slate-200
+                           bg-white shadow-sm
+                           transition-all
+                           group-hover:border-brand-green/20
+                           group-hover:bg-brand-green-soft">
+
+                    <span
+                      class="text-[11px] font-black
+                             text-brand-green">
+
+                      {{ (item.tema || item.nombreWo || '?').charAt(0) }}
+
+                    </span>
+
+                  </div>
+
+
+                  <div class="min-w-0">
+
+                    <div class="flex items-center gap-2">
+
+                      <span
+                        class="h-1.5 w-1.5 shrink-0
+                               rounded-full bg-brand-green">
+                      </span>
+
+                      <p
+                        class="truncate text-[10px]
+                               font-black uppercase
+                               tracking-[0.08em]
+                               text-brand-green">
+
+                        {{ item.tema || item.nombreWo || 'Sin tema' }}
+
+                      </p>
+
+                    </div>
+
+                    <p
+                      class="mt-1.5 truncate
+                             text-[13px] font-bold
+                             leading-5 text-slate-800"
+                      [title]="item.ordenTrabajo || item.nombreWo || item.resumenNecesidad">
+
+                      {{
+                        item.ordenTrabajo ||
+                        'Sin orden de trabajo'
+                      }}
+
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+
+              <!-- ESTADO -->
+
+              <td class="px-4 py-4">
+
+                <span
+                  class="inline-flex whitespace-nowrap
+                         rounded-lg px-2.5 py-1.5
+                         text-[10px] font-black"
+                  [class]="claseEstado(item.estado)">
+
+                  {{ limpiarEstado(item.estado) }}
+
+                </span>
+
+              </td>
+
+
+              <!-- TAMAÑO -->
+
+              <td class="px-4 py-4">
+
+                @if (item.tamano) {
+
+                  <span
+                    class="inline-flex min-w-8
+                           items-center justify-center
+                           rounded-lg bg-slate-100
+                           px-2.5 py-1.5
+                           text-[11px] font-bold
+                           text-slate-600">
+
+                    {{ item.tamano }}
+
+                  </span>
+
+                } @else {
+
+                  <span class="text-xs text-slate-300">
+                    —
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- PRIORIDAD -->
+
+              <td class="px-4 py-4">
+
+                @if (
+                  item.prioridadNegocio !== null
+                ) {
+
+                  <div
+                    class="flex h-8 min-w-8
+                           items-center justify-center
+                           rounded-lg px-2
+                           text-[11px] font-black"
+                    [class.bg-brand-red-soft]="item.prioridadNegocio === 1"
+                    [class.text-brand-red]="item.prioridadNegocio === 1"
+                    [class.bg-brand-green-soft]="item.prioridadNegocio !== 1"
+                    [class.text-brand-green]="item.prioridadNegocio !== 1">
+
+                    {{ item.prioridadNegocio }}
+
+                  </div>
+
+                } @else {
+
+                  <span class="text-xs text-slate-300">
+                    —
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- SPRINT -->
+
+              <td class="px-4 py-4">
+
+                @if (item.sprint) {
+
+                  <span
+                    class="inline-flex items-center gap-1.5
+                           whitespace-nowrap rounded-lg
+                           border border-slate-200
+                           bg-white px-2.5 py-1.5
+                           text-[10px] font-bold
+                           text-slate-600 shadow-sm">
+
+                    <svg
+                      class="h-3 w-3 text-slate-400"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2">
+
+                      <rect x="3" y="4" width="18" height="17" rx="3"/>
+                      <path d="M8 2v4"/>
+                      <path d="M16 2v4"/>
+
+                    </svg>
+
+                    {{ item.sprint }}
+
+                  </span>
+
+                } @else {
+
+                  <span class="text-xs text-slate-300">
+                    —
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- INGENIERO -->
+
+              <td class="px-4 py-4">
+
+                @if (item.ingenieroSoluciones) {
+
+                  <div class="flex items-center gap-2.5">
+
+                    <div
+                      class="flex h-8 w-8 shrink-0
+                             items-center justify-center
+                             rounded-lg bg-slate-950
+                             text-[9px] font-black
+                             text-white
+                             ring-2 ring-slate-100">
+
+                      {{
+                        item.ingenieroSoluciones
+                          .trim()
+                          .split(' ')
+                          .slice(0, 2)
+                          .map(p => p.charAt(0))
+                          .join('')
+                      }}
+
+                    </div>
+
+                    <div class="min-w-0">
+
+                      <p
+                        class="max-w-[170px] truncate
+                               text-[11px] font-bold
+                               text-slate-700"
+                        [title]="item.ingenieroSoluciones">
+
+                        {{ item.ingenieroSoluciones }}
+
+                      </p>
+
+                      <p
+                        class="mt-0.5 text-[9px]
+                               text-slate-400">
+                        Ing. Soluciones
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                } @else {
+
+                  <span
+                    class="inline-flex items-center gap-1.5
+                           rounded-lg bg-amber-50
+                           px-2.5 py-1.5
+                           text-[10px] font-bold
+                           text-amber-700">
+
+                    <span
+                      class="h-1.5 w-1.5
+                             rounded-full bg-amber-400">
+                    </span>
+
+                    Sin asignar
+
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- ACCION -->
+
+           <!-- ACCION -->
+
+<td class="px-5 py-4">
+
+  <div
+    class="
+      flex
+      items-center
+      justify-end
+      gap-2
+    "
+  >
+
+    <!-- =================================================== -->
+    <!-- VER DETALLE                                        -->
+    <!-- =================================================== -->
+
+    @if (item.numero != null) {
+    <a
+      [routerLink]="[
+        '/backlog',
+        item.numero
+      ]"
+      class="
+        inline-flex
+        h-9
+        items-center
+        justify-center
+        gap-2
+
+        rounded-xl
+        border
+        border-slate-200
+        bg-white
+        px-3.5
+
+        text-[10px]
+        font-bold
+        text-slate-600
+
+        shadow-sm
+        transition-all
+
+        hover:border-brand-green/30
+        hover:bg-brand-green
+        hover:text-white
+        hover:shadow-md
+      "
+      title="Ver detalle"
+    >
+
+      Ver
+
+      <svg
+        class="h-3.5 w-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M5 12h14"/>
+        <path d="m13 6 6 6-6 6"/>
+      </svg>
+
+    </a>
+    } @else if (item.id != null) {
+      <button type="button" (click)="abrirExpediente(item)"
+        class="inline-flex h-9 items-center justify-center rounded-xl border border-slate-200 bg-white px-3.5 text-[10px] font-bold text-slate-600 transition hover:bg-brand-green hover:text-white"
+        title="Ver solicitud de demanda">Ver</button>
+    }
+
+    <!-- Expediente de Gestión de Demanda: identificador real de BD -->
+    @if (item.id != null && item.id > 0) {
+      <button
+        type="button"
+        (click)="abrirExpediente(item)"
+        class="inline-flex h-9 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 text-[10px] font-bold text-emerald-800 transition hover:bg-emerald-700 hover:text-white"
+        [attr.aria-label]="'Consultar expediente de demanda de la iniciativa ' + (item.id ?? item.numero)"
+        title="Consultar expediente de Gestión de Demanda (si existe)">
+        Expediente
+      </button>
+    }
+
+    <!-- =================================================== -->
+    <!-- ELIMINAR                                           -->
+    <!-- =================================================== -->
+
+    <button
+      type="button"
+      (click)="eliminarIniciativa(item)"
+      class="
+        inline-flex
+        h-9
+        w-9
+        shrink-0
+        items-center
+        justify-center
+
+        rounded-xl
+        border
+        border-red-200
+        bg-red-50
+
+        text-red-600
+
+        shadow-sm
+        transition-all
+
+        hover:border-red-600
+        hover:bg-red-600
+        hover:text-white
+        hover:shadow-md
+
+        focus:outline-none
+        focus:ring-4
+        focus:ring-red-500/10
+      "
+      title="Eliminar iniciativa"
+      aria-label="Eliminar iniciativa"
+    >
+
+      <svg
+        class="h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+
+        <path d="M3 6h18"/>
+
+        <path
+          d="
+            M8 6V4
+            c0-.6.4-1 1-1
+            h6
+            c.6 0 1 .4 1 1
+            v2
+          "
+        />
+
+        <path
+          d="
+            M19 6
+            l-1 14
+            c-.1.6-.5 1-1.1 1
+            H7.1
+            c-.6 0-1-.4-1.1-1
+            L5 6
+          "
+        />
+
+        <path d="M10 11v5"/>
+
+        <path d="M14 11v5"/>
+
+      </svg>
+
+    </button>
+
+  </div>
+
+</td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+
+              <td
+                colspan="9"
+                class="px-6 py-20">
+
+                <div
+                  class="mx-auto flex max-w-sm
+                         flex-col items-center text-center">
+
+                  <div
+                    class="flex h-16 w-16 items-center
+                           justify-center rounded-2xl
+                           bg-slate-100 text-slate-400">
+
+                    <svg
+                      class="h-7 w-7"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7">
+
+                      <circle cx="11" cy="11" r="8"/>
+                      <path d="m21 21-4.3-4.3"/>
+
+                    </svg>
+
+                  </div>
+
+                  <h3
+                    class="mt-5 text-base font-black
+                           text-slate-800">
+                    No encontramos iniciativas
+                  </h3>
+
+                  <p
+                    class="mt-2 text-xs leading-5
+                           text-slate-400">
+
+                    No existen registros que coincidan
+                    con los filtros seleccionados.
+
+                  </p>
+
+                  <button
+                    type="button"
+                    (click)="limpiarFiltros()"
+                    class="mt-5 inline-flex h-9
+                           items-center justify-center
+                           rounded-xl
+                           bg-brand-green-soft px-4
+                           text-xs font-bold
+                           text-brand-green
+                           transition
+                           hover:bg-brand-green
+                           hover:text-white">
+
+                    Limpiar filtros
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </article>
+
+</section>
+
+
+
+<!-- ===================================================== -->
+<!-- MODAL NUEVA INICIATIVA -->
+<!-- ===================================================== -->
+
+<!-- ===================================================== -->
+<!-- MODAL NUEVA INICIATIVA -->
+<!-- ===================================================== -->
+
+<!-- ===================================================== -->
+<!-- MODAL NUEVA INICIATIVA -->
+<!-- ===================================================== -->
+
+@if (mostrarFormulario()) {
+
+  <!-- ======================================================= -->
+  <!-- MODAL NUEVA INICIATIVA                                  -->
+  <!-- ======================================================= -->
+
+  <div
+    class="
+      fixed
+      inset-y-0
+      right-0
+      left-72
+      z-[99999]
+
+      flex
+      items-center
+      justify-center
+
+      bg-slate-950/60
+      p-4
+      backdrop-blur-sm
+
+      max-lg:left-0
+      max-sm:p-2
+    "
+    (click)="cerrarFormulario()"
+  >
+
+    <!-- ===================================================== -->
+    <!-- CONTENEDOR                                            -->
+    <!-- ===================================================== -->
+
+    <div
+      class="
+        relative
+        flex
+        w-full
+        max-w-6xl
+        max-h-[calc(100dvh-32px)]
+        min-h-0
+        flex-col
+
+        overflow-hidden
+
+        rounded-3xl
+        border
+        border-slate-200
+        bg-white
+
+        shadow-2xl
+
+        max-sm:max-h-[calc(100dvh-16px)]
+        max-sm:rounded-2xl
+      "
+      (click)="$event.stopPropagation()"
+    >
+
+      <app-iniciativa-form
+        class="
+          block
+          h-full
+          min-h-0
+          w-full
+          overflow-hidden
+        "
+        titulo="Nueva iniciativa"
+        subtitulo="Registra una nueva iniciativa dentro del backlog de Banca Comercial."
+        (cerrar)="cerrarFormulario()"
+        (guardar)="guardarIniciativa($event)"
+      >
+      </app-iniciativa-form>
+
+    </div>
+
+  </div>
+
+}

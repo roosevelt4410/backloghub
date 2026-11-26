@@ -1,0 +1,943 @@
+
+<div class="dashboard-analitico">
+
+  <!-- ===================================================== -->
+  <!-- CABECERA -->
+  <!-- ===================================================== -->
+
+  <section class="dashboard-header">
+
+    <div class="titulo-dashboard">
+
+      <div class="marca">
+        <div class="marca-icono">B</div>
+
+        <div class="marca-texto">
+          Bancoomeva
+        </div>
+      </div>
+
+      <div class="separador"></div>
+
+      <div>
+        <h1>
+          Backlog Soluciones TI
+
+          @if (frenteSeleccionado()) {
+            <span>
+              | {{ frenteSeleccionado() }}
+            </span>
+          }
+        </h1>
+
+        <p>
+          Estado actual y plan de trabajo
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="filtros-header">
+
+      <!-- FRENTE -->
+
+      <div class="filtro">
+        <label>Frente</label>
+
+        <select
+          [value]="frenteSeleccionado()"
+          (change)="cambiarFrente($event)"
+        >
+          <option value="">
+            Todos
+          </option>
+
+          @for (
+            frente of frentes();
+            track frente
+          ) {
+            <option [value]="frente">
+              {{ frente }}
+            </option>
+          }
+        </select>
+      </div>
+
+
+      <!-- EQUIPO -->
+
+      <div class="filtro">
+        <label>Equipo</label>
+
+        <select
+          [value]="ingenieroSeleccionado()"
+          (change)="cambiarIngeniero($event)"
+        >
+          <option value="">
+            Todos
+          </option>
+
+          @for (
+            ingeniero of ingenieros();
+            track ingeniero
+          ) {
+            <option [value]="ingeniero">
+              {{ ingeniero }}
+            </option>
+          }
+        </select>
+      </div>
+
+
+      <!-- SPRINT -->
+
+      <div class="filtro">
+        <label>Sprint</label>
+
+        <select
+          [value]="sprintSeleccionado()"
+          (change)="cambiarSprint($event)"
+        >
+          <option value="">
+            Todos
+          </option>
+
+          @for (
+            sprint of sprints();
+            track sprint
+          ) {
+            <option [value]="sprint">
+              {{ sprint }}
+            </option>
+          }
+        </select>
+      </div>
+
+
+      @if (
+        frenteSeleccionado() ||
+        ingenieroSeleccionado() ||
+        sprintSeleccionado()
+      ) {
+        <button
+          class="btn-limpiar"
+          type="button"
+          (click)="limpiarFiltros()"
+        >
+          Limpiar
+        </button>
+      }
+
+    </div>
+
+  </section>
+
+
+ <!-- ===================================================== -->
+<!-- KPIS -->
+<!-- ===================================================== -->
+
+<section class="kpis">
+
+  <!-- TOTAL SOLICITUDES -->
+
+  <article class="kpi-card">
+
+    <div class="kpi-icon azul">
+      ▤
+    </div>
+
+    <div>
+      <span class="kpi-label">
+        Total Solicitudes
+      </span>
+
+      <strong class="kpi-valor">
+        {{ totalSolicitudes() }}
+      </strong>
+    </div>
+
+  </article>
+
+
+  <!-- HORAS ESTIMADAS -->
+
+  <article class="kpi-card">
+
+    <div class="kpi-icon azul">
+      ◷
+    </div>
+
+    <div>
+      <span class="kpi-label">
+        Horas Estimadas
+      </span>
+
+      <strong class="kpi-valor">
+        {{ horasEstimadas() | number:'1.0-1' }} h
+      </strong>
+    </div>
+
+  </article>
+
+
+
+ <article class="kpi-card">
+    <div class="kpi-icon azul">
+      ◷
+    </div>
+    <div>
+      <span class="kpi-label">
+        Dias estimados
+      </span>
+      <strong class="kpi-valor">
+        {{ diasEstimadoss() }} D
+      </strong>
+    </div>
+  </article>
+
+
+
+  <article class="kpi-card">
+    <div class="kpi-icon azul">
+      ◷
+    </div>
+    <div>
+      <span class="kpi-label">
+        sprints estimados
+      </span>
+      <strong class="kpi-valor">
+        {{ sprintssss() }} SPR
+      </strong>
+    </div>
+  </article>
+
+</section>
+
+
+
+
+
+  <!-- ===================================================== -->
+  <!-- PRIMERA FILA -->
+  <!-- ===================================================== -->
+
+  <section class="grid-superior">
+
+    <!-- ESTADOS -->
+
+    <article class="panel">
+
+      <div class="panel-header">
+
+        <div class="numero-panel">
+          1
+        </div>
+
+        <div>
+          <h2>
+            Requerimientos por Estado
+          </h2>
+
+          <p>
+            Cantidad de requerimientos y porcentaje
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="estado-contenido">
+
+        <div class="donut">
+
+          <div
+            class="donut-grafico"
+            [style.--total]="totalSolicitudes()"
+          >
+
+            <div class="donut-centro">
+
+              <strong>
+                {{ totalSolicitudes() }}
+              </strong>
+
+              <span>
+                Solicitudes
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="leyenda-estados">
+
+          @for (
+            item of requerimientosPorEstado();
+            track item.nombre
+          ) {
+
+            <div class="leyenda-item">
+
+              <span
+                class="leyenda-color"
+                [style.background-color]="colorEstado(item.nombre)"
+              ></span>
+
+              <div class="leyenda-texto">
+
+                <span>
+                  {{ nombreEstado(item.nombre) }}
+                </span>
+
+                <strong>
+                  {{ item.cantidad }}
+                  ·
+                  {{ item.porcentaje }}%
+                </strong>
+
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- PROCESO -->
+
+    <article class="panel">
+
+      <div class="panel-header">
+
+        <div class="numero-panel">
+          2
+        </div>
+
+        <div>
+          <h2>
+            Requerimientos por Proceso
+          </h2>
+
+          <p>
+            Cantidad de requerimientos por estado
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="grafico-barras">
+
+        @for (
+          item of requerimientosPorProceso().slice(0, 7);
+          track item.nombre
+        ) {
+
+          <div class="fila-barra">
+
+            <div
+              class="nombre-barra"
+              [title]="item.nombre"
+            >
+              {{ item.nombre }}
+            </div>
+
+
+            <div class="barra-contenedor">
+
+              <div
+                class="barra-apilada"
+                [style.width.%]="
+                  anchoBarra(
+                    item.total,
+                    maxProceso()
+                  )
+                "
+              >
+
+                @for (
+                  estado of item.estados;
+                  track estado.estado
+                ) {
+
+                  <div
+                    class="segmento"
+                    [style.background-color]="colorEstado(estado.estado)"
+                    [style.width.%]="estado.porcentaje"
+                    [title]="estado.estado + ': ' + estado.cantidad"
+                  >
+
+                    @if (estado.cantidad > 0) {
+                      <span>
+                        {{ estado.cantidad }}
+                      </span>
+                    }
+
+                  </div>
+
+                }
+
+              </div>
+
+              <strong class="total-barra">
+                {{ item.total }}
+              </strong>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </article>
+
+
+    <!-- ÁREA -->
+
+    
+
+  </section>
+
+
+<!-- ===================================================== -->
+<!-- SEGUNDA FILA -->
+<!-- ===================================================== -->
+
+<section class="grid-inferior">
+
+  <!-- ===================================================== -->
+  <!-- ÁREA SOLICITANTE -->
+  <!-- ===================================================== -->
+
+  <article class="panel">
+
+    <div class="panel-header">
+
+      <div class="numero-panel">
+        3
+      </div>
+
+      <div>
+        <h2>
+          Requerimientos por Área Solicitante
+        </h2>
+
+        <p>
+          Cantidad de requerimientos por estado
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="grafico-barras">
+
+      @for (
+        item of requerimientosPorArea().slice(0, 7);
+        track item.nombre
+      ) {
+
+        <div class="fila-barra">
+
+          <div
+            class="nombre-barra"
+            [title]="item.nombre"
+          >
+            {{ item.nombre }}
+          </div>
+
+
+          <div class="barra-contenedor">
+
+            <div
+              class="barra-apilada"
+              [style.width.%]="
+                anchoBarra(
+                  item.total,
+                  maxArea()
+                )
+              "
+            >
+
+              @for (
+                estado of item.estados;
+                track estado.estado
+              ) {
+
+                <div
+                  class="segmento"
+                  [style.background-color]="colorEstado(estado.estado)"
+                  [style.width.%]="estado.porcentaje"
+                  [title]="estado.estado + ': ' + estado.cantidad"
+                >
+
+                  @if (estado.cantidad > 0) {
+                    <span>
+                      {{ estado.cantidad }}
+                    </span>
+                  }
+
+                </div>
+
+              }
+
+            </div>
+
+            <strong class="total-barra">
+              {{ item.total }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </article>
+
+
+  <!-- ===================================================== -->
+  <!-- INGENIEROS -->
+  <!-- ===================================================== -->
+
+  <article class="panel">
+
+    <div class="panel-header">
+
+      <div class="numero-panel">
+        4
+      </div>
+
+      <div>
+        <h2>
+          Requerimientos por Ingeniero / Estado
+        </h2>
+
+        <p>
+          Cantidad de requerimientos asignados
+          por responsable y estado
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="ingenieros-chart">
+
+      @for (
+        item of requerimientosPorIngeniero();
+        track item.nombre
+      ) {
+
+        <div class="ingeniero-columna">
+
+          <div class="ingeniero-total">
+            {{ item.total }}
+          </div>
+
+
+          <div class="columna-wrapper">
+
+            <div
+              class="columna-apilada"
+              [style.height.%]="
+                anchoBarra(
+                  item.total,
+                  maxIngeniero()
+                )
+              "
+            >
+
+              @for (
+                estado of item.estados;
+                track estado.estado
+              ) {
+
+                <div
+                  class="segmento-vertical"
+                  [style.background-color]="colorEstado(estado.estado)"
+                  [style.height.%]="estado.porcentaje"
+                  [title]="estado.estado + ': ' + estado.cantidad"
+                >
+
+                  @if (estado.cantidad > 0) {
+                    {{ estado.cantidad }}
+                  }
+
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+
+          <div
+            class="ingeniero-nombre"
+            [title]="item.nombre"
+          >
+            {{ item.nombre }}
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- ===================================================== -->
+<!-- TERCERA FILA -->
+<!-- NUEVAS GRÁFICAS -->
+<!-- ===================================================== -->
+
+<section class="grid-inferior">
+
+ 
+<!-- ===================================================== -->
+<!-- HORAS ESTIMADAS POR RECURSO -->
+<!-- ===================================================== -->
+
+
+
+
+
+<!-- ===================================================== -->
+<!-- REQUERIMIENTOS POR ÉPICA -->
+<!-- ===================================================== -->
+
+<article class="panel">
+
+  <div class="panel-header">
+
+    <div class="numero-panel">
+      6
+    </div>
+
+    <div>
+      <h2>
+        Requerimientos por Épica
+      </h2>
+
+      <p>
+        Distribución de requerimientos agrupados por épica
+      </p>
+    </div>
+
+  </div>
+
+
+  @if (requerimientosPorEpica().length > 0) {
+
+    <div class="epica-chart">
+
+      @for (
+        item of requerimientosPorEpica();
+        track item.nombre
+      ) {
+
+        <div class="epica-fila">
+
+          <!-- NOMBRE ÉPICA -->
+
+          <div
+            class="epica-nombre"
+            [title]="item.nombre"
+          >
+            {{ item.nombre }}
+          </div>
+
+
+          <!-- BARRA -->
+
+          <div class="epica-barra-contenedor">
+
+            <div
+              class="epica-barra"
+              [style.width.%]="
+                anchoBarra(
+                  item.cantidad,
+                  maxEpica()
+                )
+              "
+              [title]="
+                item.nombre +
+                ': ' +
+                item.cantidad +
+                ' requerimientos'
+              "
+            >
+            </div>
+
+          </div>
+
+
+          <!-- TOTAL -->
+
+          <div class="epica-info">
+
+            <strong>
+              {{ item.cantidad }}
+            </strong>
+
+            <span>
+              {{ item.porcentaje | number:'1.0-0' }}%
+            </span>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="epica-vacio">
+      No hay información de épicas
+      para los filtros seleccionados.
+    </div>
+
+  }
+
+</article>
+
+</section>
+
+
+<!-- ===================================================== -->
+<!-- CUARTA FILA -->
+<!-- ===================================================== -->
+
+<section class="grid-inferior">
+
+  <!-- ===================================================== -->
+  <!-- CLASIFICACIÓN VS ÓRDENES DE TRABAJO -->
+  <!-- ===================================================== -->
+
+<!-- ===================================================== -->
+<!-- CLASIFICACIÓN VS ÓRDENES DE TRABAJO -->
+<!-- ===================================================== -->
+
+<article class="panel">
+
+  <div class="panel-header">
+
+    <div class="numero-panel">
+      7
+    </div>
+
+    <div>
+      <h2>
+        Clasificación vs Órdenes de Trabajo
+      </h2>
+
+      <p>
+        Iniciativas con y sin orden de trabajo por clasificación
+      </p>
+    </div>
+
+  </div>
+
+
+  @if (clasificacionOrdenesTrabajo().length > 0) {
+
+    <div class="clasificacion-ot-chart">
+
+      @for (
+        item of clasificacionOrdenesTrabajo();
+        track item.nombre
+      ) {
+
+        <div class="clasificacion-ot-fila">
+
+
+          <!-- ============================================= -->
+          <!-- CLASIFICACIÓN -->
+          <!-- ============================================= -->
+
+          <div
+            class="clasificacion-ot-nombre"
+            [title]="item.nombre"
+          >
+            {{ item.nombre }}
+          </div>
+
+
+          <!-- ============================================= -->
+          <!-- BARRA -->
+          <!-- ============================================= -->
+
+          <div class="clasificacion-ot-barra-wrapper">
+
+            <div
+              class="clasificacion-ot-barra"
+              [style.width.%]="
+                anchoBarra(
+                  item.total,
+                  maxClasificacionOt()
+                )
+              "
+            >
+
+              <!-- CON OT -->
+
+              @if (item.conOt > 0) {
+
+                <div
+                  class="clasificacion-segmento con-ot"
+                  [style.width.%]="item.porcentajeConOt"
+                  [title]="
+                    item.nombre +
+                    ' - Con OT: ' +
+                    item.conOt
+                  "
+                >
+
+                  @if (item.porcentajeConOt >= 12) {
+                    <span>
+                      {{ item.conOt }}
+                    </span>
+                  }
+
+                </div>
+
+              }
+
+
+              <!-- SIN OT -->
+
+              @if (item.sinOt > 0) {
+
+                <div
+                  class="clasificacion-segmento sin-ot"
+                  [style.width.%]="item.porcentajeSinOt"
+                  [title]="
+                    item.nombre +
+                    ' - Sin OT: ' +
+                    item.sinOt
+                  "
+                >
+
+                  @if (item.porcentajeSinOt >= 12) {
+                    <span>
+                      {{ item.sinOt }}
+                    </span>
+                  }
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <strong class="clasificacion-ot-total">
+              {{ item.total }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- LEYENDA -->
+    <!-- ================================================= -->
+
+    <div class="clasificacion-ot-leyenda">
+
+      <div class="leyenda-item">
+
+        <span
+          class="leyenda-color clasificacion-con-ot"
+        ></span>
+
+        <span>
+          Con orden de trabajo
+        </span>
+
+      </div>
+
+
+      <div class="leyenda-item">
+
+        <span
+          class="leyenda-color clasificacion-sin-ot"
+        ></span>
+
+        <span>
+          Sin orden de trabajo
+        </span>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <div class="clasificacion-ot-vacio">
+      No hay información disponible
+      para los filtros seleccionados.
+    </div>
+
+  }
+
+</article>
+
+
+  <!-- ===================================================== -->
+  <!-- SIMULADOR DE CAPACIDAD -->
+  <!-- ===================================================== -->
+
+  <article class="panel">
+
+    <div class="panel-header">
+
+      <div class="numero-panel">
+        8
+      </div>
+
+      <div>
+        <h2>
+          Simulador de Capacidad
+        </h2>
+
+        <p>
+          Proyección de sprints incorporando un nuevo ingeniero
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Aquí construiremos el simulador -->
+
+  </article>
+
+</section>
+
+</div>

@@ -1,0 +1,117 @@
+<div class="planning-page">
+  <header class="planning-hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="status-dot"></span> GESTIÓN DE PORTAFOLIO / PLANIFICACIÓN</span>
+      <h1>Ciclos y capacidad</h1>
+      <p>Organiza entregas, distribuye iniciativas y controla la capacidad del equipo desde un solo lugar.</p>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-outline" type="button" (click)="recargar()" [disabled]="cargando()">↻ <span>Actualizar</span></button>
+      <button class="btn btn-primary" type="button" (click)="nuevoCiclo()">＋ Nuevo ciclo</button>
+    </div>
+  </header>
+
+  @if (error()) { <div class="alert alert-error" role="alert">{{ error() }}</div> }
+  @if (mensaje()) { <div class="alert alert-success" role="status">{{ mensaje() }}</div> }
+  @if (cargando()) { <div class="loading-line">Cargando información...</div> }
+
+  <div class="metrics-grid overview-metrics">
+      <div class="metric"><span class="metric-label">Ciclos registrados</span><strong>{{ ciclos().length }}</strong><small>Planificación consolidada</small></div>
+      <div class="metric"><span class="metric-label">Ciclos activos</span><strong>{{ ciclosActivos() }}</strong><small>Actualmente en ejecución</small></div>
+      <div class="metric"><span class="metric-label">Ciclos planeados</span><strong>{{ ciclosPlaneados() }}</strong><small>Próximos a iniciar</small></div>
+      <div class="metric metric-accent"><span class="metric-label">Ciclos cerrados</span><strong>{{ ciclosCerrados() }}</strong><small>Entregas finalizadas</small></div>
+    </div>
+  @if (cicloActual(); as c) {
+      <section class="current-cycle">
+        <div><span class="eyebrow">CICLO SELECCIONADO</span><h2>{{ c.nombre }}</h2><p>{{ c.codigo }} · {{ c.fecha_inicio }} — {{ c.fecha_fin }} · {{ diasHabiles(c.fecha_inicio, c.fecha_fin) }} días hábiles</p></div>
+        <div class="cycle-actions"><span class="status-pill">{{ c.estado }}</span><select aria-label="Cambiar estado del ciclo" [value]="c.estado" (change)="cambiarEstado($any($event.target).value)"><option value="PLANEADO">Planeado</option><option value="ACTIVO">Activo</option><option value="CERRADO">Cerrado</option></select><button class="btn btn-outline" type="button" (click)="editarCiclo(c)">Editar ciclo</button></div>
+      </section>
+      <div class="metrics-grid">
+        <div class="metric"><span class="metric-label">Sprints</span><strong>{{ sprints().length }}</strong><small>Planificados en este ciclo</small></div>
+        <div class="metric"><span class="metric-label">Iniciativas</span><strong>{{ asignaciones().length }}</strong><small>Asignadas al ciclo</small></div>
+        <div class="metric"><span class="metric-label">Capacidad total</span><strong>{{ capacidadTotal() }} <em>h</em></strong><small>Capacidad de proveedores</small></div>
+        <div class="metric metric-accent"><span class="metric-label">Ocupación</span><strong>{{ ocupacion() }}<em>%</em></strong><div class="progress"><span [style.width.%]="ocupacion() > 100 ? 100 : ocupacion()"></span></div><small>{{ comprometidasTotal() }} h comprometidas</small></div>
+      </div>
+  }
+
+  @if (mostrarCiclo()) {
+    <section class="panel form-panel">
+      <div class="panel-heading"><div><span class="eyebrow">CONFIGURACIÓN</span><h2>{{ editandoCiclo() === null ? 'Crear nuevo ciclo' : 'Editar ciclo' }}</h2><p>Define el periodo, la reserva y el estado de planificación.</p></div><button class="btn btn-ghost" type="button" (click)="mostrarCiclo.set(false)">✕ Cerrar</button></div>
+      <div class="form-grid">
+        <label class="field"><span>Código del ciclo</span><input [value]="codigo()" (input)="codigo.set($any($event.target).value)" placeholder="Ej. 2026-11" /></label>
+        <label class="field"><span>Nombre del ciclo</span><input [value]="nombreCiclo()" (input)="nombreCiclo.set($any($event.target).value)" placeholder="Ej. Ciclo noviembre 2026" /></label>
+        <label class="field"><span>Estado</span><select [value]="estadoCiclo()" (change)="estadoCiclo.set($any($event.target).value)"><option value="PLANEADO">Planeado</option><option value="ACTIVO">Activo</option><option value="CERRADO">Cerrado</option></select></label>
+        <label class="field"><span>Fecha de inicio</span><input type="date" [value]="inicioCiclo()" (change)="inicioCiclo.set($any($event.target).value)" /></label>
+        <label class="field"><span>Fecha de finalización</span><input type="date" [value]="finCiclo()" (change)="finCiclo.set($any($event.target).value)" /></label>
+        <label class="field"><span>Reserva de capacidad (%)</span><input type="number" min="0" max="100" [value]="reservaCiclo()" (input)="reservaCiclo.set(+$any($event.target).value)" /></label>
+        <label class="field field-wide"><span>Observaciones</span><textarea rows="3" [value]="observacionCiclo()" (input)="observacionCiclo.set($any($event.target).value)" placeholder="Información relevante del ciclo..."></textarea></label>
+      </div>
+      <div class="form-actions"><button class="btn btn-outline" type="button" (click)="mostrarCiclo.set(false)">Cancelar</button><button class="btn btn-primary" type="button" [disabled]="guardando()" (click)="guardarCiclo()">Guardar ciclo</button></div>
+    </section>
+  }
+
+  <section class="panel">
+      <div class="panel-heading"><div><span class="eyebrow">PORTAFOLIO</span><h2>Ciclos registrados</h2><p>Consulta y administra los periodos de planificación.</p></div><span class="count-pill">{{ ciclos().length }} ciclos</span></div>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Ciclo</th><th>Inicio</th><th>Fin</th><th>Días hábiles</th><th>Reserva</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+        @for (c of ciclos(); track c.id) { <tr [class.selected-row]="c.id === cicloId()"><td><strong>{{ c.nombre }}</strong><small>{{ c.codigo }}</small></td><td>{{ c.fecha_inicio }}</td><td>{{ c.fecha_fin }}</td><td>{{ diasHabiles(c.fecha_inicio, c.fecha_fin) }}</td><td>{{ c.porcentaje_reserva }}%</td><td><span class="status-pill">{{ c.estado }}</span></td><td><div class="table-actions"><button class="action-link" type="button" (click)="abrirCiclo(c.id)">{{ c.id === cicloId() ? 'Seleccionado' : 'Ver detalle' }}</button><button class="action-link muted" type="button" (click)="editarCiclo(c)">Editar</button></div></td></tr> }
+        @empty { <tr><td colspan="7"><div class="empty-state"><span>▦</span><strong>Todavía no hay ciclos registrados</strong><p>Crea el primero para empezar a organizar las entregas.</p><button class="btn btn-primary" type="button" (click)="nuevoCiclo()">Crear primer ciclo</button></div></td></tr> }
+      </tbody></table></div>
+    </section>
+  @if (cicloActual()) {
+      <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">ENTREGAS · CICLO SELECCIONADO</span><h2>Sprints de proveedores</h2><p>Capacidad y compromiso de cada sprint.</p></div><button class="btn btn-primary" type="button" (click)="nuevoSprint()">＋ Agregar sprint</button></div>
+        @if (mostrarSprint()) {
+          <div class="inline-form"><div class="inline-form-title">{{ editandoSprint() === null ? 'Nuevo sprint' : 'Editar sprint' }}</div><div class="form-grid">
+            <label class="field"><span>Proveedor</span><select [value]="proveedorId()" (change)="proveedorId.set(+$any($event.target).value)"><option value="0">Seleccionar proveedor</option>@for (p of proveedores(); track p.id) {<option [value]="p.id">{{ p.nombre }} ({{ p.tipo }})</option>}</select></label>
+            <label class="field"><span>Nombre del sprint</span><input [value]="nombreSprint()" (input)="nombreSprint.set($any($event.target).value)" placeholder="Sprint 1" /></label>
+            <label class="field"><span>Estado</span><select [value]="estadoSprint()" (change)="estadoSprint.set($any($event.target).value)"><option value="PLANEADO">Planeado</option><option value="ACTIVO">Activo</option><option value="CERRADO">Cerrado</option></select></label>
+            <label class="field"><span>Fecha de inicio</span><input type="date" [value]="inicioSprint()" (change)="inicioSprint.set($any($event.target).value)" /></label>
+            <label class="field"><span>Fecha de fin</span><input type="date" [value]="finSprint()" (change)="finSprint.set($any($event.target).value)" /></label>
+            <label class="field"><span>Capacidad (h)</span><input type="number" min="0" [value]="capacidadSprint()" (input)="capacidadSprint.set(+$any($event.target).value)" /></label>
+            <label class="field"><span>Horas comprometidas</span><input type="number" min="0" [value]="comprometidasSprint()" (input)="comprometidasSprint.set(+$any($event.target).value)" /></label>
+          </div><div class="form-actions"><button class="btn btn-outline" type="button" (click)="mostrarSprint.set(false)">Cancelar</button><button class="btn btn-primary" type="button" [disabled]="guardando()" (click)="guardarSprint()">Guardar sprint</button></div></div>
+        }
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Proveedor</th><th>Sprint</th><th>Periodo</th><th>Capacidad</th><th>Comprometidas</th><th>Ocupación</th><th>Acciones</th></tr></thead><tbody>
+          @for (s of sprints(); track s.id) {<tr><td>{{ nombreProveedor(s.proveedor_id) }}</td><td><strong>{{ s.nombre }}</strong></td><td>{{ s.fecha_inicio }} — {{ s.fecha_fin }}</td><td>{{ s.horas_capacidad }} h</td><td>{{ s.horas_comprometidas }} h</td><td><div class="progress"><span [style.width.%]="usoSprint(s) > 100 ? 100 : usoSprint(s)"></span></div><small>{{ usoSprint(s) }}%</small></td><td><div class="table-actions"><button class="action-link" type="button" (click)="editarSprint(s)">Editar</button><button class="action-link danger" type="button" (click)="eliminarSprint(s.id)">Quitar</button></div></td></tr>}
+          @empty {<tr><td colspan="7"><div class="empty-state"><strong>No hay sprints configurados</strong><p>Agrega un sprint para distribuir la capacidad del ciclo.</p></div></td></tr>}
+        </tbody></table></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">PORTAFOLIO</span><h2>Iniciativas del ciclo</h2><p>Asigna iniciativas del Backlog, con WO o sin WO.</p></div><button class="btn btn-primary" type="button" (click)="mostrarWo.set(!mostrarWo())">＋ Asignar iniciativa</button></div>
+        @if (mostrarWo()) {<div class="inline-form"><div class="form-grid">
+          <label class="field"><span>Sprint de destino</span><select [value]="sprintIdWo() ?? ''" (change)="sprintIdWo.set($any($event.target).value ? +$any($event.target).value : null)"><option value="">Sin sprint</option>@for (s of sprints(); track s.id) {<option [value]="s.id">{{ s.nombre }}</option>}</select></label>
+          <label class="field"><span>Horas estimadas (0 = Backlog)</span><input type="number" min="0" [value]="horasWo()" (input)="horasWo.set(+$any($event.target).value)" /></label>
+          <label class="field"><span>Buscar iniciativa</span><input [value]="busqueda()" (input)="busqueda.set($any($event.target).value)" placeholder="WO, SOL-ID o título" /></label>
+        </div><div class="candidate-list">@for (item of candidatos(); track item.id) {<div class="candidate"><div><strong>{{ item.wo || (item.id != null ? 'SOL-' + item.id : 'Sin identificador') }}</strong><span>{{ item.nombreWo || item.ordenTrabajo || item.tema || 'Sin título' }}</span><small>{{ item.tiempoEstimado ?? 0 }} h estimadas · {{ item.estado }}</small></div><button class="btn btn-primary" type="button" [disabled]="guardando()" (click)="asignarWo(item)">Asignar</button></div>} @empty {<div class="empty-state"><p>No hay iniciativas disponibles con este filtro.</p></div>}</div></div>}
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Identificador</th><th>Iniciativa</th><th>Sprint</th><th>Horas</th><th>Acción</th></tr></thead><tbody>
+          @for (a of asignaciones(); track a.id) {<tr><td><strong>{{ itemWo(a.iniciativa_id)?.wo || 'SOL-' + a.iniciativa_id }}</strong></td><td>{{ itemWo(a.iniciativa_id)?.nombreWo || itemWo(a.iniciativa_id)?.ordenTrabajo || itemWo(a.iniciativa_id)?.tema || 'Iniciativa ' + a.iniciativa_id }}</td><td>{{ nombreSprintPorId(a.sprint_id) }}</td><td>{{ a.horas_estimadas }} h</td><td><button class="action-link danger" type="button" (click)="quitarWo(a.id)">Quitar</button></td></tr>}
+          @empty {<tr><td colspan="5"><div class="empty-state"><strong>Sin iniciativas asignadas</strong><p>Selecciona iniciativas del Backlog para incorporarlas al ciclo.</p></div></td></tr>}
+        </tbody></table></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">DISPONIBILIDAD</span><h2>Ausencias del equipo</h2><p>Registra ausencias para ajustar la capacidad interna.</p></div><button class="btn btn-outline" type="button" (click)="mostrarAusencia.set(!mostrarAusencia())">＋ Registrar ausencia</button></div>
+        @if (mostrarAusencia()) {<div class="inline-form"><div class="form-grid">
+          <label class="field"><span>Talento</span><select [value]="talentoId()" (change)="talentoId.set(+$any($event.target).value)"><option value="0">Seleccionar talento</option>@for (t of talentos(); track t.id) {<option [value]="t.id">{{ t.nombre }}</option>}</select></label>
+          <label class="field"><span>Tipo</span><select [value]="tipoAusencia()" (change)="tipoAusencia.set($any($event.target).value)"><option>Vacaciones</option><option>Incapacidad</option><option>Permiso</option><option>Otro</option></select></label>
+          <label class="field"><span>Horas totales</span><input type="number" min="0" [value]="horasAusencia()" (input)="horasAusencia.set(+$any($event.target).value)" /></label>
+          <label class="field"><span>Inicio</span><input type="date" [value]="inicioAusencia()" (change)="inicioAusencia.set($any($event.target).value)" /></label>
+          <label class="field"><span>Fin</span><input type="date" [value]="finAusencia()" (change)="finAusencia.set($any($event.target).value)" /></label>
+        </div><div class="form-actions"><button class="btn btn-outline" type="button" (click)="mostrarAusencia.set(false)">Cancelar</button><button class="btn btn-primary" type="button" [disabled]="guardando()" (click)="guardarAusencia()">Guardar ausencia</button></div></div>}
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Talento</th><th>Tipo</th><th>Inicio</th><th>Fin</th><th>Horas</th><th>Acción</th></tr></thead><tbody>
+          @for (a of ausencias(); track a.id) {<tr><td><strong>{{ nombreTalento(a.talento_id) }}</strong></td><td>{{ a.tipo }}</td><td>{{ a.fecha_inicio }}</td><td>{{ a.fecha_fin }}</td><td>{{ a.horas_ausencia }} h</td><td><button class="action-link danger" type="button" (click)="quitarAusencia(a.id)">Eliminar</button></td></tr>}
+          @empty {<tr><td colspan="6"><div class="empty-state"><p>No hay ausencias registradas.</p></div></td></tr>}
+        </tbody></table></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">CAPACIDAD</span><h2>Equipo interno</h2><p>Disponibilidad estimada por integrante, después de ausencias y reserva.</p></div><span class="count-pill">{{ capacidadInterna().length }} integrantes</span></div>
+        <div class="notice">Cálculo estimado: 6 horas productivas por día, de lunes a viernes. No descuenta festivos ni actividades ya asignadas.</div>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Talento</th><th>Horas brutas</th><th>Ausencias</th><th>Reserva</th><th>Planificables</th></tr></thead><tbody>
+          @for (fila of capacidadInterna(); track fila.talento.id) {<tr><td><strong>{{ fila.talento.nombre }}</strong></td><td>{{ fila.bruto }} h</td><td>{{ fila.ausencia }} h</td><td>{{ fila.reserva.toFixed(1) }} h</td><td><strong class="green-text">{{ fila.disponible.toFixed(1) }} h</strong></td></tr>}
+          @empty {<tr><td colspan="5"><div class="empty-state"><p>No se encontraron integrantes del equipo.</p></div></td></tr>}
+        </tbody></table></div>
+      </section>
+  }
+</div>

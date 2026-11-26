@@ -1,0 +1,138 @@
+
+<div class="consulta-page">
+
+  <header class="consulta-header">
+    <button
+      type="button"
+      class="back-button"
+      (click)="volver()">
+      ← Volver a Mi trabajo
+    </button>
+
+    <span class="eyebrow">
+      BACKLOG HUB / GESTIÓN DE DEMANDA
+    </span>
+
+    <h1>Consultar solicitudes</h1>
+
+    <p>
+      Busca una solicitud por su identificador para
+      consultar su expediente y las actividades
+      del motor de demanda.
+    </p>
+  </header>
+
+  <section class="consulta-panel">
+
+    <div class="section-heading">
+      <span class="eyebrow">CONSULTA DE EXPEDIENTES</span>
+      <h2>Buscar solicitud</h2>
+      <p>
+        Ingresa el ID de la solicitud registrado
+        en Backlog Hub.
+      </p>
+    </div>
+
+    <form
+      class="search-form"
+      (ngSubmit)="consultar()">
+
+      <label for="solicitud-id">
+        Identificador de solicitud
+      </label>
+
+      <div class="search-row">
+        <input
+          id="solicitud-id"
+          name="solicitudId"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          [(ngModel)]="identificador"
+          [disabled]="consultando()"
+          placeholder="Ejemplo: 713"
+          required
+        />
+
+        <button
+          type="submit"
+          [disabled]="consultando()">
+
+          {{ consultando()
+            ? 'Consultando...'
+            : 'Buscar solicitud' }}
+
+        </button>
+      </div>
+
+    </form>
+
+    @if (error()) {
+      <div class="message error" role="alert">
+        {{ error() }}
+      </div>
+    }
+
+    @if (consultando()) {
+      <div class="message loading" role="status">
+        Consultando información del expediente...
+      </div>
+    }
+
+    @if (resultado(); as solicitud) {
+
+      <article class="result-card">
+
+        <div class="result-header">
+          <div>
+            <span class="eyebrow">
+              SOLICITUD #{{ solicitud.id }}
+            </span>
+
+            <h3>{{ solicitud.titulo }}</h3>
+          </div>
+
+          <span class="status">
+            {{ solicitud.estado }}
+          </span>
+        </div>
+
+        <div class="result-details">
+
+          <div>
+            <span>WO</span>
+            <strong>{{ solicitud.wo }}</strong>
+          </div>
+
+          <div>
+            <span>Fase actual</span>
+            <strong>{{ solicitud.faseActual }}</strong>
+          </div>
+
+          <div>
+            <span>Identificador</span>
+            <strong>{{ solicitud.id }}</strong>
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="open-button"
+          (click)="abrirDetalle()">
+          Abrir expediente →
+        </button>
+
+      </article>
+
+    }
+
+  </section>
+
+  <p class="consulta-note">
+    La consulta utiliza los permisos del backend.
+    Las actividades y formularios se muestran
+    según las autorizaciones del usuario.
+  </p>
+
+</div>

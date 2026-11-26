@@ -1,0 +1,409 @@
+<header class="bh-header">
+
+  <div class="bh-header-inner">
+
+
+    <!-- =================================================== -->
+    <!-- IZQUIERDA -->
+    <!-- =================================================== -->
+
+    <div class="bh-header-left">
+
+
+      <!-- MOBILE -->
+
+      <button
+        type="button"
+        class="bh-icon-button bh-mobile-menu"
+        aria-label="Abrir navegación"
+        (click)="abrirMenuMobile($event)"
+      >
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+
+      </button>
+
+
+      <!-- DESKTOP -->
+
+      <button
+        type="button"
+        class="bh-icon-button bh-desktop-collapse"
+        [attr.aria-label]="
+          sidebarCollapsed
+            ? 'Expandir navegación'
+            : 'Contraer navegación'
+        "
+        (click)="alternarSidebar($event)"
+      >
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          [class.bh-rotate]="sidebarCollapsed"
+        >
+          <path
+            d="M15 18l-6-6 6-6"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+      </button>
+
+
+      <span class="bh-vertical-line"></span>
+
+
+      <!-- CONTEXTO -->
+
+      <div class="bh-page-context">
+
+        <div class="bh-breadcrumb">
+
+          <span class="bh-section">
+            {{ page.section }}
+          </span>
+
+          <span class="bh-breadcrumb-separator">
+            /
+          </span>
+
+          <span class="bh-breadcrumb-page">
+            {{ page.title }}
+          </span>
+
+        </div>
+
+
+        <div class="bh-title-line">
+
+          <h1 class="bh-page-title">
+            {{ page.title }}
+          </h1>
+
+          <span class="bh-description">
+            {{ page.description }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================== -->
+    <!-- DERECHA -->
+    <!-- =================================================== -->
+
+    <div class="bh-header-right">
+
+
+      <!-- SEARCH -->
+
+      <!-- <button
+        type="button"
+        class="bh-search"
+        aria-label="Buscar"
+      >
+
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle
+            cx="11"
+            cy="11"
+            r="7"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+
+          <path
+            d="M20 20l-3.2-3.2"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <span class="bh-search-label">
+          Buscar
+        </span>
+
+        <kbd>
+          Ctrl K
+        </kbd>
+
+      </button> -->
+
+
+      <span class="bh-actions-line"></span>
+
+
+      <!-- AYUDA -->
+
+  <!--     <button
+        type="button"
+        class="bh-icon-button bh-secondary-action"
+        title="Ayuda"
+        aria-label="Ayuda"
+      >
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="9"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+
+          <path
+            d="M9.8 9a2.4 2.4 0 0 1 4.6 1.1c0 1.8-2.4 2.1-2.4 3.8"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+
+          <circle
+            cx="12"
+            cy="17.5"
+            r=".8"
+            fill="currentColor"
+          />
+        </svg>
+
+      </button>
+
+      <button
+        type="button"
+        class="bh-icon-button bh-secondary-action bh-notification"
+        title="Notificaciones"
+        aria-label="Notificaciones"
+      >
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <path
+            d="M10 21h4"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <span class="bh-notification-dot"></span>
+
+      </button> -->
+
+
+      <!-- ================================================= -->
+      <!-- PERFIL -->
+      <!-- ================================================= -->
+
+      <div class="bh-profile">
+
+        <button
+          type="button"
+          class="bh-profile-trigger"
+          (click)="toggleMenuPerfil($event)"
+        >
+
+          <span class="bh-avatar">
+
+            {{ iniciales }}
+
+            <span class="bh-online-dot"></span>
+
+          </span>
+
+
+          <span class="bh-user-info">
+
+            <strong>
+              {{ username }}
+            </strong>
+
+            <span>
+              Soluciones TI
+            </span>
+
+          </span>
+
+
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            class="bh-profile-chevron"
+            [class.bh-profile-chevron-open]="menuPerfilAbierto()"
+          >
+            <path
+              d="M6 9l6 6 6-6"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+        </button>
+
+
+        @if (menuPerfilAbierto()) {
+
+          <div
+            class="bh-profile-menu"
+            (click)="$event.stopPropagation()"
+          >
+
+            <div class="bh-profile-menu-head">
+
+              <span class="bh-profile-menu-avatar">
+                {{ iniciales }}
+              </span>
+
+              <div>
+
+                <strong>
+                  {{ username }}
+                </strong>
+
+                <span>
+                  Soluciones TI
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="bh-menu-separator"></div>
+
+
+            <!-- <button
+              type="button"
+              class="bh-menu-item"
+              (click)="cerrarMenuPerfil()"
+            >
+
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <circle
+                  cx="12"
+                  cy="8"
+                  r="4"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                />
+
+                <path
+                  d="M4 21a8 8 0 0 1 16 0"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <span>
+                Mi perfil
+              </span>
+
+            </button> -->
+
+
+            <div class="bh-menu-separator"></div>
+
+
+            <button
+              type="button"
+              class="bh-menu-item bh-menu-item-danger"
+              (click)="cerrarSesion($event)"
+            >
+
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M10 17l5-5-5-5M15 12H3"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <path
+                  d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <span>
+                Cerrar sesión
+              </span>
+
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
